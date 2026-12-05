@@ -120,8 +120,8 @@ const JA: KumimojiStrings = {
 const FR: KumimojiStrings = {
   dealing: "Distribution…",
   loadError: "La liste de mots n'a pas pu être chargée. Réessayez.",
-  leftOne: "1 tuile dans le sac · {time}",
-  left: "{n} tuiles dans le sac · {time}",
+  leftOne: "Tuiles dans le sac\u00a0: 1 · {time}",
+  left: "Tuiles dans le sac\u00a0: {n} · {time}",
   finished: "Terminé en {time}. Toutes les tuiles sont posées, chaque suite de lettres forme un mot.",
   tableLabel: "La table",
   tableKeys:
@@ -136,7 +136,7 @@ const FR: KumimojiStrings = {
   giveWild: "Donnez une lettre au joker\u00a0:",
   changeWild: "Changez la lettre du joker\u00a0:",
   draw: "Piocher",
-  trade: "Échanger contre trois",
+  trade: "Échanger 1 contre 3",
   sort: "Trier",
   liftAll: "Tout reprendre",
   newGame: "Nouvelle partie",

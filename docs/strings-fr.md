@@ -10,8 +10,8 @@ shown. ␠ marks a space at the start or end of a string.
 | --- | --- | --- |
 | `dealing` | Dealing… | Distribution… |
 | `loadError` | The word list could not be loaded. Try again. | La liste de mots n'a pas pu être chargée. Réessayez. |
-| `leftOne` | 1 tile left in the bag · {time} | 1 tuile dans le sac · {time} |
-| `left` | {n} tiles left in the bag · {time} | {n} tuiles dans le sac · {time} |
+| `leftOne` | 1 tile left in the bag · {time} | Tuiles dans le sac : 1 · {time} |
+| `left` | {n} tiles left in the bag · {time} | Tuiles dans le sac : {n} · {time} |
 | `finished` | Finished in {time}. Every tile laid, every run a word. | Terminé en {time}. Toutes les tuiles sont posées, chaque suite de lettres forme un mot. |
 | `tableLabel` | The table | La table |
 | `tableKeys` | Arrow keys move between squares, Enter or Space taps one, and Escape lets go of a tile you have picked up. | Les flèches du clavier vous font passer d'une case à l'autre, Entrée ou Espace sélectionne une case, et Échap relâche la tuile que vous avez prise. |
@@ -25,7 +25,7 @@ shown. ␠ marks a space at the start or end of a string.
 | `giveWild` | Give the wild a letter: | Donnez une lettre au joker : |
 | `changeWild` | Change the wild's letter: | Changez la lettre du joker : |
 | `draw` | Draw | Piocher |
-| `trade` | Trade for three | Échanger contre trois |
+| `trade` | Trade for three | Échanger 1 contre 3 |
 | `sort` | Sort | Trier |
 | `liftAll` | Lift all | Tout reprendre |
 | `newGame` | New game | Nouvelle partie |
