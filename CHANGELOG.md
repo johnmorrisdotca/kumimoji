@@ -6,6 +6,12 @@ All notable changes to this project are written down here. The format follows
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-06
+
+### Fixed
+
+- French wording from the French review: the bag count reads "Tuiles dans le sac : n", right at 0 and 1 (it read "0 tuiles"), and the trade button reads "Échanger 1 contre 3" (it read "Échanger contre trois").
+
 ## [1.7.0] - 2026-12-06
 
 ### Added
