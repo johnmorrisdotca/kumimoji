@@ -12,7 +12,7 @@ In English and in Japanese kana. The rules as pure, seeded TypeScript, two word 
   <a href="./NOTICE.md"><img alt="Japanese word list: CC BY-SA 4.0" src="https://img.shields.io/badge/Japanese%20words-CC%20BY--SA%204.0-b5452c"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/kumimoji/docs/api/main/index.html"><img alt="677.3 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-677.3%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/kumimoji/docs/api/main/index.html"><img alt="678.0 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-678.0%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/kumimoji#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -136,7 +136,7 @@ Or with nothing to install, [play a game in the demo](https://johnmorrisdotca.gi
   everybody, worldwide.
 - **Played from a keyboard.** Arrow keys between squares and tiles, Enter or
   Space to pick up and lay; see [Accessibility](#accessibility).
-- **The table's words in English and Japanese**, and any other language by a
+- **The table's words in English, Japanese and French**, and any other language by a
   table of your own. **Themeable**: every colour is a CSS variable.
 
 ### What's in it
@@ -1013,8 +1013,8 @@ by `require()`.
 
 Two things here have a language, and they are chosen apart. **The tiles** are
 English letters or Japanese kana: the `language` option. **The table's words**,
-its buttons and status lines, are English or Japanese: `locale`, or the page's
-`lang`, changed at any time with `setLocale`. An English page can play kana.
+its buttons and status lines, are English, Japanese or French: `locale`, or the
+page's `lang`, changed at any time with `setLocale`. An English page can play kana.
 
 The demo has a chooser of its own, follows the browser's language on a first
 visit, and takes `?lang=ja` or `?lang=en` in the address. **Japanese:
@@ -1022,7 +1022,7 @@ included; not yet reviewed by a native reader. Corrections welcome.** Every
 Japanese string is listed beside its English in
 [docs/strings-ja.md](./docs/strings-ja.md), and there is an
 [issue template](https://github.com/johnmorrisdotca/kumimoji/issues/new?template=fix-a-translation.md)
-for fixing one. Any other language is a table of your own passed as `strings`:
+for fixing one. French: [docs/strings-fr.md](./docs/strings-fr.md), `lang="fr"`. Any other language is a table of your own passed as `strings`:
 
 ```ts
 import { KUMIMOJI_STRINGS, kumimojiSay, kumimojiStrings } from "@johnmorrisdotca/kumimoji";
@@ -1194,7 +1194,7 @@ Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make a check
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
-The latest release, 1.6.0, keeps the ordinary words that only mention sex in the Japanese list and leaves out what is not for children.
+The latest release, 1.7.0, puts the table's words in French.
 
 ## Licence
 

@@ -1,5 +1,5 @@
 /**
- * EVERY WORD KUMIMOJI SHOWS A PERSON, in English and Japanese: the table's
+ * EVERY WORD KUMIMOJI SHOWS A PERSON, in English, Japanese and French: the table's
  * buttons and status lines, and the lines of a game written out as text
  * (`kumimojiToText`). This is the language of the page, which is not the
  * language of the tiles: an English page can play kana, and a Japanese page
@@ -8,11 +8,11 @@
  * A page in another language passes its own table, whole or in part:
  * `{ ...KUMIMOJI_STRINGS.en, draw: "Robar" }`. `{n}`, `{time}` and the other
  * braces are filled in when a line is shown; a table must keep them.
- * `docs/strings-ja.md` lists the two languages side by side and is made from
- * this file.
+ * `docs/strings-ja.md` and `docs/strings-fr.md` list each language beside the
+ * English and are made from this file.
  */
 
-/** The languages the table speaks: English and Japanese.
+/** The languages the table speaks: English, Japanese and French.
  *
  * @example
  * ```ts
@@ -22,7 +22,7 @@
  * console.log(value);
  * ```
  */
-export type KumimojiLocale = "en" | "ja";
+export type KumimojiLocale = "en" | "ja" | "fr";
 
 const EN = {
   dealing: "Dealing…",
@@ -117,7 +117,47 @@ const JA: KumimojiStrings = {
   japanese: "日本語",
 };
 
-/** The table's words in each language it speaks: `KUMIMOJI_STRINGS.en`, `KUMIMOJI_STRINGS.ja`.
+const FR: KumimojiStrings = {
+  dealing: "Distribution…",
+  loadError: "La liste de mots n'a pas pu être chargée. Réessayez.",
+  leftOne: "1 tuile dans le sac · {time}",
+  left: "{n} tuiles dans le sac · {time}",
+  finished: "Terminé en {time}. Toutes les tuiles sont posées, chaque suite de lettres forme un mot.",
+  tableLabel: "La table",
+  tableKeys:
+    "Les flèches du clavier vous font passer d'une case à l'autre, Entrée ou Espace sélectionne une case, et Échap relâche la tuile que vous avez prise.",
+  handLabel: "Votre main",
+  emptySquare: "Case vide",
+  wildTile: "{tile}, joker",
+  wildBlank: "Joker, sans lettre pour l'instant",
+  notWords: "Mots non valides\u00a0: {words}",
+  apart: "Toutes les tuiles doivent faire partie d'une seule grille de mots croisés.",
+  noTiles: "Aucune tuile en main",
+  giveWild: "Donnez une lettre au joker\u00a0:",
+  changeWild: "Changez la lettre du joker\u00a0:",
+  draw: "Piocher",
+  trade: "Échanger contre trois",
+  sort: "Trier",
+  liftAll: "Tout reprendre",
+  newGame: "Nouvelle partie",
+  keep: "Enregistrer et ouvrir",
+  saveJson: "Enregistrer en JSON",
+  saveText: "Enregistrer en texte",
+  load: "Ouvrir une partie",
+  loaded: "Partie ouverte.",
+  loadBad: "Ce fichier n'est pas une partie de Kumimoji qu'il est possible d'ouvrir avec ces règles.",
+  textTitle: "Kumimoji\u00a0: {language}, une main de {hand} tuiles, graine {seed}",
+  textEmpty: "(aucune tuile sur la table)",
+  textHand: "Main\u00a0: {tiles}",
+  textHandEmpty: "Main\u00a0: vide",
+  textLeft: "Dans le sac\u00a0: {n}",
+  textTime: "Temps\u00a0: {time}",
+  textFinished: "Terminé\u00a0: toutes les tuiles sont posées, chaque suite de lettres forme un mot.",
+  english: "anglais",
+  japanese: "japonais",
+};
+
+/** The table's words in each language it speaks: `KUMIMOJI_STRINGS.en`, `KUMIMOJI_STRINGS.ja`, `KUMIMOJI_STRINGS.fr`.
  *
  * @example
  * ```ts
@@ -125,7 +165,7 @@ const JA: KumimojiStrings = {
  * console.log(KUMIMOJI_STRINGS);
  * ```
  */
-export const KUMIMOJI_STRINGS: Readonly<Record<KumimojiLocale, KumimojiStrings>> = { en: EN, ja: JA };
+export const KUMIMOJI_STRINGS: Readonly<Record<KumimojiLocale, KumimojiStrings>> = { en: EN, ja: JA, fr: FR };
 
 /** A line from a table of strings with its braces filled in: `kumimojiSay(strings.left, { n: 12, time: "1:05" })`. A brace with no value is left as it is.
  *
@@ -159,6 +199,7 @@ export function kumimojiStrings(
   locale: KumimojiLocale | string | undefined,
   own: Partial<KumimojiStrings> = {},
 ): KumimojiStrings {
-  const base = typeof locale === "string" && locale.toLowerCase().startsWith("ja") ? JA : EN;
+  const tag = typeof locale === "string" ? locale.toLowerCase() : "";
+  const base = tag.startsWith("ja") ? JA : tag.startsWith("fr") ? FR : EN;
   return { ...base, ...own };
 }

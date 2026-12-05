@@ -6,6 +6,10 @@ All notable changes to this project are written down here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- The table's words in French: `locale: "fr"`, `lang="fr"` on the element and the embed, or a page in French. Listed beside the English in `docs/strings-fr.md`.
+
 ## [1.6.0] - 2026-11-04
 
 A minor version: nothing that 1.5.0 gave is taken away except five lines that are obscene in themselves. The English list, the rules and the saved-game format are unchanged.

@@ -34,7 +34,7 @@ const HANDS: readonly number[] = Object.values(KUMIMOJI_HANDS);
  *  - `length`: how much of the set the bag holds, `short` (default), `medium` or `full`.
  *  - `diagonals`: `on` to read every diagonal run of three or more too.
  *  - `seed`: a whole number to deal from, or `daily` for the day's seed (`kumimojiDailySeed`); a new one if left out.
- *  - `lang`: the language of the table's words, `en` or `ja`, or the page's. `keep`: `off` to leave saving and loading out.
+ *  - `lang`: the language of the table's words, `en`, `ja` or `fr`, or the page's. `keep`: `off` to leave saving and loading out.
  *
  * It fires `kumimoji-change` after every change to the game, with the game as it would
  * be saved as `event.detail.saved`, and `kumimoji-finish` when the last tile is laid and every run
@@ -346,10 +346,13 @@ export class KumimojiTable extends ElementBase {
       }
       const lang = this.getAttribute("lang");
       const locale =
-        lang === "en" || lang === "ja"
+        lang === "en" || lang === "ja" || lang === "fr"
           ? lang
           : (this.#options.locale ??
-            (this.ownerDocument.documentElement.lang.toLowerCase().startsWith("ja") ? "ja" : "en"));
+            (["ja", "fr"] as const).find((code) =>
+              this.ownerDocument.documentElement.lang.toLowerCase().startsWith(code),
+            ) ??
+            "en");
       const cloth = isCloth(this.getAttribute("cloth")) ? (this.getAttribute("cloth") as Cloth) : this.#options.cloth;
       const keep = isOn(this.getAttribute("keep"), this.#options.keep ?? true);
       const controls = isOn(this.getAttribute("controls"), this.#options.controls ?? true);

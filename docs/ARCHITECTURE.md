@@ -38,7 +38,7 @@ src/
 ├── random.ts           a seeded random, so one seed deals one game in every browser
 ├── react.tsx           the "/react" entry: a grid to draw in React
 ├── showcase.ts         what the rules page shows of the game, worked out from the game's own tables
-├── strings.ts          every word Kumimoji shows a person, in English and Japanese
+├── strings.ts          every word Kumimoji shows a person, in English, Japanese and French
 ├── tableView.ts        how the table is looked at: which squares are shown, and how big a tile is drawn
 ├── tileFace.ts         what a tile code shows, without loading a word list
 ├── tileFamily.ts       which tile of the set a tile is, without loading a word list

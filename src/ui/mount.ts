@@ -37,7 +37,7 @@ export type KumimojiTableOptions = {
   onFinish?: (result: { deal: KumimojiDeal; play: TilePlay; elapsedMs: number }) => void;
   /** Told after every change to the game, with the game as it would be saved. */
   onChange?: (saved: KumimojiSaved) => void;
-  /** The language of the table's words, which is not the language of the tiles: `"en"` or `"ja"`. By default the page's own (`<html lang>`), and English for any other. */
+  /** The language of the table's words, which is not the language of the tiles: `"en"`, `"ja"` or `"fr"`. By default the page's own (`<html lang>`), and English for any other. */
   locale?: KumimojiLocale;
   /** Words of your own, laid over the locale's: any of `KumimojiStrings`. */
   strings?: Partial<KumimojiStrings>;
@@ -131,7 +131,9 @@ export function mountKumimoji(target: HTMLElement, options: KumimojiTableOptions
     seed: current.seed,
   };
   const pageLocale = (): KumimojiLocale =>
-    typeof document !== "undefined" && document.documentElement.lang.toLowerCase().startsWith("ja") ? "ja" : "en";
+    (typeof document !== "undefined" &&
+      (["ja", "fr"] as const).find((code) => document.documentElement.lang.toLowerCase().startsWith(code))) ||
+    "en";
   let own = current.strings ?? {};
   const openingLocale = current.locale ?? pageLocale();
   // Where a keyboard is: the square and the hand tile that Tab lands on, and the one the arrow keys move from.

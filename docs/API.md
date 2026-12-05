@@ -42,7 +42,7 @@ The moves are in [Playing](#playing) above. With them:
 | `kumimojiToJSON(saved)`, `kumimojiFromJSON(text)`, `kumimojiExported(saved)` | A game as JSON, and back, or `null` |
 | `kumimojiToText(saved, strings?)`, `gridToText(tiles, language?)`, `kumimojiClock(ms)` | A game, a grid and a time as text |
 | `KUMIMOJI_EXPORT_FORMAT`, `KUMIMOJI_VERSION` | The JSON's format number, and this package's version |
-| `KUMIMOJI_STRINGS`, `kumimojiStrings(locale, own?)`, `kumimojiSay(line, values)` | The table's words in English and Japanese |
+| `KUMIMOJI_STRINGS`, `kumimojiStrings(locale, own?)`, `kumimojiSay(line, values)` | The table's words in English, Japanese and French |
 
 ## A table of players
 
@@ -97,7 +97,7 @@ and plays a whole game alone in the element, and returns a handle.
 | `seed` | a new one each game | The seed the bag is dealt from |
 | `onFinish` | | Called when the last tile is laid and every run is a word, with the time it took |
 | `onChange` | | Called after every change, with the game as it would be saved |
-| `locale` | the page's `lang` | The language of the table's words: `"en"` or `"ja"` |
+| `locale` | the page's `lang` | The language of the table's words: `"en"`, `"ja"` or `"fr"` |
 | `strings` | | Words of your own, laid over the locale's |
 | `theme` | | CSS variables set on the table itself |
 | `cloth` | green | The felt's cloth: `green`, `blue`, `red`, `black` or `wood`, the family's five. `theme` is laid over it |
@@ -138,7 +138,7 @@ attribute is read again when it changes. Game inputs redeal; display, locale, ke
 | `length` | `short` | `short`, `medium` or `full`, all 144 tiles |
 | `diagonals` | off | `on` to read every diagonal run of three or more too |
 | `seed` | a new one each game | A whole number to deal from, or `daily` for the day's seed |
-| `lang` | the page's | The language of the table's words: `en` or `ja` |
+| `lang` | the page's | The language of the table's words: `en`, `ja` or `fr` |
 | `keep` | on | `off` leaves saving and loading out |
 | `daily` | off | today or an explicit validated UTC date; takes priority over seed |
 | `controls` | on | Show native play-action buttons |
