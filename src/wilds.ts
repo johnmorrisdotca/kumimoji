@@ -2,9 +2,10 @@ import { type GridRules, type Run, runsOf, type Tiles } from "./grid.ts";
 import type { TileWords } from "./tileWords.ts";
 
 /**
- * A WILD LAID WITHOUT A LETTER READS AS WHATEVER MAKES THE GRID WORDS. Decided
- * 2026-09-29, after D, a blank wild, O, N, E was laid and the game said "Not a
- * word: D*ONE": the game works out that it is a valid possible word. Choosing the wild's letter is still offered,
+ * A WILD LAID WITHOUT A LETTER READS AS WHATEVER MAKES THE GRID WORDS. John,
+ * 2026-09-29, having laid D, a blank wild, O, N, E and been told "Not a word:
+ * D*ONE": "Either we are smarter and use a regex or something to know that
+ * it's a valid possible word." Choosing the wild's letter is still offered,
  * and a wild given one reads as that letter only; a blank one is any letter
  * the list allows.
  *

@@ -7,8 +7,8 @@ import { loadTileWords, tileWords } from "./tileWords.ts";
 import { readWilds } from "./wilds.ts";
 
 /**
- * A WILD LAID WITHOUT A LETTER: D, a blank wild, O, N, E was laid and the
- * game said "Not a word: D*ONE". A blank reads as whatever letter makes every run
+ * A WILD LAID WITHOUT A LETTER: John laid D, a blank wild, O, N, E and was
+ * told "Not a word: D*ONE". A blank reads as whatever letter makes every run
  * through it a word, and only where none does is the run named as laid.
  */
 
@@ -41,7 +41,7 @@ describe("a wild with no letter", () => {
     expect(laid.get(squareAt(0, 1))).toBe("*");
   });
 
-  it("reads the reported table: GIN down onto the N of D*ONE", () => {
+  it("reads John's own table: GIN down onto the N of D*ONE", () => {
     const verdict = judgeWithWords(gridOf("...g.", "...i.", "d*one"), tileWords());
     expect(verdict.notWords).toEqual([]);
     expect(verdict.sound).toBe(true);

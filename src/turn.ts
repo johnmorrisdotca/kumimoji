@@ -2,9 +2,10 @@ import type { Turn } from "./kumimoji.types.ts";
 import type { Area, View } from "./tableView.ts";
 
 /**
- * TURNING THE TABLE, WITH EVERY TILE KEPT UPRIGHT. Decided 2026-09-28: when the table
- * is rotated, for example flipped 180°, every tile turns to stand upright, so
- * that none is backwards or upside down for the player.
+ * TURNING THE TABLE, WITH EVERY TILE KEPT UPRIGHT. John, 2026-09-28: "if you
+ * rotate the board like flip it 180° for example then all the tiles will flip
+ * 180° to right themselves directly just so that they're not backwards for you
+ * or upside down."
  *
  * So the turn is a mapping of squares, never a rotation of the picture: the
  * grid (its squares, `encodeGrid`, the kept game, the check) stays where the

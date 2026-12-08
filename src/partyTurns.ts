@@ -98,16 +98,16 @@ export function lastStanding(game: PartyGame): boolean {
 }
 
 /**
- * A HAND THAT SPELLS NOTHING MUST BE TRADED. Decided 2026-09-28: if no words
- * can be formed, which is possible, the player must trade one tile for 3 more,
- * an easy rule. So Done waits while the player whose turn it is holds tiles that
+ * A HAND THAT SPELLS NOTHING MUST BE TRADED. John, 2026-09-28: "If no words
+ * can be formed which is possible, they must dump a tile to get 3 more. Easy
+ * rule." So Done waits while the player whose turn it is holds tiles that
  * spell no word, has laid nothing on (or lifted nothing from) their table this
  * turn, and has not traded — unless the bag cannot give three, when there is
  * nothing to trade for. `handSpells` answers for a hand (`handCanSpell`).
  *
  * @param game - The current immutable shared-bag party game.
  * @param handSpells - Whether a hand can form any accepted word.
- * @returns A HAND THAT SPELLS NOTHING MUST BE TRADED. Decided 2026-09-28: if no words can be formed, which is possible, the player must trade one tile for 3 more, an easy rule. So Done waits while the player whose turn it is holds tiles that spell no word, has laid nothing on (or lifted nothing from) their table this turn, and has not traded — unless the bag cannot give three, when there is nothing to trade for. `handSpells` answers for a hand (`handCanSpell`).
+ * @returns A HAND THAT SPELLS NOTHING MUST BE TRADED. John, 2026-09-28: "If no words can be formed which is possible, they must dump a tile to get 3 more. Easy rule." So Done waits while the player whose turn it is holds tiles that spell no word, has laid nothing on (or lifted nothing from) their table this turn, and has not traded — unless the bag cannot give three, when there is nothing to trade for. `handSpells` answers for a hand (`handCanSpell`).
  * @example
  * ```ts
  * import { loadTileWordsFromModule } from "@johnmorrisdotca/kumimoji/words";
@@ -195,8 +195,8 @@ function passTo(game: PartyGame, turn: number, rest: Partial<PartyGame>): PartyG
  * DONE: the end of a turn, and the device passed on. Before anybody is out,
  * to the next player still in. A player who goes out with it starts the last
  * round: everybody else still in, in order from the next, has one last turn,
- * and any of them who goes out on it shares the win (decided 2026-09-28:
- * sharing the win is correct). After the last of those, the game is over.
+ * and any of them who goes out on it shares the win (John, 2026-09-28:
+ * "Sharing the win is correct"). After the last of those, the game is over.
  *
  * The last one standing, everybody else resigned, wins by laying a tile on a
  * sound grid and pressing Done. `verdict` is the grid of the player whose turn
@@ -205,7 +205,7 @@ function passTo(game: PartyGame, turn: number, rest: Partial<PartyGame>): PartyG
  * @param game - The current immutable shared-bag party game.
  * @param verdict - The native word and connectivity verdict for this grid.
  * @param handSpells - Whether a hand can form any accepted word.
- * @returns DONE: the end of a turn, and the device passed on. Before anybody is out, to the next player still in. A player who goes out with it starts the last round: everybody else still in, in order from the next, has one last turn, and any of them who goes out on it shares the win (decided 2026-09-28: sharing the win is correct). After the last of those, the game is over.
+ * @returns DONE: the end of a turn, and the device passed on. Before anybody is out, to the next player still in. A player who goes out with it starts the last round: everybody else still in, in order from the next, has one last turn, and any of them who goes out on it shares the win (John, 2026-09-28: "Sharing the win is correct"). After the last of those, the game is over.
  * @example
  * ```ts
  * import { loadTileWordsFromModule } from "@johnmorrisdotca/kumimoji/words";
@@ -252,12 +252,12 @@ function nextLastTurn(game: PartyGame, out: readonly number[], rest: Partial<Par
 
 /**
  * Whether the player whose turn it is may resign: only once the bag cannot
- * give a trade, so nothing more can be got from it. Decided 2026-09-28:
- * a resign button is offered only when no tiles remain that a player can get
- * from the bag.
+ * give a trade, so nothing more can be got from it. John, 2026-09-28:
+ * "Perhaps we offer a resign button only when there are no remaining tiles
+ * they can get from the bag."
  *
  * @param game - The current immutable shared-bag party game.
- * @returns Whether the player whose turn it is may resign: only once the bag cannot give a trade, so nothing more can be got from it. Decided 2026-09-28: a resign button is offered only when no tiles remain that a player can get from the bag.
+ * @returns Whether the player whose turn it is may resign: only once the bag cannot give a trade, so nothing more can be got from it. John, 2026-09-28: "Perhaps we offer a resign button only when there are no remaining tiles they can get from the bag."
  * @example
  * ```ts
  * import { mayResign, startParty } from "@johnmorrisdotca/kumimoji";
@@ -278,11 +278,11 @@ export function mayResign(game: PartyGame): boolean {
  * it is their last turn ended without going out. Otherwise the game goes on
  * with whoever is still in; and when nobody is — the last one standing
  * resigned too — it ends tied between everybody who resigned since a player
- * still in last pressed Done. Decided: if, as the turns pass, someone else
- * can't go and has to resign, they are tied.
+ * still in last pressed Done. John: "if you resign, as the turns pass, if
+ * someone else can't go and has to resign then they are tied."
  *
  * @param game - The current immutable shared-bag party game.
- * @returns RESIGN: the player whose turn it is is out of the game, their table kept for the finish, and their turn passed over from then on. In the last round it is their last turn ended without going out. Otherwise the game goes on with whoever is still in; and when nobody is — the last one standing resigned too — it ends tied between everybody who resigned since a player still in last pressed Done. Decided: if, as the turns pass, someone else can't go and has to resign, they are tied.
+ * @returns RESIGN: the player whose turn it is is out of the game, their table kept for the finish, and their turn passed over from then on. In the last round it is their last turn ended without going out. Otherwise the game goes on with whoever is still in; and when nobody is — the last one standing resigned too — it ends tied between everybody who resigned since a player still in last pressed Done. John: "if you resign, as the turns pass, if someone else can't go and has to resign then they are tied."
  * @example
  * ```ts
  * import { resign, startParty } from "@johnmorrisdotca/kumimoji";

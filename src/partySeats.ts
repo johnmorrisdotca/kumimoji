@@ -5,9 +5,9 @@ import { tileFace } from "./tileFace.ts";
 import { KUMIMOJI_PARTY } from "./tiles.constants.ts";
 
 /**
- * JUMPING IN AND OUT OF A PASS-AND-PLAY GAME. Decided 2026-09-28: people can
- * jump in and out of a game, and all their tiles go back to the pot; computer
- * players can be added too.
+ * JUMPING IN AND OUT OF A PASS-AND-PLAY GAME. John, 2026-09-28: "People can
+ * jump in and out of a game at which point all their tiles go back to the
+ * pot. Also you can add computer bots."
  *
  * Both happen from the pass screen, between turns, never on somebody's desk.
  * Pure, like every rule here: each returns a new game, or the one it was

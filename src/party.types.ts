@@ -100,8 +100,9 @@ export type PartyGame = {
   out: readonly number[];
   /**
    * THE LAST ROUND: null until somebody goes out, then the players still to
-   * take their one last turn, in order. Decided 2026-09-28: once one person
-   * goes out the remaining players get one last move, which makes it fair.
+   * take their one last turn, in order. John, 2026-09-28: "once one person
+   * goes out the remaining players get one last move. That should make it
+   * fair."
    */
   lastTurns: readonly number[] | null;
   /** The players who resigned, in the order they did: their turns are passed over from then on. */
