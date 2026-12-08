@@ -231,12 +231,12 @@ export function liftAll(play: TilePlay): TilePlay {
 }
 
 /**
- * The hand in order (decided 2026-09-28: the hand is sorted
- * alphabetically by letter): English A to Z, Japanese あいうえお, which is the order
+ * The hand in order (John, 2026-09-28: "it gets sorted for letters
+ * alphabetically"): English A to Z, Japanese あいうえお, which is the order
  * of the kana's tile codes, and the wilds last as they came.
  *
  * @param play - The current immutable solo-game progress.
- * @returns The hand in order (decided 2026-09-28: the hand is sorted alphabetically by letter): English A to Z, Japanese あいうえお, which is the order of the kana's tile codes, and the wilds last as they came.
+ * @returns The hand in order (John, 2026-09-28: "it gets sorted for letters alphabetically"): English A to Z, Japanese あいうえお, which is the order of the kana's tile codes, and the wilds last as they came.
  * @example
  * ```ts
  * import { deal, sortHand } from "@johnmorrisdotca/kumimoji";

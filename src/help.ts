@@ -2,11 +2,11 @@ import type { TilePlay } from "./play.ts";
 import type { TileWords } from "./tileWords.ts";
 
 /**
- * HELP: THE HAND ARRANGED INTO A WORD. Decided 2026-09-28: a help button next
- * to the sort button arranges the letters in the hand into words. Each press
- * cycles through a different word. It is a little like cheating, but the
- * player still has to find a place for the word on the table, so it is not
- * very powerful.
+ * HELP: THE HAND ARRANGED INTO A WORD. John, 2026-09-28: "a help button next
+ * to the sort button where if you click it, the letters in your board are all
+ * arranged to make words. Every time you click the help button it cycles
+ * through a different word… Even though it's a little cheating, they still
+ * have to find a place for it on the board so it's not super powerful."
  *
  * Chosen on the set-up screen or not at all (the puzzles' `hints=1`), and each
  * press is counted as a hint, so a helped game is kept and priced as one.
