@@ -5,10 +5,10 @@ import { mayTrade, type TilePlay, tilesLeft } from "./play.ts";
 import { KUMIMOJI_PARTY, kumimojiTileCount } from "./tiles.constants.ts";
 
 /**
- * PASS AND PLAY: two to eight people round one device. John, 2026-09-28:
- * "after you finish your move, you say you're done and… the screen will cover
- * until the next person comes… then they can see their tiles and they play the
- * game and then it rotates."
+ * PASS AND PLAY: two to eight people round one device. Decided 2026-09-28:
+ * after a player finishes a move they say they are done, the screen covers
+ * until the next person comes, then that person sees their tiles and plays,
+ * and the turn rotates.
  *
  * One bag for everybody, read as a line exactly as the solo game reads it
  * (`play.ts`), and a hand and a table for each player. A player's turn is
@@ -262,15 +262,15 @@ export function seatPlay(game: PartyGame): TilePlay {
 }
 
 /**
- * ONE TRADE A TURN. John, 2026-09-29, after a player traded over and over and
- * built up a hand: "if they swap tiles … give them a chance to lay some tiles
- * but cannot ask for another swap until next turn." A trade gives one tile and
+ * ONE TRADE A TURN. Decided 2026-09-29, after a player traded over and over and
+ * built up a hand: after a swap the player may lay some tiles but cannot ask
+ * for another swap until the next turn. A trade gives one tile and
  * takes three, so trading without end lets one player take the bag from the
  * others. After a trade the player may still lay, lift and draw, and press
  * Done; the next trade is on their next turn.
  *
  * @param game - The current immutable shared-bag party game.
- * @returns ONE TRADE A TURN. John, 2026-09-29, after a player traded over and over and built up a hand: "if they swap tiles … give them a chance to lay some tiles but cannot ask for another swap until next turn." A trade gives one tile and takes three, so trading without end lets one player take the bag from the others. After a trade the player may still lay, lift and draw, and press Done; the next trade is on their next turn.
+ * @returns ONE TRADE A TURN. Decided 2026-09-29, after a player traded over and over and built up a hand: after a swap the player may lay some tiles but cannot ask for another swap until the next turn. A trade gives one tile and takes three, so trading without end lets one player take the bag from the others. After a trade the player may still lay, lift and draw, and press Done; the next trade is on their next turn.
  * @example
  * ```ts
  * import { mayTradeThisTurn, startParty } from "@johnmorrisdotca/kumimoji";
@@ -430,15 +430,15 @@ export function drawAll(game: PartyGame): PartyGame {
 }
 
 /**
- * WHOSE TABLE IS SHOWN. Nothing in a pass-and-play game is secret — John,
- * 2026-09-28: "there are no secrets because they are face up" — so every
+ * WHOSE TABLE IS SHOWN. Nothing in a pass-and-play game is secret (decided
+ * 2026-09-28: every tile is face up), so every
  * table and every hand can be looked at by anybody, read-only. The pass
  * screen opens on the table of whoever has just played (the first player's,
  * before anybody has), and a swipe steps round every player in seat order,
  * resigned ones included.
  *
  * @param game - The current immutable shared-bag party game.
- * @returns WHOSE TABLE IS SHOWN. Nothing in a pass-and-play game is secret — John, 2026-09-28: "there are no secrets because they are face up" — so every table and every hand can be looked at by anybody, read-only. The pass screen opens on the table of whoever has just played (the first player's, before anybody has), and a swipe steps round every player in seat order, resigned ones included.
+ * @returns WHOSE TABLE IS SHOWN. Nothing in a pass-and-play game is secret (decided 2026-09-28: every tile is face up), so every table and every hand can be looked at by anybody, read-only. The pass screen opens on the table of whoever has just played (the first player's, before anybody has), and a swipe steps round every player in seat order, resigned ones included.
  * @example
  * ```ts
  * import { passViewStart, startParty } from "@johnmorrisdotca/kumimoji";

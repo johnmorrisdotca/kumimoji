@@ -7,7 +7,7 @@ import { KANA_TILE_START, KANA_WILD_START, tileFace } from "./tileFace.ts";
  * itself, and any wild — blank or given a face — is the wild. The same answer
  * the loaded list's `familyKey` gives (`tileWords.ts`), for code that must
  * never load a dictionary: the server checking a party table's move on
- * several devices (docs/plans/party-online/README.md, John 2026-09-29: the
+ * several devices (docs/plans/party-online/README.md, decided 2026-09-29: the
  * browser checks the words, the server only that the tiles are real).
  * `tileFamily.test.ts` holds the two to one another.
  *

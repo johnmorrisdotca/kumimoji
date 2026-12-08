@@ -1,7 +1,7 @@
 /**
  * JAPANESE KUMIMOJI'S TILES ARE THE 45 BASE KANA, and every other kana is one
- * of them played another way. John, 2026-09-28: "any letters can have it work
- * like the HA letter", and of を, combine it "with something similar".
+ * of them played another way. Decided 2026-09-28: any letter can work
+ * like the HA letter, and を is combined with a similar kana.
  *
  * - A voiced or half-voiced kana is its base: が is か, ば and ぱ are は.
  * - A small kana is its large one: ゃ is や, っ is つ.
@@ -58,8 +58,8 @@ export function tileKana(kana: string): string | null {
 
 /**
  * WHAT A TILE SHOWS SMALL IN ITS CORNER: the other ways it is commonly played
- * (John, 2026-09-28: "the tiles like Yu can show the regular and small version
- * in that tile to show its versatility"). Only the forms a player reaches for;
+ * (decided 2026-09-28: tiles like Yu show the regular and the small version
+ * in the tile, to show its versatility). Only the forms a player reaches for;
  * the rare ones (ぁ, ゎ, ゔ) still play, and the rules say so.
  *
  * @example

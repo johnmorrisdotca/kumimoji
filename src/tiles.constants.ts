@@ -4,8 +4,8 @@ import type { KumimojiLength } from "./kumimoji.types.ts";
  * KUMIMOJI 組文字: build one crossword of your own from letter tiles drawn
  * from a bag, and draw more whenever the hand is used and the grid is sound.
  *
- * Every number the game is played by is here, in one table each, so John can
- * tune the game without reading the code that plays it.
+ * Every number the game is played by is here, in one table each, so the game can
+ * be tuned without reading the code that plays it.
  */
 
 /**
@@ -59,8 +59,8 @@ export const TILE_MIX: Readonly<Record<string, number>> = {
  * one of any kana that comes out below one; measured that way, English comes
  * out the shape of the table above. So ぬ, へ, ね, ろ, れ, む and の are the
  * hard tiles, Japanese's Q, X and Z, and う, ん, い and し, which end and join
- * everything, are its E's. John, 2026-09-28: "the letters that you don't
- * really wanna get… should really be low counts just like Z and XNQ".
+ * everything, are its E's. Decided 2026-09-28: the letters that are
+ * hard to get should have low counts, just like Z, X, N and Q.
  *
  * Fixed here rather than taken from the monthly dictionary refresh, which
  * prints what it measures beside this table (`scripts/word-lists-ja.mjs`): a
@@ -131,9 +131,8 @@ export const JAPANESE_TILE_MIX: Readonly<Record<string, number>> = {
 export const TILE_MIX_TOTAL = Object.values(TILE_MIX).reduce((sum, count) => sum + count, 0);
 
 /**
- * THERE IS NO BOARD. John, 2026-09-26: "curious if we just have a large board
- * that iphone users have to zoom in and out, scroll, etc… since literally
- * there is no board in the real world game." The tiles lie on a table that
+ * THERE IS NO BOARD. Decided 2026-09-26: a large table that iPhone users zoom and scroll,
+ * since there is no board in the real-world game. The tiles lie on a table that
  * grows with them (`tableView.ts`), so a grid is as wide and as tall as its
  * player builds it. This is only the most a finished grid may measure either
  * way before the check refuses it unread: fifty tiles in one line is fifty.
@@ -147,8 +146,8 @@ export const TILE_MIX_TOTAL = Object.values(TILE_MIX).reduce((sum, count) => sum
 export const KUMIMOJI_GRID_MOST = 60;
 
 /**
- * THE HANDS, which are the puzzle's sizes: the tiles a game opens with. John,
- * 2026-09-26: "you were given seven or 11 starting tiles". Three is for the
+ * THE HANDS, which are the puzzle's sizes: the tiles a game opens with. Decided
+ * 2026-09-26: a player is given seven or 11 starting tiles. Three is for the
  * browser tests alone — a game that can be finished in a few presses — and is
  * never offered on the set-up screen.
  *
@@ -285,15 +284,15 @@ export const KUMIMOJI_SCORE = { tile: 10, slowestMsATile: 30_000 } as const;
 
 /**
  * PASS AND PLAY: up to eight people round one device, each with a hand and a
- * table of their own from one shared bag (`party.ts`). John, 2026-09-28: "pass
- * and play with up to eight players". One player is the solo game, unchanged.
+ * table of their own from one shared bag (`party.ts`). Decided 2026-09-28: pass
+ * and play with up to eight players. One player is the solo game, unchanged.
  * A name is optional and kept to a line: it is shown on the cover and the
  * finish, never sent anywhere.
  */
 /**
  * `doubleFrom`: from this many players the set-up screen recommends the Double
- * set, and chooses it when the count reaches it (John, 2026-09-28: "when having
- * 6 or more players, we should recommend the double size 288 version"); in
+ * set, and chooses it when the count reaches it (decided 2026-09-28: with 6 or
+ * more players, recommend the double size, 288 tiles); in
  * Japanese, which has no Double, the Full game instead.
  *
  * @example
