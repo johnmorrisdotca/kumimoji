@@ -64,12 +64,18 @@ for (const width of [390, 828, 1280])
     await page.setViewportSize({ width, height: 900 });
     await page.goto(`http://steady.test/${PAGE}`);
     await expect(page.locator(BOARD).first()).toBeVisible();
-    await page.locator('[data-lang="en"]').first().click();
+    await page.locator("header kazoku-menu.fam-menu button.opener").click();
+    await page.locator('kazoku-language-picker button[data-v="en"]').click();
+    await page.keyboard.press("Escape");
     const english = await places(page);
-    await page.locator('[data-lang="ja"]').first().click();
+    await page.locator("header kazoku-menu.fam-menu button.opener").click();
+    await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+    await page.keyboard.press("Escape");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     const japanese = await places(page);
-    await page.locator('[data-lang="en"]').first().click();
+    await page.locator("header kazoku-menu.fam-menu button.opener").click();
+    await page.locator('kazoku-language-picker button[data-v="en"]').click();
+    await page.keyboard.press("Escape");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     const back = await places(page);
     for (const [name, one] of [

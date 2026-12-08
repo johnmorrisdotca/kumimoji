@@ -2,7 +2,6 @@
 // Plain JavaScript, so that reading files needs no Node types. `pnpm docs:make` rewrites what is made.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import process from "node:process";
 import { pathToFileURL } from "node:url";
 import { FAMILY, familyRepo } from "@johnmorrisdotca/kazoku-ui/family-template";
 import ts from "typescript";

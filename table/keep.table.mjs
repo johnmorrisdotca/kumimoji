@@ -44,7 +44,9 @@ test("a game saves as JSON and as text", async ({ page }) => {
     /^Kumimoji: English, a hand of 3, seed 44\nN O W\nHand: empty\nIn the bag: 2\nTime: 0:\d\d\n$/,
   );
   // In Japanese the text is Japanese.
-  await tap(page, '[data-lang="ja"]');
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+  await page.keyboard.press("Escape");
   expect((await saved(page, '#table [data-testid="km-save-text"]')).text).toMatch(
     /^組み文字: 英語、手札3枚、シード 44\nN O W\n手札: なし\n袋の残り: 2枚\n時間: 0:\d\d\n$/,
   );

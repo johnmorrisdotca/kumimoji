@@ -119,7 +119,7 @@ const page = `<!doctype html>
       <p class="credits fam-fine"><span data-say="credits"></span> <a href="https://github.com/johnmorrisdotca/kumimoji/blob/main/NOTICE.md" data-say="creditsLink"></a></p>
       ${familyFooter({ id })}
     </main>
-    <script>${FAMILY_SCRIPT}</script>
+    <script>${FAMILY_SCRIPT}</script>\n<script type="module" src="kazoku-parts.js"></script>
     <script type="module" src="dist/element-define.js"></script>
     <script type="module" src="demo.js"></script>
   </body>
@@ -161,7 +161,7 @@ const builderParts = {
   }),
   unreviewed: familyUnreviewed({ id }),
   footer: familyFooter({ id }),
-  script: `<script>${FAMILY_SCRIPT}</script>`,
+  script: `<script>${FAMILY_SCRIPT}</script>\n<script type="module" src="kazoku-parts.js"></script>`,
 };
 writeFileSync(
   "site/builder.html",
