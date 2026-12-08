@@ -2,7 +2,7 @@
 // header, the address, and what a device remembers.
 import { expect, test } from "@playwright/test";
 
-import { open, PLAYING, SMALL, sound, state, tap } from "./table.mjs";
+import { open, PLAYING, SMALL, sound, state } from "./table.mjs";
 
 test("the chooser turns the page and the table's words to Japanese, and the tiles stay as they were", async ({
   page,
@@ -11,7 +11,9 @@ test("the chooser turns the page and the table's words to Japanese, and the tile
   let s = await state(page);
   expect(s.lang).toBe("en");
   expect(s.unreviewed).toBe(false);
-  await tap(page, '[data-lang="ja"]');
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+  await page.keyboard.press("Escape");
   s = await sound(page, errors);
   expect(s.lang).toBe("ja");
   expect(s.unreviewed).toBe(true);
@@ -21,7 +23,9 @@ test("the chooser turns the page and the table's words to Japanese, and the tile
   expect(s.keep).toEqual(["JSONで保存", "テキストで保存", "ゲームを読み込む"]);
   expect(s.hand).toEqual(["n", "w", "o"]);
   expect(s.japanese).toBe(false);
-  await tap(page, '[data-lang="en"]');
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="en"]').click();
+  await page.keyboard.press("Escape");
   s = await sound(page, errors);
   expect(s.lang).toBe("en");
   expect(s.unreviewed).toBe(false);
@@ -37,12 +41,16 @@ test("the address asks for a language, and a device remembers the one chosen", a
   const bare = SMALL.replace("&lang=en", "");
   await page.goto(`http://kumimoji.test/${bare}`);
   await expect(page.locator(PLAYING)).toBeVisible();
-  await tap(page, '[data-lang="ja"]');
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+  await page.keyboard.press("Escape");
   await page.goto(`http://kumimoji.test/${bare}`);
   await expect(page.locator('#table [data-testid="km-sort"]')).toHaveText("並べ替え");
   s = await sound(page, errors);
   expect(s.lang).toBe("ja");
-  await tap(page, '[data-lang="en"]');
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="en"]').click();
+  await page.keyboard.press("Escape");
   await page.goto(`http://kumimoji.test/${bare}`);
   await expect(page.locator('#table [data-testid="km-sort"]')).toHaveText("Sort");
 });

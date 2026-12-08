@@ -14,9 +14,13 @@ test("the table in a tag is on the page, dealt from its seed, and speaks the pag
   await expect(tag.locator("[data-hand]")).toHaveCount(3);
   await expect(page.locator('[data-testid="tag"] [data-testid="km-keep"]')).toHaveCount(0);
   await expect(tag.locator('[data-testid="km-status"]')).toContainText("tiles left in the bag");
-  await tap(page, '[data-lang="ja"]');
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="ja"]').click();
+  await page.keyboard.press("Escape");
   await expect(tag.locator('[data-testid="km-status"]')).toContainText("袋の残り");
-  await tap(page, '[data-lang="en"]');
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator('kazoku-language-picker button[data-v="en"]').click();
+  await page.keyboard.press("Escape");
   await expect(tag.locator('[data-testid="km-status"]')).toContainText("tiles left in the bag");
   await sound(page, errors);
 });

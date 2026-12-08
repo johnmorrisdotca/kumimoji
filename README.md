@@ -23,7 +23,7 @@ In English and in Japanese kana. The rules as pure, seeded TypeScript, two word 
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kumimoji/main/docs/images/hero-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/kumimoji/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, in English: the page's header with its language chooser and cloth swatches, the choices for tiles, hand and wild tiles, and a green table with a crossword half built from the words SYNDIC, MAUP and PA crossing, one tile left in the hand and the buttons to draw, trade, sort and lift all." width="720">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/kumimoji/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, in English: the page's header, the choices for tiles, hand and wild tiles, and a green table with a crossword half built from SYNDIC, MAUP and PA crossing, one tile left in the hand and the buttons under it." width="720">
 </picture>
 <br><em>An English game half way, on a desk: a crossword of SYNDIC and the words that cross it.</em>
 </td>
@@ -44,20 +44,18 @@ the clock, or at a table of two to eight sharing one bag.
 
 - **What is different.** A game is dealt from a seed by laying a crossword
   first, so every bag can be finished and two players racing a seed get the
-  same tiles in the same order. It plays in Japanese as well as English, on
-  45 kana tiles. And a finished grid is checked in time proportional to its
-  size, so a server can check every game handed in.
+  same tiles. It plays in Japanese as well as English, on 45 kana tiles. A
+  finished grid is checked in time proportional to its size.
 - **What it costs a project.** No dependencies. The word lists are large, and
   are fetched only when a game first needs them.
 
 > **The word lists have licences of their own.** The code is MIT. The English
-> list is from SCOWL, under a permissive licence whose notice must travel with
-> the list. **The Japanese list is derived from JMdict and is under
+> list is from SCOWL, under a permissive licence whose notice must travel with it. **The Japanese list is derived from JMdict and is under
 > [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): attribution
 > and share-alike.** If you pass the Japanese list on, or a list made from it,
 > you must credit JMdict and the EDRDG and share it under the same licence.
 > [The word lists and their licences](#the-word-lists-and-their-licences) has
-> the whole of it, and [NOTICE.md](./NOTICE.md) the notices themselves.
+> the whole of it, and [NOTICE.md](./NOTICE.md) the notices.
 
 ## Play in 30 seconds
 
@@ -97,16 +95,12 @@ Or with nothing to install, [play a game in the demo](https://johnmorrisdotca.gi
 
 ## Who it is for
 
-- **Games sites and apps.** A finished word game to put on a page: the table
-  in one call, or the rules under a board of your own.
+- **Games sites and apps.** The table in one call, or the rules under a board of your own.
 - **Anybody building a tile word game.** Dealing, laying, wild tiles, trades,
-  judging a grid, a table of players with a last round, and a computer player,
-  all tested.
-- **Races and daily puzzles.** A seed deals one bag, the same for everybody,
-  and `checkKumimoji` checks a finished grid against it without searching.
-- **Japanese.** A word game that plays in kana, with が on the か tile and ゃ
-  on the や tile, and a list of 162,324 readings.
-- **Learners and teachers** of English or Japanese spelling.
+  judging a grid, a table of players and a computer player, all tested.
+- **Races and daily puzzles.** A seed deals one bag for everybody, and
+  `checkKumimoji` checks a finished grid against it without searching.
+- **Japanese.** A word game that plays in kana, with a list of 162,324 readings.
 
 ## Features
 
@@ -117,17 +111,15 @@ Or with nothing to install, [play a game in the demo](https://johnmorrisdotca.gi
   162,324 Japanese readings, of 2 to 15 tiles.
 - **Wild tiles** that take any letter or kana, and are read as that in every
   word they are part of.
-- **Trades.** A tile you cannot use goes back into the bag for three.
+- **Trades.** A tile you cannot use goes back in the bag for three.
 - **Diagonals**, if chosen: every diagonal run of three or more must be a word
   too.
-- **Three lengths.** A short game, half the set, or all 144 tiles; and two
-  English sets at once.
+- **Three lengths.** A short game, half the set, or all 144 tiles, or two English sets.
 - **The rules as plain functions.** A game in progress is a value (`TilePlay`):
-  `deal`, `placeFromHand`, `moveOnTable`, `liftToHand`, `draw` and `trade` each
-  return a new one.
+  `deal`, `placeFromHand`, `moveOnTable`, `liftToHand`, `draw` and `trade` return a new one.
 - **A table of two to eight** sharing one bag, with a last round, resigning,
   joining and leaving, kept as text, and a computer player for any seat.
-- **Help**, if chosen: the words the hand's own tiles spell.
+- **Help**, if chosen: the words the hand's tiles spell.
 - **A table to play on.** `mountKumimoji` plays a whole game alone in plain
   DOM, saves it and loads it back; `KumimojiBoard` draws a grid in React.
 - **A tag.** `<kumimoji-table>` is the same game in one element, with no
@@ -141,7 +133,7 @@ Or with nothing to install, [play a game in the demo](https://johnmorrisdotca.gi
 
 ### What's in it
 
-Each picture is the table the package draws, taken from [the demo](https://johnmorrisdotca.github.io/kumimoji/) with `pnpm screenshots:readme`, in light and dark. The game is dealt from a seed, and the words are laid by the package's own computer player, so the same pictures come again.
+Each picture is the table the package draws, taken from [the demo](https://johnmorrisdotca.github.io/kumimoji/) with `pnpm screenshots:readme`, in light and dark, from a seeded game played by the package's own computer player.
 
 <table>
 <tr>
@@ -382,21 +374,18 @@ fetches when a game is first dealt.
 
 ### What a developer gets
 
-- **Typed results.** TypeScript types for everything, with a doc comment on
-  every export, which a test holds.
+- **Typed results.** TypeScript types for everything, and a doc comment on every export.
 - **A game you can keep.** `kumimojiToJSON` and `kumimojiFromJSON`, and plain
-  text; what is read back is dealt again from its seed and checked against
-  its bag, never trusted.
+  text; what is read back is dealt again from its seed and checked, never trusted.
 - **No dependencies**, ES modules, a `default` export condition so that
-  `require()` loads it too (Node 22 and later), and a `sideEffects` list that
-  names only the files that define the tag and register the word lists.
+  `require()` loads it too (Node 22 and later), and a `sideEffects` list of only
+  the files that define the tag and register the word lists.
 - **Sizes.** The rules, the computer player and the table of players are
   about 44 kB minified (16 kB gzipped); the table for a page is 34 kB (13 kB).
   The English list is 606 kB (277 kB gzipped) and the Japanese 715 kB
-  (394 kB), each a file of its own that is fetched only when a game in that
-  language is first dealt.
+  (394 kB), each fetched only when a game in that language is first dealt.
 - **Where it runs.** Current Chrome, Edge, Firefox and Safari, on a desk or a
-  phone. The rules have no DOM in them and run in Node 22 and later, Deno,
+  phone. The rules have no DOM and run in Node 22 and later, Deno,
   Bun and web workers.
 
 The cookbook, with the output of each example, is under [Examples](#examples).
@@ -499,25 +488,6 @@ wordsInHand(play.hand, words); // → ["by"]
 
 `wordsInHand` is the same list a player is offered as help when the game was set up with it.
 
-### A computer's turn, step by step
-
-`planComputerTurn(game, words)` lists a computer seat's whole turn as steps, in order, for a page to show one at a time; `afterComputerTurn` is the game after all of them:
-
-```ts
-import "@johnmorrisdotca/kumimoji/words";
-import { afterComputerTurn, endTurn, generateKumimoji, handCanSpell, judgeWithWords, loadTileWords, nameOf, planComputerTurn, seatPlay, startParty } from "@johnmorrisdotca/kumimoji";
-
-const words = await loadTileWords("english");
-const settings = { size: 7, level: "hard", seed: 2026, gameLength: "short", language: "english", doubleSet: false, diagonals: false, hints: false } as const;
-let game = startParty(settings, generateKumimoji(7, "hard", 2026).givens, ["Ann", { name: "Computer", computer: true }]);
-game = endTurn(game, judgeWithWords(seatPlay(game).tiles, words), (hand) => handCanSpell(hand, words));   // Ann passes
-nameOf(game, game.turn); // → "Computer 1"
-
-const steps = planComputerTurn(game, words);
-steps.map(({ said }) => (said.kind === "laid" ? `laid ${said.word}` : said.kind)); // → ["laid enamor", "traded", "laid cate", "drew", "done"]
-nameOf(afterComputerTurn(game, words), 0); // → "Ann"
-```
-
 ### Points for a finished game
 
 A finished game scores 10 a tile, and up to as much again for speed (this one is 770 points at a minute and a half, and 500 at fifteen minutes, when no speed bonus is left). A server that has checked a grid can award the same points the table shows:
@@ -585,10 +555,10 @@ mountKumimoji(document.getElementById("table")!, {
 1. Everyone starts with a hand of tiles from the bag: 7 or 11.
 2. Lay your tiles on the table as a crossword of your own. Every run of two or
    more tiles, across and down, must be a word, and every tile must join the
-   one crossword. Move tiles and take them back as often as you like.
+   one crossword. Move or take back tiles as often as you like.
 3. When your hand is empty and the crossword is sound, draw the next tile. At
    a table, everyone draws together.
-4. Stuck with a tile you cannot use? Trade it for three from the bag.
+4. Stuck with a tile? Trade it for three from the bag.
 5. A wild tile is any letter or kana you give it, and reads as that in every
    word it is part of.
 6. Near the end of the bag, a player who lays their last tile in a sound
@@ -766,24 +736,7 @@ kumimojiToText(saved); // → "Kumimoji: English, a hand of 3, seed 44\nS N O W\
 kumimojiToText(saved, KUMIMOJI_STRINGS.ja).split("\n")[0]; // → "組み文字: 英語、手札3枚、シード 44"
 ```
 
-The JSON, as `kumimojiToJSON` writes it:
-
-```json
-{
-  "format": 1,
-  "game": "kumimoji",
-  "generator": "kumimoji 1.7.1",
-  "size": 3,
-  "level": "hard",
-  "seed": 44,
-  "language": "english",
-  "gameLength": "short",
-  "doubleSet": false,
-  "diagonals": false,
-  "progress": "4:::snow",
-  "elapsedMs": 65000
-}
-```
+The JSON has `format`, `game`, `generator`, `size`, `level`, `seed`, `language`, `gameLength`, `doubleSet`, `diagonals`, `progress` (`"4:::snow"` above) and `elapsedMs`.
 
 - **The JSON reads back in, and nothing in it is trusted.** `kumimojiFromJSON`
   deals the bag again from the seed, and opens the game only if every tile in
@@ -791,8 +744,7 @@ The JSON, as `kumimojiToJSON` writes it:
   given back. A B nobody drew, a later `format`, another game's file or
   anything that is not JSON resolves to `null`. It is a promise because it
   loads the word list of the game's language first.
-- **`format`** is `KUMIMOJI_EXPORT_FORMAT`, and goes up only when a reader of
-  the old shape would be wrong about the new one.
+- **`format`** is `KUMIMOJI_EXPORT_FORMAT`, raised only when an old reader would misread the new shape.
 - **`progress`** is what `encodeTileProgress` writes: how many tiles have been
   taken, the tiles traded back, the hand in its order, and the grid
   (`encodeGrid`), with colons between. `decodeTileProgress(progress, bag,
@@ -800,12 +752,7 @@ The JSON, as `kumimojiToJSON` writes it:
 - **The text** is the crossword as it lies, for a chat or a note:
   `gridToText(tiles, language)` alone is the grid, English letters spaced with
   a dot for an empty square, kana side by side with a full-width dot.
-- **There is no CSV.** A crossword is not a table of rows, and a spreadsheet
-  has nothing to do with one.
-- **A table of players** is kept by `encodeParty` and read by `decodeParty`,
-  as above.
-- **In the table** it is *Save and load*, under the buttons: save as JSON or
-  as text, and load a saved game back, its clock going on from where it was.
+- **In the table** it is *Save and load*, under the buttons, and the clock goes on from where it was.
 
 ## The word lists and their licences
 
@@ -836,13 +783,12 @@ hold.
 
 A real word the table calls "not a word", or a word it accepts that it should
 not: open a [*word list*](https://github.com/johnmorrisdotca/kumimoji/issues/new?template=word-list.md)
-issue. The lists are not edited by hand, so a word may have to be changed at
-its source.
+issue. The lists are not edited by hand.
 
 ### Loading them
 
 In a browser, `loadTileWords(language)` fetches the list as its own module
-the first time it is needed, so no page carries it that does not deal a game.
+the first time it is needed.
 On a server, in a test or in a script there is no browser to fetch it, and the
 `words` entry reads the lists from this package's files instead. Import it
 once, before anything that deals or judges:
@@ -860,7 +806,7 @@ tileWords("english") === words; // → true
 ```
 
 `tileWords(language)` hands back the list already loaded, and throws where it
-has not been: a check that cannot read the list must not answer. A `TileWords`
+has not been. A `TileWords`
 has `allowed` (every word), `byLength`, the tile `mix`, and the functions that
 turn tiles into words: `glyphOf`, `soundOf`, `wordOf`, `wildFor`, `isWild`,
 `wildSound`, `inventoryKey`, `familyKey`, `formsOf`, `wildOptions` and
@@ -934,10 +880,8 @@ The props of `KumimojiBoard` (`tiles`, `verdict`, `glyphOf`, `onSquare`, `held`,
 
 ## Theming
 
-Every colour is a CSS variable on `.km-root`. Set them in your stylesheet on
-`.km-root` with a selector more specific than the table's own, such as
-`#table .km-root`, or pass them as `theme`, which sets them
-on the table itself and so wins in light and dark alike.
+Every colour is a CSS variable on `.km-root`. Set them in your stylesheet with a selector more specific than the table's own, such as
+`#table .km-root`, or pass them as `theme`, which wins in light and dark alike.
 
 | Variable | What it sets | Light | Dark |
 | --- | --- | --- | --- |
@@ -955,7 +899,7 @@ on the table itself and so wins in light and dark alike.
 | `--km-radius` | The table's corners | `12px` | the same |
 | `--km-font` | The typeface | `system-ui, …` | the same |
 
-A slate table with ivory tiles, a little smaller:
+A slate table with ivory tiles:
 
 ```js no-run
 import { mountKumimoji } from "@johnmorrisdotca/kumimoji/ui";
@@ -965,8 +909,7 @@ mountKumimoji(document.getElementById("table"), {
 });
 ```
 
-`KumimojiBoard` draws with colours of its own; style it through its `style`
-and `className`.
+`KumimojiBoard` has colours of its own; style it through `style` and `className`.
 
 ## Limits
 
@@ -984,22 +927,18 @@ and `className`.
 ## Accessibility
 
 - **A keyboard plays it.** Every square and every tile in the hand is a button
-  with a name. Tab lands on one square of the table and on one tile of the
-  hand, the arrow keys move between squares (and Left, Right, Home and End
-  between the hand's tiles), Enter or Space picks a tile up and lays it, and
-  Escape lets go of a tile you have picked up. The keyboard stays where it was
-  after each move, including on the buttons under the table, and the table's
-  description says so.
-- **What is happening is said.** The line above the table, with the tiles left
-  and the time, and the line saying which runs are not words, are polite live
-  regions, and so is the note after saving or loading.
-- **Targets are big enough.** Every button is at least 44 pixels each way,
-  which a test holds at a phone's width.
+  with a name. Tab lands on one square and one tile, the arrow keys move
+  between squares (Left, Right, Home and End between the hand's tiles), Enter
+  or Space picks a tile up and lays it, and Escape lets go. The keyboard stays
+  where it was after each move, and the table's description says so.
+- **What is happening is said.** The line above the table, the line saying which
+  runs are not words, and the note after saving or loading are polite live regions.
+- **Targets are big enough.** Every button is at least 44 pixels each way, held by a test.
 - **Not by colour alone.** A run that is not a word is ringed and listed in
   words; a tile apart from the crossword is faded and said so.
-- **Motion.** There is none to reduce: the table has no animation.
+- **Motion.** The table has no animation.
 - **Not yet.** Letters cannot be typed to lay a tile, and a screen reader hears
-  the table as a grid of squares, not as the words they make.
+  a grid of squares, not the words they make.
 
 ## Browser support
 
@@ -1016,8 +955,7 @@ English letters or Japanese kana: the `language` option. **The table's words**,
 its buttons and status lines, are English, Japanese or French: `locale`, or the
 page's `lang`, changed at any time with `setLocale`. An English page can play kana.
 
-The demo has a chooser of its own, follows the browser's language on a first
-visit, and takes `?lang=ja` or `?lang=en` in the address. **Japanese:
+The demo takes `?lang=ja` or `?lang=en` in the address. **Japanese:
 included; not yet reviewed by a native reader. Corrections welcome.** Every
 Japanese string is listed beside its English in
 [docs/strings-ja.md](./docs/strings-ja.md), and there is an
@@ -1031,8 +969,7 @@ kumimojiSay(KUMIMOJI_STRINGS.ja.left, { n: 12, time: "1:05" }); // → "袋の�
 kumimojiStrings("en", { draw: "Robar" }).draw; // → "Robar"
 ```
 
-A new language for the tiles is another matter: it needs a real dictionary of
-that language, whose licence lets its words be shipped.
+A new language for the tiles needs a real dictionary of that language, whose licence lets its words be shipped.
 
 ## The command line
 
@@ -1073,7 +1010,7 @@ entry (`/ui` for plain DOM, `/element` for a tag, `/react` for React), so a page
 rules carries none of it. A computer player is pure too, so its turn replays
 exactly after a reload.
 
-The file-by-file tree, with a line on each source file, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the rules (`grid`, `judge`, `play`, `generate`, `check`), the table of players (`party*`), the computer player (`computer*`), the Japanese tiles (`kana`), the word lists (`words*`), and the three faces (`ui`, `element`, `react`). Tests sit beside the code they test (`*.test.ts`). `scripts/` builds the demo
+The file-by-file tree is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the rules (`grid`, `judge`, `play`, `generate`, `check`), the table of players (`party*`), the computer player (`computer*`), the Japanese tiles (`kana`), the word lists (`words*`), and the three faces (`ui`, `element`, `react`). Tests sit beside the code they test (`*.test.ts`). `scripts/` builds the demo
 and checks the package as npm packs it, `demo/` is the page published on
 GitHub Pages, and `table/` taps it in real browsers.
 
