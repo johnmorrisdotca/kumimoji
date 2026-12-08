@@ -95,7 +95,7 @@ Or with nothing to install, [play a game in the demo](https://johnmorrisdotca.gi
 
 ## Who it is for
 
-- **Games sites and apps.** The table in one call, or the rules under a board of your own.
+- **Games sites and apps.** The table in one call, or the rules under your own board.
 - **Anybody building a tile word game.** Dealing, laying, wild tiles, trades,
   judging a grid, a table of players and a computer player, all tested.
 - **Races and daily puzzles.** A seed deals one bag for everybody, and
@@ -104,14 +104,12 @@ Or with nothing to install, [play a game in the demo](https://johnmorrisdotca.gi
 
 ## Features
 
-- **Dealt from a seed.** `generateKumimoji` lays a crossword first and deals
-  its tiles, so every bag can be finished.
+- **Dealt from a seed.** `generateKumimoji` lays a crossword first and deals its tiles, so every bag can be finished.
 - **English and Japanese.** 144 tiles in each: the English letters, or 45 base
   kana where が plays as か, ゃ as や and を as お. 110,316 English words and
   162,324 Japanese readings, of 2 to 15 tiles.
-- **Wild tiles** that take any letter or kana, and are read as that in every
-  word they are part of.
-- **Trades.** A tile you cannot use goes back in the bag for three.
+- **Wild tiles** that take any letter or kana, read as that in every word.
+- **Trades.** A tile you cannot use goes back for three.
 - **Diagonals**, if chosen: every diagonal run of three or more must be a word
   too.
 - **Three lengths.** A short game, half the set, or all 144 tiles, or two English sets.
@@ -119,15 +117,12 @@ Or with nothing to install, [play a game in the demo](https://johnmorrisdotca.gi
   `deal`, `placeFromHand`, `moveOnTable`, `liftToHand`, `draw` and `trade` return a new one.
 - **A table of two to eight** sharing one bag, with a last round, resigning,
   joining and leaving, kept as text, and a computer player for any seat.
-- **Help**, if chosen: the words the hand's tiles spell.
+- **Help**, if chosen: the words the hand spells.
 - **A table to play on.** `mountKumimoji` plays a whole game alone in plain
-  DOM, saves it and loads it back; `KumimojiBoard` draws a grid in React.
-- **A tag.** `<kumimoji-table>` is the same game in one element, with no
-  framework.
-- **One bag a day.** `kumimojiDailySeed(new Date())` is the same seed for
-  everybody, worldwide.
-- **Played from a keyboard.** Arrow keys between squares and tiles, Enter or
-  Space to pick up and lay; see [Accessibility](#accessibility).
+  DOM, with saving and loading; `KumimojiBoard` draws a grid in React.
+- **A tag.** `<kumimoji-table>` is the same game in one element.
+- **One bag a day.** `kumimojiDailySeed(new Date())` is the same seed for everybody.
+- **Played from a keyboard.** Arrow keys, Enter and Space; see [Accessibility](#accessibility).
 - **The table's words in English, Japanese and French**, and any other language by a
   table of your own. **Themeable**: every colour is a CSS variable.
 
@@ -384,9 +379,8 @@ fetches when a game is first dealt.
   about 44 kB minified (16 kB gzipped); the table for a page is 34 kB (13 kB).
   The English list is 606 kB (277 kB gzipped) and the Japanese 715 kB
   (394 kB), each fetched only when a game in that language is first dealt.
-- **Where it runs.** Current Chrome, Edge, Firefox and Safari, on a desk or a
-  phone. The rules have no DOM and run in Node 22 and later, Deno,
-  Bun and web workers.
+- **Where it runs.** Current Chrome, Edge, Firefox and Safari. The rules have
+  no DOM and run in Node 22 and later, Deno, Bun and web workers.
 
 The cookbook, with the output of each example, is under [Examples](#examples).
 
@@ -736,7 +730,24 @@ kumimojiToText(saved); // → "Kumimoji: English, a hand of 3, seed 44\nS N O W\
 kumimojiToText(saved, KUMIMOJI_STRINGS.ja).split("\n")[0]; // → "組み文字: 英語、手札3枚、シード 44"
 ```
 
-The JSON has `format`, `game`, `generator`, `size`, `level`, `seed`, `language`, `gameLength`, `doubleSet`, `diagonals`, `progress` (`"4:::snow"` above) and `elapsedMs`.
+The JSON, as `kumimojiToJSON` writes it:
+
+```json
+{
+  "format": 1,
+  "game": "kumimoji",
+  "generator": "kumimoji 1.7.1",
+  "size": 3,
+  "level": "hard",
+  "seed": 44,
+  "language": "english",
+  "gameLength": "short",
+  "doubleSet": false,
+  "diagonals": false,
+  "progress": "4:::snow",
+  "elapsedMs": 65000
+}
+```
 
 - **The JSON reads back in, and nothing in it is trusted.** `kumimojiFromJSON`
   deals the bag again from the seed, and opens the game only if every tile in
