@@ -429,6 +429,20 @@ describe("keeping the game in the browser", () => {
     expect(decodeParty(forged, family)).toBeNull();
     expect(holdsItsBag(game, family)).toBe(true);
   });
+
+  it("refuses saves with conflicting seat or turn data before restoring the table", () => {
+    const game = startParty(SETTINGS, "catdogsunxyzabcdefghijkl", ["a", "b", "c"]);
+    const kept = JSON.parse(encodeParty(game));
+    for (const changes of [
+      { lastTurns: [1, 1] },
+      { resigned: [3] },
+      { passedBy: -1 },
+      { ending: "abandoned" },
+      { players: [{ ...kept.players[0], grid: "~%zz;" }, ...kept.players.slice(1)] },
+    ]) {
+      expect(decodeParty(JSON.stringify({ ...kept, ...changes }), family)).toBeNull();
+    }
+  });
 });
 
 describe("with a real bag", () => {
