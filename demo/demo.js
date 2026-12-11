@@ -1,7 +1,6 @@
 // The demo page's own script: a game of Kumimoji alone, set up from the row above it, kept on this
 // device between visits, and spoken in the language the header's chooser picks. The language of the
 // page and the language of the tiles are two things: an English page can play kana.
-/* global familyLanguage */
 import { kumimojiDailySeed, kumimojiFromJSON, kumimojiToJSON } from "./dist/index.js";
 import { mountKumimoji } from "./dist/ui.js";
 
@@ -90,7 +89,7 @@ const oneOf = (name, values) => (values.includes(query.get(name)) ? query.get(na
 const seed = number("seed", (value) => Number.isInteger(value) && value >= 0 && value <= 0xffffffff);
 
 let table = null;
-const language = familyLanguage({
+const language = globalThis.familyLanguage({
   id: "kumimoji",
   words: WORDS,
   onChange: (lang) => {

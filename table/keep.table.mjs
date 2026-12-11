@@ -107,7 +107,7 @@ test("a game left half way is on the table again on return", async ({ page }) =>
   await lay(page, first, 0, 0);
   const left = await state(page);
   expect(Object.keys(left.table).length).toBe(1);
-  await page.goto("http://kumimoji.test/?lang=en");
+  await page.goto("/?lang=en");
   await expect(page.locator(PLAYING)).toBeVisible();
   await expect(page.locator("#table .km-board .km-tile")).toHaveCount(1);
   const back = await sound(page, errors);

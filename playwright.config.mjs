@@ -1,6 +1,11 @@
 // The table's own tests: a real browser, real taps. `pnpm test:table` builds the demo and runs them.
+import process from "node:process";
 import { defineConfig, devices } from "@playwright/test";
 
+const port = Number(process.env.KUMIMOJI_TEST_PORT ?? 8726);
+if (!Number.isInteger(port) || port < 8725 || port > 8749) {
+  throw new Error("KUMIMOJI_TEST_PORT must be between 8725 and 8749");
+}
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
 
 export default defineConfig({
@@ -9,7 +14,8 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: true,
   reporter: "list",
-  use: { reducedMotion: "reduce", locale: "en-US" },
+  updateSnapshots: "none",
+  use: { baseURL: `http://kumimoji.test:${port}`, reducedMotion: "reduce", locale: "en-US" },
   projects: [
     { name: "chromium-phone", use: { ...devices["Desktop Chrome"], ...phone } },
     { name: "chromium-desk", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 900 } } },

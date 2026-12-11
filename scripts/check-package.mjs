@@ -67,7 +67,7 @@ for (const file of inTarball)
 const project = join(scratch, "project");
 mkdirSync(project);
 writeFileSync(join(project, "package.json"), JSON.stringify({ name: "scratch", private: true, version: "0.0.0" }));
-run("npm", ["install", "--no-audit", "--no-fund", "--silent", tarball, "react"], project, true);
+run("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", "--silent", tarball, `react@${pkg.devDependencies.react}`], project, true);
 console.log("ok   npm install of the tarball");
 
 // The notices, as installed: each list's own file says whose it is and under what terms.

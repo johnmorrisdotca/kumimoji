@@ -22,7 +22,7 @@ function gridOf(...rows: string[]): Map<string, string> {
   const tiles = new Map<string, string>();
   rows.forEach((line, row) => {
     [...line].forEach((letter, col) => {
-      letter !== "." && tiles.set(squareAt(row, col), letter);
+      if (letter !== ".") tiles.set(squareAt(row, col), letter);
     });
   });
   return tiles;

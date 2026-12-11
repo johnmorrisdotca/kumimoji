@@ -1,29 +1,65 @@
 {
-  "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
+  "measured": "esbuild 0.28.2, bundled with splitting, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 1367627,
-      "gzip": 678006
+      "minified": 47253,
+      "gzip": 17783,
+      "chunks": {
+        "count": 2,
+        "minified": 1320117,
+        "gzip": 669690,
+        "largestGzip": 393465
+      }
     },
     "./words": {
-      "minified": 1325407,
-      "gzip": 662010
+      "minified": 5052,
+      "gzip": 2170,
+      "chunks": {
+        "count": 2,
+        "minified": 1320117,
+        "gzip": 669690,
+        "largestGzip": 393465
+      }
     },
     "./ui": {
-      "minified": 1361654,
-      "gzip": 675605
+      "minified": 41281,
+      "gzip": 15370,
+      "chunks": {
+        "count": 2,
+        "minified": 1320117,
+        "gzip": 669690,
+        "largestGzip": 393465
+      }
     },
     "./react": {
-      "minified": 1400205,
-      "gzip": 689283
+      "minified": 79347,
+      "gzip": 26790,
+      "chunks": {
+        "count": 3,
+        "minified": 1320750,
+        "gzip": 670140,
+        "largestGzip": 393510
+      }
     },
     "./element": {
-      "minified": 1370317,
-      "gzip": 678331
+      "minified": 49433,
+      "gzip": 17831,
+      "chunks": {
+        "count": 3,
+        "minified": 1320828,
+        "gzip": 670169,
+        "largestGzip": 393511
+      }
     },
     "./element/define": {
-      "minified": 1370322,
-      "gzip": 678332
+      "minified": 49438,
+      "gzip": 17839,
+      "chunks": {
+        "count": 3,
+        "minified": 1320828,
+        "gzip": 670169,
+        "largestGzip": 393511
+      }
     }
   }
 }

@@ -164,6 +164,7 @@ export function KumimojiTable(props: KumimojiTableProps) {
   useEffect(() => {
     latest.current = { onFinish, onChange, onError };
   });
+  // biome-ignore lint/correctness/useExhaustiveDependencies: The documented key starts a new game. Changed options must preserve the current game until then.
   useEffect(() => {
     const target = host.current;
     if (target === null) return;
@@ -185,8 +186,6 @@ export function KumimojiTable(props: KumimojiTableProps) {
       onChange: (saved) => latest.current.onChange?.(saved),
     });
     return () => table.destroy();
-    // Mounted once per key, as documented above.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return <div ref={host} {...element} />;
 }

@@ -40,7 +40,7 @@ test("Today's game deals the day's seed, whatever the set-up", async ({ page }) 
   await sound(page, errors);
 });
 
-test("Copy link copies a link that deals the same game, and the address is read back", async ({ page }) => {
+test("Copy link copies a link that deals the same game, and the address is read back", async ({ baseURL, page }) => {
   // The page is served over http, where a browser keeps no clipboard; this one is a stand-in that remembers what was written.
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "clipboard", {
@@ -57,7 +57,7 @@ test("Copy link copies a link that deals the same game, and the address is read 
   await tap(page, "#share");
   await expect(page.locator("#share")).toHaveText("Copied");
   const copied = new URL(await page.evaluate(() => window.__copied));
-  expect(copied.origin).toBe("http://kumimoji.test");
+  expect(copied.origin).toBe(baseURL);
   expect(Object.fromEntries(copied.searchParams)).toEqual({
     seed: "2026",
     words: "japanese",
