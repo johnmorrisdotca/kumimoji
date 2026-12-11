@@ -26,10 +26,10 @@ it("registers a custom tag once and bubbles game changes to its host", async () 
 
   const tag = document.createElement("kumimoji-example") as KumimojiTable;
   tag.options = { seed: 44, hand: 3, level: "hard" };
-  const onLoad = vi.fn<(event: CustomEvent) => void>();
-  const onChange = vi.fn<(event: CustomEvent) => void>();
-  host.addEventListener("kumimoji-load", onLoad as EventListener, { once: true });
-  host.addEventListener("kumimoji-change", onChange as EventListener);
+  const onLoad = vi.fn<EventListener>();
+  const onChange = vi.fn<EventListener>();
+  host.addEventListener("kumimoji-load", onLoad, { once: true });
+  host.addEventListener("kumimoji-change", onChange);
   host.append(tag);
   const view = within(tag);
   const user = userEvent.setup();
@@ -41,7 +41,7 @@ it("registers a custom tag once and bubbles game changes to its host", async () 
   await user.click(square);
   expect(onChange).toHaveBeenCalledTimes(2);
   expect(tag.saved?.play.tiles.get(squareAt(0, 0))).toBe("n");
-  expect(onChange.mock.lastCall?.[0].detail.saved.play.hand).toEqual(["w", "o"]);
+  expect(onChange.mock.lastCall?.[0]).toMatchObject({ detail: { saved: { play: { hand: ["w", "o"] } } } });
   tag.remove();
   expect(tag.table).toBeNull();
   expect(view.queryByTestId("km-root")).toBeNull();
@@ -83,13 +83,13 @@ it("preserves the game when embed presentation changes and restores host attribu
 
 it("reports invalid attributes and starts a playable game after they are corrected", async () => {
   const tag = document.createElement("kumimoji-table") as KumimojiTable;
-  const onError = vi.fn<(event: CustomEvent) => void>();
-  tag.addEventListener("kumimoji-error", onError as EventListener);
+  const onError = vi.fn<EventListener>();
+  tag.addEventListener("kumimoji-error", onError);
   tag.hand = 5;
   host.append(tag);
   const view = within(tag);
   expect(view.getByRole("status").textContent).toBe("Choose a hand of 3, 7 or 11 tiles.");
-  expect(onError.mock.calls[0]?.[0].detail).toEqual({ message: "Choose a hand of 3, 7 or 11 tiles." });
+  expect(onError.mock.calls[0]?.[0]).toMatchObject({ detail: { message: "Choose a hand of 3, 7 or 11 tiles." } });
   expect(tag.saved).toBeNull();
 
   tag.hand = 3;
