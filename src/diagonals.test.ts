@@ -144,10 +144,11 @@ describe("making a kumimoji with Diagonals", () => {
     });
     /*
      * Measured at two seconds or under alone. The gate runs the unit suite beside
-     * the lint and the build, where the Double set once took 8.5 s; the bound is
-     * here to catch a search that runs for minutes, not a busy machine.
+     * the lint and the build, where the Double set once took 8.5 s, and with coverage
+     * on a shared CI runner it took 24 s; the bound is here to catch a search that
+     * runs for minutes, not a busy machine.
      */
-    expect(performance.now() - started).toBeLessThan(20_000);
+    expect(performance.now() - started).toBeLessThan(60_000);
   });
 
   it("deals the same bag it always dealt with Diagonals off", () => {
