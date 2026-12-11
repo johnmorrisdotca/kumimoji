@@ -1,7 +1,8 @@
 // Builds the static demo for GitHub Pages into ./site: the page, written here from the family's
 // shared header and footer, with the family's stylesheet, Kumimoji's own, the page's script and the
 // compiled library beside it, word lists, notices and all.
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFamilyCss } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
   FAMILY_EMBED_BUILDER_WORDS,
   FAMILY_SCRIPT,
@@ -130,6 +131,13 @@ rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
 cpSync("dist", "site/dist", { recursive: true });
+// The docs builder copies this stylesheet too. The light paper needs darker muted text for WCAG AA.
+appendFileSync(copyFamilyCss("site"), `
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --muted: #62675f; }
+}
+:root[data-theme="light"] { --muted: #62675f; }
+`);
 // The lists' notices go where the lists go.
 cpSync("NOTICE.md", "site/NOTICE.md");
 cpSync("LICENSE", "site/LICENSE");

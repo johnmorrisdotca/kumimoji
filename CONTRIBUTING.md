@@ -97,13 +97,16 @@ language, hand and level, makes almost any bug reproducible.
 
 ### Commands and rules
 
+Kumimoji's current tooling is listed here and in `AGENTS.md`. Biome lints using the published family settings. The formatter is off for this repository.
+
 ```sh
-pnpm check            # lint, types and tests: the same as CI
-pnpm test:table       # the demo in real browsers: builds it, then taps it
+pnpm check            # lint, types, build, coverage, package and source size
+pnpm test:coverage    # Vitest coverage and its HTML report
+pnpm test:table       # Playwright interactions, screenshots and axe
 pnpm test:package     # npm pack, install the tarball, import and require every entry, read both lists
 pnpm test:frameworks  # the README's examples built in React, Vue, Svelte, Angular and a plain page
 pnpm site             # builds the demo into ./site
-pnpm pictures         # re-takes the README's two pictures from the built demo
+pnpm screenshots:readme  # retakes the README pictures from the built demo
 ```
 
 - **The rules are pure.** Everything outside `src/ui` and `src/react.tsx` is

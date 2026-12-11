@@ -22,8 +22,8 @@
       }
     },
     "./ui": {
-      "minified": 41280,
-      "gzip": 15368,
+      "minified": 41281,
+      "gzip": 15370,
       "chunks": {
         "count": 2,
         "minified": 1320117,
@@ -32,8 +32,8 @@
       }
     },
     "./react": {
-      "minified": 79346,
-      "gzip": 26788,
+      "minified": 79347,
+      "gzip": 26790,
       "chunks": {
         "count": 3,
         "minified": 1320750,
@@ -42,8 +42,8 @@
       }
     },
     "./element": {
-      "minified": 49432,
-      "gzip": 17829,
+      "minified": 49433,
+      "gzip": 17831,
       "chunks": {
         "count": 3,
         "minified": 1320828,
@@ -52,8 +52,8 @@
       }
     },
     "./element/define": {
-      "minified": 49437,
-      "gzip": 17837,
+      "minified": 49438,
+      "gzip": 17839,
       "chunks": {
         "count": 3,
         "minified": 1320828,

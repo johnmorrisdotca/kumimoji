@@ -6,6 +6,10 @@ All notable changes to this project are written down here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Improved text contrast for the table's empty-hand message and muted text on the light demo, builder and documentation pages. 手札が空のときのメッセージと、明るい配色のデモ、埋め込みビルダー、ドキュメントの補足テキストを読みやすくしました。
+
 ## [1.7.1] - 2026-12-06
 
 ### Fixed

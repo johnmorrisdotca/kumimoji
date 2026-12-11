@@ -1138,8 +1138,9 @@ Kumimoji is one of forty-three packages, each made for the same site, each at
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm check             # lint, types and tests, the README's own checks among them
-pnpm test:table        # the demo in real browsers, by taps
+pnpm check             # Biome, TypeScript, build, coverage and package checks
+pnpm test:coverage     # Vitest with V8 coverage floors and an HTML report
+pnpm test:table        # Playwright, screenshot comparisons and axe accessibility checks
 pnpm test:package      # pack it as npm does, install it and import every entry
 pnpm test:frameworks   # the six framework examples, built from the packed tarball and played
 pnpm test:readme       # every TypeScript and JavaScript example in this README, type-checked and run
@@ -1147,7 +1148,9 @@ pnpm site              # build the demo into ./site
 pnpm screenshots:readme  # retake the README's pictures (builds the demo first)
 ```
 
-The README's pictures are in `docs/images`, which the npm package leaves out.
+`pnpm lint` runs Biome. The Vitest coverage floors may only rise. CI checks the desktop screenshots using the pinned Linux Playwright image. The README pictures are in `docs/images`, outside the npm tarball.
+
+`pnpm lint` は Biome を実行します。`pnpm check` は型、ビルド、パッケージに加え、Vitest のカバレッジ下限を確認します。`pnpm test:table` は Playwright で画面の比較と axe によるアクセシビリティ検査を行います。
 
 ## Contributing
 

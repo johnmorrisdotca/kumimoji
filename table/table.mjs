@@ -1,7 +1,7 @@
 // What every table test starts from: the built demo in `site/`, served to the
-// page without a port, and the table's state read off the page.
+// page through routes without a server, and the table's state read off the page.
 import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { expect, test } from "@playwright/test";
@@ -10,9 +10,16 @@ const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const TYPES = {
   ".html": "text/html",
   ".js": "text/javascript",
+  ".mjs": "text/javascript",
   ".css": "text/css",
   ".json": "application/json",
   ".md": "text/markdown",
+  ".txt": "text/plain",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".webp": "image/webp",
+  ".wasm": "application/wasm",
 };
 
 export const ROOT = '#table [data-testid="km-root"]';
@@ -21,23 +28,30 @@ export const PLAYING = `${ROOT}[data-state="playing"]`;
 /** The smallest game there is: a hand of three from seed 44, which deals N W O, then S, then Y. */
 export const SMALL = "?seed=44&hand=3&level=hard&words=english&lang=en";
 
-/** Open the demo with a query, wait for the game to be dealt, and collect anything the page complains of. */
-export async function open(page, query = SMALL) {
+/** Serve the built site at the configured base URL and collect browser errors. */
+export async function serve(page) {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:table` does)");
   const errors = [];
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
-  await page.route("http://kumimoji.test/**", (route) => {
+  await page.route("/**", (route) => {
     const { pathname } = new URL(route.request().url());
-    const file = join(site, pathname === "/" ? "index.html" : pathname);
+    const path = decodeURIComponent(pathname);
+    const file = join(site, path.endsWith("/") ? `${path}index.html` : path);
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
     return route.fulfill({
       body: readFileSync(file),
-      contentType: TYPES[file.slice(file.lastIndexOf("."))] ?? "application/octet-stream",
+      contentType: TYPES[extname(file)] ?? "application/octet-stream",
     });
   });
-  await page.goto(`http://kumimoji.test/${query}`);
+  return errors;
+}
+
+/** Open the demo with a query and wait for the game to be dealt. */
+export async function open(page, query = SMALL) {
+  const errors = await serve(page);
+  await page.goto(`/${query}`);
   await expect(page.locator(PLAYING)).toBeVisible({ timeout: 30000 });
   return errors;
 }

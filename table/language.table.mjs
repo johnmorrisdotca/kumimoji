@@ -39,24 +39,24 @@ test("the address asks for a language, and a device remembers the one chosen", a
   expect(s.controls[2]).toBe("並べ替え");
 
   const bare = SMALL.replace("&lang=en", "");
-  await page.goto(`http://kumimoji.test/${bare}`);
+  await page.goto(`/${bare}`);
   await expect(page.locator(PLAYING)).toBeVisible();
   await page.locator("header kazoku-menu.fam-menu button.opener").click();
   await page.locator('kazoku-language-picker button[data-v="ja"]').click();
   await page.keyboard.press("Escape");
-  await page.goto(`http://kumimoji.test/${bare}`);
+  await page.goto(`/${bare}`);
   await expect(page.locator('#table [data-testid="km-sort"]')).toHaveText("並べ替え");
   s = await sound(page, errors);
   expect(s.lang).toBe("ja");
   await page.locator("header kazoku-menu.fam-menu button.opener").click();
   await page.locator('kazoku-language-picker button[data-v="en"]').click();
   await page.keyboard.press("Escape");
-  await page.goto(`http://kumimoji.test/${bare}`);
+  await page.goto(`/${bare}`);
   await expect(page.locator('#table [data-testid="km-sort"]')).toHaveText("Sort");
 });
 
-test("a first visit follows the browser's language, in its words and in its tiles", async ({ browser }) => {
-  const context = await browser.newContext({ locale: "ja-JP", viewport: { width: 390, height: 844 } });
+test("a first visit follows the browser's language, in its words and in its tiles", async ({ baseURL, browser }) => {
+  const context = await browser.newContext({ baseURL, locale: "ja-JP", viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   const errors = await open(page, "");
   const s = await sound(page, errors);

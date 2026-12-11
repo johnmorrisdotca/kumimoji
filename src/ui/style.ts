@@ -37,7 +37,7 @@ export const KUMIMOJI_STYLE = `
 .km-square:focus-visible, .km-in-hand:focus-visible, .km-button:focus-visible, .km-keep-title:focus-visible { outline: 3px solid var(--km-held); outline-offset: 2px; }
 .km-notes { margin: 0; min-height: 1.4em; font-size: 14px; opacity: .8; overflow-wrap: anywhere; }
 .km-hand { display: flex; flex-wrap: wrap; gap: 6px; min-height: calc(var(--km-square) + 16px); align-items: center; padding: 8px; border-radius: 10px; background: var(--km-panel); }
-.km-empty { opacity: .6; font-size: 14px; }
+.km-empty { opacity: .75; font-size: 14px; }
 .km-picker { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .km-picker:empty { display: none; }
 .km-picker-title { width: 100%; font-size: 14px; }
