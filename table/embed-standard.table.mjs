@@ -40,7 +40,7 @@ test("locale, palette, keep and controls preserve the same native game", async (
     await element.table.ready;
     const handle = element.table;
     const play = handle.play();
-    element.options = { onChange: () => {} };
+    element.options = { onChange: () => undefined };
     element.theme = "dark";
     element.lang = "ja";
     element.keep = true;

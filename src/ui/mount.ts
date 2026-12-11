@@ -155,9 +155,9 @@ export function mountKumimoji(target: HTMLElement, options: KumimojiTableOptions
   let asked = 0;
   // The drawing is built once the elements exist. Until then nothing calls these.
   const bridge: { render: () => void; renderStatus: () => void; newGame: () => void } = {
-    render: () => {},
-    renderStatus: () => {},
-    newGame: () => {},
+    render: () => undefined,
+    renderStatus: () => undefined,
+    newGame: () => undefined,
   };
   const render = (): void => bridge.render();
 

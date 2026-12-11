@@ -25,7 +25,7 @@ import { type TileWords, tileWords } from "./tileWords.ts";
  *
  * With Diagonals, the crossword must read as a word along its diagonals too:
  * a new tile that would make a diagonal run of three or more is laid only
- * where that run is a word (`fit`), so the proof holds under the rule the
+ * where that run is a word (`fitWord`), so the proof holds under the rule the
  * game is played by. Without, nothing about the laying changes, and a seed
  * deals the bag it always dealt.
  *
@@ -244,7 +244,7 @@ function layCrossword(
           for (const word of sample(candidates, exhaustive ? candidates.length : WORDS_READ, random, letter)) {
             for (let at = 0; at < word.length; at += 1) {
               if (word[at] !== letter) continue;
-              const placement = fit(
+              const placement = fitWord(
                 squares,
                 word,
                 anchor,
@@ -321,7 +321,7 @@ function sample(list: readonly string[], count: number, random: Random, letter?:
  * or more that is not a word), then more new tiles than the bag has room
  * for, or a letter the set has run out of.
  */
-function fit(
+function fitWord(
   squares: readonly string[],
   word: string,
   anchor: number,
