@@ -192,7 +192,7 @@ Each picture is the table the package draws, taken from [the demo](https://johnm
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kumimoji/main/docs/images/not-a-word-desk-light.webp" alt="A board with two tiles side by side, N and W, each ringed in red, because the two make the run NW, which is not a word." width="400">
 </picture>
 <br><em><strong>A run that is not a word</strong> is ringed, and named under the table.</em>
-<br><em><strong>単語でない並び</strong> は丸で囲み、テーブルの下に表示します。</em>
+<br><em><strong>単語でない並び</strong>は丸で囲み、テーブルの下に表示します。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -211,7 +211,7 @@ Each picture is the table the package draws, taken from [the demo](https://johnm
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kumimoji/main/docs/images/wild-tiles-desk-light.webp" alt="A hand of seven tiles, E, T, U, P, L and L in cream and one gold tile with a black star, a wild tile that is any letter or kana the player gives it." width="500">
 </picture>
 <br><em><strong>A wild tile</strong> is the gold star in the hand: the player gives it a letter before it is laid.</em>
-<br><em><strong>ワイルドタイル</strong> は手札の金色の星です。並べる前に文字を決めます。</em>
+<br><em><strong>ワイルドタイル</strong>は手札の金色の星です。並べる前に文字を決めます。</em>
 </p>
 
 ## Use it in your project / プロジェクトで使う
