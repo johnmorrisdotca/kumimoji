@@ -436,10 +436,11 @@ export function mountKumimoji(target: HTMLElement, options: KumimojiTableOptions
       root.dataset.seed = String(saved.deal.seed);
       session.held = null;
       session.finishedAt = null;
-      session.started = Date.now() - saved.elapsedMs;
+      const loadedAt = Date.now();
+      session.started = loadedAt - saved.elapsedMs;
       // A game loaded already finished stays finished, at the time it took, and is not announced again.
       if (isFinished(saved.play, judgeWithWords(saved.play.tiles, list, { diagonals: settings.diagonals === true })))
-        session.finishedAt = Date.now();
+        session.finishedAt = loadedAt;
       session.play = saved.play;
       session.note = "";
       current.onChange?.(saved);

@@ -12,6 +12,7 @@ All notable changes to this project are written down here. The format follows
 
 ### Fixed
 
+- A finished game loaded with `setGame` keeps exactly the time it took; it could gain a millisecond while its words were checked. `setGame` で読み込んだ終わったゲームは、かかった時間をそのまま保ちます。言葉を確かめる間に1ミリ秒増えることがありました。
 - Improved text contrast for the table's empty-hand message and muted text on the light demo, builder and documentation pages. 手札が空のときのメッセージと、明るい配色のデモ、埋め込みビルダー、ドキュメントの補足テキストを読みやすくしました。
 
 ## [1.7.1] - 2026-12-06
