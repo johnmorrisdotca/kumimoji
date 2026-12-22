@@ -6,6 +6,10 @@ All notable changes to this project are written down here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The README is in Japanese and English, and the long detail is in guides. README を日本語と英語にして、詳しい説明はガイドに移しました。
+
 ### Fixed
 
 - Improved text contrast for the table's empty-hand message and muted text on the light demo, builder and documentation pages. 手札が空のときのメッセージと、明るい配色のデモ、埋め込みビルダー、ドキュメントの補足テキストを読みやすくしました。
