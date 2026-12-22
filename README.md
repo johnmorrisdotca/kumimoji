@@ -5,6 +5,9 @@
 <p align="center"><strong>The crossword tile race: a word game where you build one crossword from a bag of letter tiles.</strong><br>
 In English and in Japanese kana. The rules as pure, seeded TypeScript, two word lists, a computer player, and a table to play on in React, Vue, Svelte, Angular or plain HTML.</p>
 
+<p align="center"><strong>袋に入った文字タイルで、自分のクロスワードを組み立てる速さを競う単語ゲームです。</strong><br>
+英語と日本語のかなで遊べます。シードで決まる純粋な TypeScript のルール、2つの単語の一覧、コンピューターの対戦相手、React、Vue、Svelte、Angular、素の HTML で使えるテーブルがあります。</p>
+
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/kumimoji/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/kumimoji/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/kumimoji"><img alt="npm" src="https://img.shields.io/npm/v/@johnmorrisdotca/kumimoji?color=2f5d4a"></a>
@@ -26,6 +29,7 @@ In English and in Japanese kana. The rules as pure, seeded TypeScript, two word 
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kumimoji/main/docs/images/hero-desk-light.webp" alt="The demo on a desk, in English: the page's header, the choices for tiles, hand and wild tiles, and a green table with a crossword half built from SYNDIC, MAUP and PA crossing, one tile left in the hand and the buttons under it." width="720">
 </picture>
 <br><em>An English game half way, on a desk: a crossword of SYNDIC and the words that cross it.</em>
+<br><em>パソコンで遊んでいる英語のゲームの途中です。SYNDIC と、それに交差する単語のクロスワードです。</em>
 </td>
 <td align="center" valign="top">
 <picture>
@@ -33,6 +37,7 @@ In English and in Japanese kana. The rules as pure, seeded TypeScript, two word 
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kumimoji/main/docs/images/hero-phone-light.webp" alt="The demo on a phone, in Japanese kana: a green table with a crossword built from kana tiles, and a hand and buttons under it." width="220">
 </picture>
 <br><em>A game in kana on a phone, in the device's light or dark.</em>
+<br><em>スマートフォンで遊ぶかなのゲームです。端末のライトまたはダーク設定に合わせて表示されます。</em>
 </td>
 </tr>
 </table>
@@ -42,6 +47,8 @@ own tiles as words that cross, draws another when the hand is used and every
 run is a word, and the first to use the last tile wins. Play alone against
 the clock, or at a table of two to eight sharing one bag.
 
+単語を組んでクロスワードを作る速さを競うゲームのエンジンです。プレイヤーはそれぞれ自分のタイルを交差する単語として並べ、手札がなくなり、どの並びも単語になったら次の1枚を引きます。最後のタイルを最初に使った人の勝ちです。1人で時間に挑むことも、2人から8人で1つの袋を使って遊ぶこともできます。
+
 - **What is different.** A game is dealt from a seed by laying a crossword
   first, so every bag can be finished and two players racing a seed get the
   same tiles. It plays in Japanese as well as English, on 45 kana tiles. A
@@ -49,15 +56,20 @@ the clock, or at a table of two to eight sharing one bag.
 - **What it costs a project.** No dependencies. The word lists are large, and
   are fetched only when a game first needs them.
 
+- **違うところ。** 先にクロスワードを組んでからシードで配るので、どの袋も必ず使い切れます。同じシードで競う2人には同じタイルが配られます。英語だけでなく、45種類のかなタイルを使う日本語でも遊べます。完成した盤は、大きさに比例する時間で確かめられます。
+- **プロジェクトの負担。** 依存関係はありません。単語の一覧は大きいので、ゲームで初めて必要になったときに読み込みます。
+
 > **The word lists have licences of their own.** The code is MIT. The English
 > list is from SCOWL, under a permissive licence whose notice must travel with it. **The Japanese list is derived from JMdict and is under
 > [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): attribution
 > and share-alike.** If you pass the Japanese list on, or a list made from it,
 > you must credit JMdict and the EDRDG and share it under the same licence.
-> [The word lists and their licences](#the-word-lists-and-their-licences) has
+> [The word lists and their licences](#the-word-lists-and-their-licences--単語の一覧とそのライセンス) has
 > the whole of it, and [NOTICE.md](./NOTICE.md) the notices.
 
-## Play in 30 seconds
+> **単語の一覧には、それぞれのライセンスがあります。** コードは MIT です。英語の一覧は SCOWL をもとにした緩やかなライセンスで、著作権表示などを一緒に配る必要があります。**日本語の一覧は JMdict をもとにしていて、[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)（表示と継承）です。** 日本語の一覧やそこから作った一覧を配るときは、JMdict と EDRDG を表示し、同じライセンスにする必要があります。全文は[単語の一覧とそのライセンス](#the-word-lists-and-their-licences--単語の一覧とそのライセンス)に、表示の文は [NOTICE.md](./NOTICE.md) にあります。
+
+## Play in 30 seconds / 30秒で遊ぶ
 
 ```sh
 npm install @johnmorrisdotca/kumimoji    # or pnpm add, or yarn add
@@ -85,6 +97,8 @@ isFinished(play, judgeWithWords(play.tiles, words)); // → true
 
 NOW, then SNOW, then SNOWY. And a table to play on, in a page:
 
+NOW、次に SNOW、そして SNOWY ができます。ページに遊べるテーブルを置くには、次のようにします。
+
 ```js no-run
 import { mountKumimoji } from "@johnmorrisdotca/kumimoji/ui";
 
@@ -93,42 +107,64 @@ mountKumimoji(document.getElementById("table"), { language: "english", hand: 7 }
 
 Or with nothing to install, [play a game in the demo](https://johnmorrisdotca.github.io/kumimoji/).
 
-## Who it is for
+インストールせずに、[デモで遊ぶ](https://johnmorrisdotca.github.io/kumimoji/)こともできます。
+
+## Who it is for / こんな方に
 
 - **Games sites and apps.** The table in one call, or the rules under your own board.
+  **ゲームのサイトやアプリ**向けです。テーブルを関数1回で置くことも、自分の盤の下でルールだけを使うこともできます。
 - **Anybody building a tile word game.** Dealing, laying, wild tiles, trades,
   judging a grid, a table of players and a computer player, all tested.
+  **タイルを使う単語ゲームを作る方**向けです。配る、並べる、ワイルド、交換、盤の判定、複数人のテーブル、コンピューターの相手があり、すべてテスト済みです。
 - **Races and daily puzzles.** A seed deals one bag for everybody, and
   `checkKumimoji` checks a finished grid against it without searching.
+  **競争や日替わりパズル**向けです。1つのシードから全員に同じ袋を配り、`checkKumimoji` は完成した盤を探索せずに確かめます。
 - **Japanese.** A word game that plays in kana, with a list of 162,324 readings.
+  **日本語**で遊びたい方向けです。162,324の読みを収めた一覧があり、かなで遊べます。
 
-## Features
+## Features / 特長
 
 - **Dealt from a seed.** `generateKumimoji` lays a crossword first and deals its tiles, so every bag can be finished.
+  **シードから配ります。** `generateKumimoji` は先にクロスワードを組み、そのタイルを配るので、どの袋も使い切れます。
 - **English and Japanese.** 144 tiles in each: the English letters, or 45 base
   kana where が plays as か, ゃ as や and を as お. 110,316 English words and
   162,324 Japanese readings, of 2 to 15 tiles.
+  **英語と日本語。** どちらも144枚です。英語はアルファベット、日本語は45種類の基本のかなで、が は か、ゃ は や、を は お として使います。英単語は110,316語、日本語の読みは162,324件で、2枚から15枚のものです。
 - **Wild tiles** that take any letter or kana, read as that in every word.
+  **ワイルドタイル**はどの文字やかなにもなり、関係するすべての単語でその文字として読みます。
 - **Trades.** A tile you cannot use goes back for three.
+  **交換。** 使えないタイルは、3枚と引き換えに戻せます。
 - **Diagonals**, if chosen: every diagonal run of three or more must be a word
   too.
+  **斜め**を選ぶと、3枚以上の斜めの並びもすべて単語でなければなりません。
 - **Three lengths.** A short game, half the set, or all 144 tiles, or two English sets.
+  **3つの長さ。** 短いゲーム、半分、144枚全部、または英語2セットです。
 - **The rules as plain functions.** A game in progress is a value (`TilePlay`):
   `deal`, `placeFromHand`, `moveOnTable`, `liftToHand`, `draw` and `trade` return a new one.
+  **ルールは普通の関数。** 対局中の状態は値（`TilePlay`）で、`deal`、`placeFromHand`、`moveOnTable`、`liftToHand`、`draw`、`trade` は新しい値を返します。
 - **A table of two to eight** sharing one bag, with a last round, resigning,
   joining and leaving, kept as text, and a computer player for any seat.
+  **2人から8人のテーブル**で1つの袋を使います。最後の手番、投了、途中参加と退出、テキストでの保存があり、どの席もコンピューターにできます。
 - **Help**, if chosen: the words the hand spells.
+  **ヒント**を選ぶと、手札で作れる単語を示します。
 - **A table to play on.** `mountKumimoji` plays a whole game alone in plain
   DOM, with saving and loading; `KumimojiBoard` draws a grid in React.
+  **遊べるテーブル。** `mountKumimoji` は素の DOM でゲーム全体を動かし、保存と読み込みもできます。`KumimojiBoard` は React で盤を描きます。
 - **A tag.** `<kumimoji-table>` is the same game in one element.
+  **タグ。** `<kumimoji-table>` は同じゲームを1つの要素にしたものです。
 - **One bag a day.** `kumimojiDailySeed(new Date())` is the same seed for everybody.
-- **Played from a keyboard.** Arrow keys, Enter and Space; see [Accessibility](#accessibility).
+  **1日1つの袋。** `kumimojiDailySeed(new Date())` は誰にとっても同じシードです。
+- **Played from a keyboard.** Arrow keys, Enter and Space; see [Accessibility](#accessibility--アクセシビリティ).
+  **キーボードで遊べます。** 矢印キー、Enter、スペースキーを使います。[アクセシビリティ](#accessibility--アクセシビリティ)をご覧ください。
 - **The table's words in English, Japanese and French**, and any other language by a
   table of your own. **Themeable**: every colour is a CSS variable.
+  **テーブルの文言は英語、日本語、フランス語**で、ほかの言語は自分の表を渡せます。**テーマを変えられ**、色はすべて CSS 変数です。
 
-### What's in it
+### What's in it / 収録画面
 
 Each picture is the table the package draws, taken from [the demo](https://johnmorrisdotca.github.io/kumimoji/) with `pnpm screenshots:readme`, in light and dark, from a seeded game played by the package's own computer player.
+
+どの画像も、パッケージが描くテーブルです。コンピューターの対戦相手がシードのゲームを進め、[デモ](https://johnmorrisdotca.github.io/kumimoji/)から `pnpm screenshots:readme` でライトとダークの両方を撮っています。
 
 <table>
 <tr>
@@ -138,6 +174,7 @@ Each picture is the table the package draws, taken from [the demo](https://johnm
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kumimoji/main/docs/images/english-desk-light.webp" alt="An English board on the green table: SYNDIC across with MAUP and PA crossing it, and U hanging under the N, drawn on a grid of empty squares that has no edge." width="400">
 </picture>
 <br><em><strong>English.</strong> 144 tiles, 110,316 words.</em>
+<br><em><strong>英語。</strong> 144枚、110,316語です。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -145,6 +182,7 @@ Each picture is the table the package draws, taken from [the demo](https://johnm
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kumimoji/main/docs/images/kana-desk-light.webp" alt="A Japanese board of kana tiles on the green table, a crossword of hiragana laid across and down on the grid of empty squares." width="400">
 </picture>
 <br><em><strong>Japanese kana.</strong> 45 base kana tiles, 162,324 readings.</em>
+<br><em><strong>日本語のかな。</strong> 基本のかな45種類、読み162,324件です。</em>
 </td>
 </tr>
 <tr>
@@ -154,6 +192,7 @@ Each picture is the table the package draws, taken from [the demo](https://johnm
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kumimoji/main/docs/images/not-a-word-desk-light.webp" alt="A board with two tiles side by side, N and W, each ringed in red, because the two make the run NW, which is not a word." width="400">
 </picture>
 <br><em><strong>A run that is not a word</strong> is ringed, and named under the table.</em>
+<br><em><strong>単語でない並び</strong> は丸で囲み、テーブルの下に表示します。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
@@ -161,6 +200,7 @@ Each picture is the table the package draws, taken from [the demo](https://johnm
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kumimoji/main/docs/images/hand-of-eleven-desk-light.webp" alt="A board partly built from a hand of eleven tiles, a larger crossword than a hand of seven makes, on the same green table." width="400">
 </picture>
 <br><em><strong>A hand of eleven.</strong> Hands are 3, 7 or 11.</em>
+<br><em><strong>手札11枚。</strong> 手札は3枚、7枚、11枚から選びます。</em>
 </td>
 </tr>
 </table>
@@ -171,11 +211,12 @@ Each picture is the table the package draws, taken from [the demo](https://johnm
 <img src="https://raw.githubusercontent.com/johnmorrisdotca/kumimoji/main/docs/images/wild-tiles-desk-light.webp" alt="A hand of seven tiles, E, T, U, P, L and L in cream and one gold tile with a black star, a wild tile that is any letter or kana the player gives it." width="500">
 </picture>
 <br><em><strong>A wild tile</strong> is the gold star in the hand: the player gives it a letter before it is laid.</em>
+<br><em><strong>ワイルドタイル</strong> は手札の金色の星です。並べる前に文字を決めます。</em>
 </p>
 
-## Use it in your project
+## Use it in your project / プロジェクトで使う
 
-### Install under another name
+### Install under another name / 別の名前でインストールする
 
 ```sh
 npm install word-game@npm:@johnmorrisdotca/kumimoji
@@ -188,7 +229,7 @@ await loadTileWords("english");
 console.log(generateKumimoji(7,"easy",42).seed);
 ```
 
-### Install
+### Install / インストール
 
 ```sh
 npm install @johnmorrisdotca/kumimoji
@@ -204,11 +245,15 @@ yarn add @johnmorrisdotca/kumimoji
 
 A page with no bundler loads the table as a tag from a CDN, naming the major version so that a release that changes what you use is one you choose:
 
+バンドラーを使わないページでは、テーブルをタグとして CDN から読み込みます。メジャーバージョンを指定するので、使い方が変わる更新は自分で選べます。
+
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kumimoji@1/dist/element-define.js"></script>
 ```
 
 On a server or in a script, `import "@johnmorrisdotca/kumimoji/words"` first, so that the word lists are read from the package's files.
+
+サーバーやスクリプトでは、先に `import "@johnmorrisdotca/kumimoji/words"` を実行して、単語の一覧をパッケージのファイルから読み込みます。
 
 Kumimoji is five things, each usable without the others: **the rules**, plain
 functions over plain values; **the word lists**, loaded when first needed;
@@ -216,45 +261,9 @@ functions over plain values; **the word lists**, loaded when first needed;
 `<kumimoji-table>`, for a page with no script of its own; and **React
 components**.
 
-### 1. The API alone
+Kumimoji は5つの部分からなり、それぞれ単独で使えます。普通の値を扱う普通の関数の**ルール**、必要になったら読み込む**単語の一覧**、任意の要素に置く**テーブル**、自分のスクリプトがないページ向けの**タグ** `<kumimoji-table>`、そして **React コンポーネント**です。
 
-```ts
-import "@johnmorrisdotca/kumimoji/words";
-import { checkKumimoji, decodeGrid, encodeGrid, judgeWithWords, loadTileWords, runsOf } from "@johnmorrisdotca/kumimoji";
-
-const words = await loadTileWords("english");
-const tiles = decodeGrid("cat/2o/2w")!;          // CAT across, and down from its T
-runsOf(tiles).map((run) => run.word); // → ["cat", "tow"]
-judgeWithWords(tiles, words).sound; // → true
-
-const wrong = decodeGrid("cat/2x")!;
-judgeWithWords(wrong, words).notWords; // → ["tx"]
-
-checkKumimoji(3, "nwosy", "snowy", { level: "hard" }); // → { ok: true }
-checkKumimoji(3, "nwosy", "snows", { level: "hard" }); // → { ok: false, reason: "the grid does not use exactly the tiles of the bag", code: "grid-not-the-bag" }
-encodeGrid(tiles); // → "cat/2o/2w"
-```
-
-### 2. The table, in plain HTML
-
-```html
-<div id="table"></div>
-<p id="left"></p>
-<script type="module">
-  import { mountKumimoji } from "@johnmorrisdotca/kumimoji/ui";
-
-  mountKumimoji(document.getElementById("table"), {
-    language: "english",
-    hand: 7,
-    onChange: ({ play }) => (document.getElementById("left").textContent = play.hand.length),
-  });
-</script>
-```
-
-Without a bundler, import from the files as they are published:
-`./node_modules/@johnmorrisdotca/kumimoji/dist/ui.js`, or a copy of `dist/`.
-
-### 3. As a tag
+### As a tag / タグとして使う
 
 ```html
 <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kumimoji@1/dist/element-define.js"></script>
@@ -266,10 +275,12 @@ Without a bundler, import from the files as they are published:
 The first is a game of English tiles dealt from a seed; the second is the
 day's bag in kana. A table in a tag needs no framework and no bundler, and a
 page with a framework can use it the same way. Every attribute is listed under
-[The element](#the-element); the table fires `kumimoji-change` after each
+[The element](docs/REFERENCE.md#the-element--要素); the table fires `kumimoji-change` after each
 change to the game and `kumimoji-finish` when it is won.
 
-### 4. React
+1つ目は英語タイルをシードから配るゲーム、2つ目はその日のかなの袋です。タグのテーブルはフレームワークもバンドラーも不要で、フレームワークを使うページでも同じように使えます。属性の一覧は[要素](docs/REFERENCE.md#the-element--要素)にあります。テーブルは変化のたびに `kumimoji-change`、勝ったときに `kumimoji-finish` を発火します。
+
+### React
 
 ```jsx
 import { useState } from "react";
@@ -290,9 +301,11 @@ export function App() {
 `<div>`. It mounts in the browser after the first render, so server rendering
 draws an empty box and nothing needs a provider. In Next.js, use it from a
 client component (`"use client"`). `KumimojiBoard` is the grid alone, for a
-table of your own: see [The React components](#the-react-components).
+table of your own: see [The React components](docs/REFERENCE.md#the-react-components--react-コンポーネント).
 
-### 5. Vue
+`KumimojiTable` はテーブルのオプションを props で受け取り、`<div>` の属性も渡せます。最初の描画のあとブラウザーでマウントするので、サーバーでは空の枠を描き、プロバイダーは不要です。Next.js ではクライアントコンポーネント（`"use client"`）で使います。`KumimojiBoard` は自分のテーブル向けの盤だけです。[React コンポーネント](docs/REFERENCE.md#the-react-components--react-コンポーネント)をご覧ください。
+
+### Vue
 
 ```vue
 <script setup>
@@ -314,7 +327,7 @@ onBeforeUnmount(() => table?.destroy());
 </template>
 ```
 
-### 6. Svelte
+### Svelte
 
 ```svelte
 <script>
@@ -333,70 +346,21 @@ onBeforeUnmount(() => table?.destroy());
 <p id="left">{left}</p>
 ```
 
-### 7. Angular
+The API alone, plain HTML, Angular, developer notes and the embed builder are in [Using Kumimoji](docs/USING.md).
 
-```ts no-check
-import { Component, ElementRef, OnDestroy, afterNextRender, provideZonelessChangeDetection, signal, viewChild } from "@angular/core";
-import { bootstrapApplication } from "@angular/platform-browser";
-import { mountKumimoji, type KumimojiTableHandle } from "@johnmorrisdotca/kumimoji/ui";
+API だけの利用、素の HTML、Angular、開発者向けの情報、埋め込みビルダーは[使い方の詳細](docs/USING.md)にあります。
 
-@Component({
-  selector: "app-root",
-  template: `<div #box></div><p id="left">{{ left() }}</p>`,
-})
-class App implements OnDestroy {
-  private box = viewChild.required<ElementRef<HTMLElement>>("box");
-  private table?: KumimojiTableHandle;
-  left = signal("");
-  constructor() {
-    afterNextRender(() => {
-      this.table = mountKumimoji(this.box().nativeElement, { language: "english", hand: 7, onChange: ({ play }) => this.left.set(String(play.hand.length)) });
-    });
-  }
-  ngOnDestroy() {
-    this.table?.destroy();
-  }
-}
-
-bootstrapApplication(App, { providers: [provideZonelessChangeDetection()] });
-```
-
-Each of the six is taken from this page as it is written, built from the
-packed tarball in a project of its own, and played by taps in Chromium and
-WebKit, by `scripts/check-frameworks.mjs`, before a release names it. In each
-the bundler splits the word lists into files of their own, which the browser
-fetches when a game is first dealt.
-
-### What a developer gets
-
-- **Typed results.** TypeScript types for everything, and a doc comment on every export.
-- **A game you can keep.** `kumimojiToJSON` and `kumimojiFromJSON`, and plain
-  text; what is read back is dealt again from its seed and checked, never trusted.
-- **No dependencies**, ES modules, a `default` export condition so that
-  `require()` loads it too (Node 22 and later), and a `sideEffects` list of only
-  the files that define the tag and register the word lists.
-- **Sizes.** The rules, the computer player and the table of players are
-  about 44 kB minified (16 kB gzipped); the table for a page is 34 kB (13 kB).
-  The English list is 606 kB (277 kB gzipped) and the Japanese 715 kB
-  (394 kB), each fetched only when a game in that language is first dealt.
-- **Where it runs.** Current Chrome, Edge, Firefox and Safari. The rules have
-  no DOM and run in Node 22 and later, Deno, Bun and web workers.
-
-The cookbook, with the output of each example, is under [Examples](#examples).
-
-### Embed builder and reflected settings
-
-[Build a crossword-table embed](https://johnmorrisdotca.github.io/kumimoji/builder.html), preview English letters or Japanese kana and copy element, iframe, module, React 19, Vue, Svelte, Angular, HTML or URL code. It saves no play automatically. The builder/frame defaults `keep` off; the existing element default remains on for compatibility.
-
-Every attribute reflects to a property. New `daily` accepts today or an explicit UTC date (the `seed="daily"` alias remains); `controls`, device/light/dark `theme`, `size` (small 320px, medium 480px, large 640px), pixel `width` and spoken `label` are available. `table`, `saved`, `newGame()` and `setGame()` remain. `options` accepts every native table choice, including initial saved state and callbacks. Readiness is available as `table.ready`; `table.set(...)` updates presentation without redealing. Load errors are visible and reported through `onError`/`kumimoji-error`. `defineTable` accepts a custom tag and is server-safe. See [the embed guide](docs/embeds.md).
-
-## Examples
+## Examples / 使用例
 
 Every TypeScript and JavaScript block that can run is type-checked against the built package and run by `pnpm test:readme`, so the output after `// →` is what the code prints. The word lists are read from the package's files in Node, so nothing here uses a network.
 
-### A page with nothing else
+実行できる TypeScript と JavaScript の例はすべて、ビルドしたパッケージに対して型を確認し、`pnpm test:readme` で実行します。`// →` の後は実際の出力です。Node では単語の一覧をパッケージのファイルから読むので、通信はしません。
+
+### A page with nothing else / これだけのページ
 
 Save this as a file and open it. The tag is the whole table: set-up, tiles, hand, clock, saving and loading.
+
+ファイルに保存して開いてください。タグ1つがテーブル全体で、設定、タイル、手札、時計、保存と読み込みがあります。
 
 ```html
 <!doctype html>
@@ -407,9 +371,11 @@ Save this as a file and open it. The tag is the whole table: set-up, tiles, hand
 <kumimoji-table language="english" hand="7" seed="daily"></kumimoji-table>
 ```
 
-### Listen to the tag
+### Listen to the tag / タグのイベントを受け取る
 
 The tag fires `kumimoji-change` after every change, with the game as it would be saved, and `kumimoji-finish` when the last tile is laid and every run is a word:
+
+タグは変化のたびに、保存する形のゲームを付けて `kumimoji-change` を発火します。最後のタイルを置き、どの並びも単語になると `kumimoji-finish` を発火します。
 
 ```html
 <kumimoji-table id="game" language="japanese" hand="7" seed="2026"></kumimoji-table>
@@ -427,9 +393,11 @@ The tag fires `kumimoji-change` after every change, with the game as it would be
 </script>
 ```
 
-### Deal the day's bag
+### Deal the day's bag / 今日の袋を配る
 
 `kumimojiDailySeed(date)` is the UTC date as a number, the same for everybody on earth, and the same number as Tane's `dailySeed`. Everybody who deals from it with the same settings gets the same bag in the same order:
+
+`kumimojiDailySeed(date)` は UTC の日付を数にしたもので、世界中の誰でも同じ値です。Tane の `dailySeed` とも同じです。同じ設定で配れば、全員に同じ順番の同じ袋が配られます。
 
 ```ts
 import "@johnmorrisdotca/kumimoji/words";
@@ -446,9 +414,13 @@ dealt.givens.slice(0, 10); // → "ltlekac*rm"
 
 The `*` is a wild tile, which takes any letter. The bag is one character a tile, in the order the tiles come out.
 
-### Judge a grid
+`*` はワイルドタイルで、どの文字にもなります。袋は1枚1文字で、出てくる順に並びます。
+
+### Judge a grid / 盤を判定する
 
 `judgeWithWords(tiles, words)` says what is wrong with a grid: the tiles in runs that are not words, and the tiles standing apart from the crossword. A table draws the first as a red ring and fades the second:
+
+`judgeWithWords(tiles, words)` は盤の問題点を返します。単語でない並びのタイルと、クロスワードから離れたタイルです。テーブルは前者を赤い丸で囲み、後者を薄く表示します。
 
 ```ts
 import "@johnmorrisdotca/kumimoji/words";
@@ -465,9 +437,11 @@ verdict.sound; // → false
 [...verdict.apart]; // → ["4,4"]
 ```
 
-### What the computer player would lay
+### What the computer player would lay / コンピューターが並べる単語
 
 `bestLaying(play, words)` finds the word the computer player lays from a hand and a table, with no randomness, so a turn replays exactly after a reload:
+
+`bestLaying(play, words)` は、手札と盤からコンピューターの相手が並べる単語を、乱数を使わずに見つけます。再読み込みしても同じ手番になります。
 
 ```ts
 import "@johnmorrisdotca/kumimoji/words";
@@ -482,23 +456,13 @@ wordsInHand(play.hand, words); // → ["by"]
 
 `wordsInHand` is the same list a player is offered as help when the game was set up with it.
 
-### Points for a finished game
+`wordsInHand` は、ヒント付きで始めたゲームでプレイヤーに示すのと同じ一覧です。
 
-A finished game scores 10 a tile, and up to as much again for speed (this one is 770 points at a minute and a half, and 500 at fifteen minutes, when no speed bonus is left). A server that has checked a grid can award the same points the table shows:
-
-```ts
-import "@johnmorrisdotca/kumimoji/words";
-import { generateKumimoji, kumimojiPoints, loadTileWords } from "@johnmorrisdotca/kumimoji";
-
-await loadTileWords("english");
-const dealt = generateKumimoji(7, "hard", 2026);
-kumimojiPoints(dealt.givens, 90_000); // → 770
-kumimojiPoints(dealt.givens, 900_000); // → 500
-```
-
-### Check a race on a server
+### Check a race on a server / サーバーで競争を確かめる
 
 Players racing a seed are dealt the same bag, so a server that is handed only the seed and a finished grid checks the whole game in time proportional to the grid, with no search:
+
+同じシードで競う人には同じ袋が配られるので、サーバーはシードと完成した盤だけで、探索せずにゲーム全体を確かめられます。
 
 ```ts
 import "@johnmorrisdotca/kumimoji/words";
@@ -510,531 +474,165 @@ checkKumimoji(3, dealt.givens, "snowy", { level: "hard" }); // → { ok: true }
 checkKumimoji(3, dealt.givens, "snows", { level: "hard" }); // → { ok: false, reason: "the grid does not use exactly the tiles of the bag", code: "grid-not-the-bag" }
 ```
 
-### Mount the table with options
+More examples (points, options and colours) are in [Using Kumimoji](docs/USING.md#more-examples--そのほかの例).
 
-`mountKumimoji` plays a whole game alone in one element, and hands back the game as plain data after each change:
+得点、オプション、色の例は[使い方の詳細](docs/USING.md#more-examples--そのほかの例)にあります。
 
-```ts no-run
-import { mountKumimoji } from "@johnmorrisdotca/kumimoji/ui";
+## How to play / 遊び方
 
-const table = mountKumimoji(document.getElementById("table")!, {
-  language: "japanese",
-  hand: 11,
-  level: "easy",                 // the most wild tiles
-  gameLength: "medium",          // half the set
-  seed: 2026,
-  locale: "ja",                  // the table's own words
-  onFinish: (result) => console.log("done", result),
-});
-await table.newGame({ language: "english", hand: 7 });   // another game, on the same table
-table.destroy();
-```
+<!-- moved: docs/PLAY.md -->
 
-### A look of your own
+Draw, lay and trade tiles until your crossword is sound: [the rules, moves and table of players](docs/PLAY.md#how-to-play--遊び方).
 
-`<kumimoji-table cloth="blue">`, or `cloth: "blue"` when you mount, lays the table in one of the family's five cloths, `green`, `blue`, `red`, `black` or `wood`, the same set as the boards on itsutsu.com; `set({ cloth })` changes it in place, keeping the game, and `theme` is laid over it. `KUMIMOJI_CLOTHS` and `clothVars` hold the colours.
+クロスワードができるまで、タイルを引き、並べ、交換します。[ルール、手、複数人のテーブル](docs/PLAY.md#how-to-play--遊び方)をご覧ください。
 
-Every colour is a CSS variable on `.km-root`, so a stylesheet or the `theme` option can restyle the table:
+## Keeping a game, export and import / ゲームの保存、書き出し、読み込み
 
-```ts no-run
-import { mountKumimoji } from "@johnmorrisdotca/kumimoji/ui";
+<!-- moved: docs/PLAY.md -->
 
-mountKumimoji(document.getElementById("table")!, {
-  theme: { "--km-felt": "#23405a", "--km-tile": "#fffdf7", "--km-wild": "#d4a017", "--km-square": "40px" },
-});
-```
+A game is kept as its set-up, seed and progress, as JSON or text: [keeping a game](docs/PLAY.md#keeping-a-game-export-and-import--ゲームの保存書き出し読み込み).
 
-## How to play
+ゲームは設定、シード、進み具合を JSON かテキストで保存します。[ゲームの保存](docs/PLAY.md#keeping-a-game-export-and-import--ゲームの保存書き出し読み込み)をご覧ください。
 
-1. Everyone starts with a hand of tiles from the bag: 7 or 11.
-2. Lay your tiles on the table as a crossword of your own. Every run of two or
-   more tiles, across and down, must be a word, and every tile must join the
-   one crossword. Move or take back tiles as often as you like.
-3. When your hand is empty and the crossword is sound, draw the next tile. At
-   a table, everyone draws together.
-4. Stuck with a tile? Trade it for three from the bag.
-5. A wild tile is any letter or kana you give it, and reads as that in every
-   word it is part of.
-6. Near the end of the bag, a player who lays their last tile in a sound
-   crossword goes out. Everyone else has one last turn to do the same, and all
-   who go out win. Alone, you use every tile in the bag and race the clock.
-
-| Rule | Value | Constant |
-| --- | --- | --- |
-| Tiles in a set | 144 | `TILE_MIX`, `TILE_MIX_TOTAL`, `JAPANESE_TILE_MIX` |
-| Opening hands | 7 or 11 (and 3, for tests and examples) | `KUMIMOJI_HANDS` |
-| Tiles in a short game, for a hand of 3, 7, 11 | 5, 40, 50 | `KUMIMOJI_BAG`, `kumimojiTileCount` |
-| Wild tiles in a short game of 40, at easy, medium, hard | 6, 3, 0 | `KUMIMOJI_WILDS`, `kumimojiWildCount` |
-| A draw | 1 tile | `KUMIMOJI_DRAW` |
-| A trade | 1 tile back for 3 | `KUMIMOJI_TRADE` |
-| A diagonal run is read from | 3 tiles | `DIAGONAL_RUN_LEAST` |
-| Players at a table | 2 to 8 | `KUMIMOJI_PARTY` |
-| Points for a finished game | 10 a tile, and up to as much again for speed | `KUMIMOJI_SCORE`, `kumimojiPoints` |
-
-### Dealing a game
-
-`generateKumimoji(hand, level, seed, options?)` takes a hand of 3, 7 or 11; a
-level of `"easy"`, `"medium"` or `"hard"` (the most wild tiles, some, none);
-and the options `language` (`"english"` or `"japanese"`), `gameLength`
-(`"short"`, `"medium"`, or `"full"`, the whole set), `doubleSet` (two English
-sets) and `diagonals`. It returns a `KumimojiDeal`: the bag as `givens`, one
-character a tile in the order they come out, and one finished grid as
-`solution`, which proves the bag can be finished and is never shown.
-
-```ts
-import "@johnmorrisdotca/kumimoji/words";
-import { deal, generateKumimoji, loadTileWords, tilesLeft, wordsInHand } from "@johnmorrisdotca/kumimoji";
-
-const words = await loadTileWords("english");
-const dealt = generateKumimoji(7, "medium", 2026);
-dealt.givens.length; // → 40
-dealt.givens.slice(0, 7); // → "xbsnnny"
-[...dealt.givens].filter((tile) => tile === "*").length; // → 3
-
-const play = deal(dealt.givens, 7);
-tilesLeft(play); // → 33
-wordsInHand(play.hand, words); // → ["by"]
-```
-
-### Tiles, squares and grids
-
-- **A square** is a string key, `squareAt(row, col)`, and `placeOf(square)`
-  reads it back. Rows and columns are any whole numbers: the table has no
-  edges.
-- **A tile** is one character. An English letter is itself; `*` is a wild with
-  no letter; a capital is a wild given that letter (`assignHandTile`). A kana
-  is a private-use character, its place in `BASE_KANA` above
-  `KANA_TILE_START`, or above `KANA_WILD_START` for a wild given that kana.
-  `tileFace(tile)` says what is printed on any of them, and
-  the loaded list's `glyphOf`, `wordOf` and `wildFor` turn tiles into words
-  and back.
-- **A grid** is a `Map` from square to tile. `encodeGrid` writes it as a
-  string drawn from its own top-left tile, `cat/2o/2w`, and `decodeGrid` reads
-  that back.
-
-### Playing
-
-| Move | What it does |
-| --- | --- |
-| `deal(bag, handSize)` | The opening hand, and an empty table |
-| `placeFromHand(play, handAt, square)` | A tile from the hand onto an empty square |
-| `swapWithHand(play, handAt, square)` | A tile from the hand onto a square that holds one: they change places |
-| `moveOnTable(play, from, to)` | A tile on the table to another square |
-| `liftToHand(play, square)`, `liftAll(play)` | A tile, or every tile, back to the hand |
-| `assignHandTile(play, handAt, face)`, `assignTableTile(play, square, face)` | Give a wild its letter or kana |
-| `sortHand(play)` | The hand in order, wilds last |
-| `draw(play)` | The next tile out of the bag; `mayDraw(play, verdict)` says whether it may be pressed |
-| `trade(play, handAt)` | One tile back for three; `mayTrade(play)` says whether the bag has them |
-| `isFinished(play, verdict)` | The bag empty, the hand used, every run a word in one piece |
-
-Each returns a new `TilePlay` and leaves the one it was given alone.
-
-### Japanese
-
-```ts
-import "@johnmorrisdotca/kumimoji/words";
-import { BASE_KANA, deal, generateKumimoji, loadTileWords, tileKana } from "@johnmorrisdotca/kumimoji";
-
-const words = await loadTileWords("japanese");
-[...BASE_KANA].length; // → 45
-[tileKana("が"), tileKana("ゃ"), tileKana("を"), tileKana("っ")]; // → ["か", "や", "お", "つ"]
-words.allowed.size; // → 162324
-words.allowed.has("ことは"); // → true
-
-const dealt = generateKumimoji(7, "medium", 2026, { language: "japanese" });
-deal(dealt.givens, 7).hand.map(words.glyphOf).join(""); // → "はしんゆほしも"
-```
-
-The tiles are the 45 base hiragana. A word is spelt with the base of each of
-its kana, so ことば is played, and listed, as ことは: a tile shows the other
-forms it plays as in its corner (`CORNER_FORMS`, `formsOfTile`).
-
-### The day's seed
-
-| Export | What it does |
-| --- | --- |
-| `kumimojiDay(date)` | The day a moment falls on, in UTC, written `YYYY-MM-DD` |
-| `kumimojiDailySeed(date)` | That day's seed: the date as a number, so 2026-10-01 is `20261001` |
-
-```ts
-import { kumimojiDailySeed } from "@johnmorrisdotca/kumimoji";
-
-kumimojiDailySeed(new Date("2026-10-01T12:00:00Z")); // → 20261001
-kumimojiDailySeed(new Date("2026-10-01T23:59:59Z")); // → 20261001
-```
-
-The day is the UTC date, so it changes at one moment for the whole world, and
-everybody who deals from it with the same settings (language, hand, level and
-length) gets the same bag in the same order. It is the same number as Tane's
-`dailySeed`, so a page that uses both agrees; Kumimoji does not need Tane. The
-race against the clock is each player's own.
-
-### A table of players
-
-```ts
-import "@johnmorrisdotca/kumimoji/words";
-import { decodeParty, encodeParty, endTurn, generateKumimoji, handCanSpell, judgeWithWords, loadTileWords, nameOf, placeFromHand, seatPlay, squareAt, startParty, withSeatPlay } from "@johnmorrisdotca/kumimoji";
-
-const words = await loadTileWords("english");
-const settings = { size: 7, level: "medium", seed: 2026, gameLength: "short", language: "english", doubleSet: false, diagonals: false, hints: false } as const;
-const dealt = generateKumimoji(settings.size, settings.level, settings.seed);
-
-let game = startParty(settings, dealt.givens, ["Ann", { name: "Computer 1", computer: true }]);
-game.players.map((player) => player.hand.length); // → [7, 7]
-nameOf(game, game.turn); // → "Ann"
-
-// The player to move plays their own hand and table as a TilePlay:
-game = withSeatPlay(game, placeFromHand(seatPlay(game), 1, squareAt(0, 0)));
-game = withSeatPlay(game, placeFromHand(seatPlay(game), 5, squareAt(0, 1)));
-const verdict = judgeWithWords(seatPlay(game).tiles, words);
-verdict.sound; // → true
-game = endTurn(game, verdict, (hand) => handCanSpell(hand, words));
-nameOf(game, game.turn); // → "Computer 1"
-
-decodeParty(encodeParty(game), words.familyKey)!.turn; // → 1
-```
-
-Ann lays BY and ends her turn. `afterComputerTurn(game, words)` plays a
-computer seat's whole turn, and `planComputerTurn` lists its steps, for a page
-to show them one at a time. `encodeParty` keeps a table as text, and
-`decodeParty` reads it back, checking every tile held against the bag.
-
-## Keeping a game, export and import
-
-A game alone is kept as how it was set up, its seed, and where the player has
-got to; never the bag, which the seed deals again.
-
-```ts
-import "@johnmorrisdotca/kumimoji/words";
-import { KUMIMOJI_STRINGS, deal, draw, encodeGrid, generateKumimoji, kumimojiFromJSON, kumimojiToJSON, kumimojiToText, loadTileWords, placeFromHand, squareAt } from "@johnmorrisdotca/kumimoji";
-
-await loadTileWords("english");
-const dealt = generateKumimoji(3, "hard", 44);
-let play = deal(dealt.givens, 3);
-play = placeFromHand(play, 0, squareAt(0, 0));
-play = placeFromHand(play, 1, squareAt(0, 1));
-play = placeFromHand(play, 0, squareAt(0, 2));
-play = placeFromHand(draw(play), 0, squareAt(0, -1));
-const saved = { deal: dealt, play, elapsedMs: 65_000 };
-
-const text = kumimojiToJSON(saved);
-JSON.parse(text).progress; // → "4:::snow"
-const back = await kumimojiFromJSON(text);
-encodeGrid(back!.play.tiles); // → "snow"
-back!.play.bag; // → "nwosy"
-
-await kumimojiFromJSON(text.replace("4:::snow", "4:::snob")); // → null
-await kumimojiFromJSON("not a game"); // → null
-
-kumimojiToText(saved); // → "Kumimoji: English, a hand of 3, seed 44\nS N O W\nHand: empty\nIn the bag: 1\nTime: 1:05\n"
-kumimojiToText(saved, KUMIMOJI_STRINGS.ja).split("\n")[0]; // → "組み文字: 英語、手札3枚、シード 44"
-```
-
-The JSON, as `kumimojiToJSON` writes it:
-
-```json
-{
-  "format": 1,
-  "game": "kumimoji",
-  "generator": "kumimoji 1.7.1",
-  "size": 3,
-  "level": "hard",
-  "seed": 44,
-  "language": "english",
-  "gameLength": "short",
-  "doubleSet": false,
-  "diagonals": false,
-  "progress": "4:::snow",
-  "elapsedMs": 65000
-}
-```
-
-- **The JSON reads back in, and nothing in it is trusted.** `kumimojiFromJSON`
-  deals the bag again from the seed, and opens the game only if every tile in
-  the hand and on the table is one that came out of that bag and was not
-  given back. A B nobody drew, a later `format`, another game's file or
-  anything that is not JSON resolves to `null`. It is a promise because it
-  loads the word list of the game's language first.
-- **`format`** is `KUMIMOJI_EXPORT_FORMAT`, raised only when an old reader would misread the new shape.
-- **`progress`** is what `encodeTileProgress` writes: how many tiles have been
-  taken, the tiles traded back, the hand in its order, and the grid
-  (`encodeGrid`), with colons between. `decodeTileProgress(progress, bag,
-  language)` reads it against a bag.
-- **The text** is the crossword as it lies, for a chat or a note:
-  `gridToText(tiles, language)` alone is the grid, English letters spaced with
-  a dot for an empty square, kana side by side with a full-width dot.
-- **In the table** it is *Save and load*, under the buttons, and the clock goes on from where it was.
-
-## The word lists and their licences
+## The word lists and their licences / 単語の一覧とそのライセンス
 
 **The code of this package is MIT. The two word lists are other people's
 work, under their own terms**, and [NOTICE.md](./NOTICE.md) sets the notices
 out in full. It is shipped in the package, and each list's own file opens
 with its notice too.
 
-| List | What it is | Where it comes from | Terms |
+**このパッケージのコードは MIT です。2つの単語の一覧はほかの人の著作物で、それぞれの条件があります。** 表示の全文は [NOTICE.md](./NOTICE.md) にあります。このファイルはパッケージに同梱され、各一覧のファイルの冒頭にも表示があります。
+
+| List / 一覧 | What it is / 内容 | Where it comes from / 出典 | Terms / 条件 |
 | --- | --- | --- | --- |
-| English, `dist/words.en.data.js` | 110,316 words of 2 to 15 letters, English and American spellings | [SCOWL](http://wordlist.aspell.net/) 2020.12.07, sizes 10 to 70 | © 2000–2018 Kevin Atkinson and the authors of the lists SCOWL is built from. Permission to use, copy, modify, distribute and sell for any purpose, **provided the copyright notice appears in all copies, and both it and the permission notice in supporting documentation**. No share-alike. |
-| Japanese, `dist/words.ja.data.js` | 162,324 hiragana readings of 2 to 15 kana, each spelt in the 45 base kana of the tiles | [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html), release 2026-11-04, of the Electronic Dictionary Research and Development Group | **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**, with the [EDRDG's conditions](https://www.edrdg.org/edrdg/licence.html). **Attribution is required, and the list, or anything made from it, may be passed on only under the same licence.** |
+| English, `dist/words.en.data.js` | 110,316 words of 2 to 15 letters, English and American spellings<br>2文字から15文字の英単語110,316語で、英米の両方の綴りを含みます | [SCOWL](http://wordlist.aspell.net/) 2020.12.07, sizes 10 to 70 | © 2000–2018 Kevin Atkinson and the authors of the lists SCOWL is built from. Permission to use, copy, modify, distribute and sell for any purpose, **provided the copyright notice appears in all copies, and both it and the permission notice in supporting documentation**. No share-alike.<br>著作権は上の表記のとおりです。どの目的でも使用、複製、改変、配布、販売ができます。**すべての複製に著作権表示を入れ、付属の文書に著作権表示と許諾表示の両方を入れることが条件です。** 継承の義務はありません。 |
+| Japanese, `dist/words.ja.data.js` | 162,324 hiragana readings of 2 to 15 kana, each spelt in the 45 base kana of the tiles<br>2文字から15文字のひらがなの読み162,324件で、タイルの基本のかな45種類で綴ります | [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html), release 2026-11-04, of the Electronic Dictionary Research and Development Group | **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**, with the [EDRDG's conditions](https://www.edrdg.org/edrdg/licence.html). **Attribution is required, and the list, or anything made from it, may be passed on only under the same licence.**<br>**CC BY-SA 4.0** と EDRDG の条件です。**出典の表示が必要で、この一覧やそこから作ったものは同じライセンスでしか配れません。** |
 
 What that means for a project that uses this package:
+
+このパッケージを使うプロジェクトにとっての意味は次のとおりです。
 
 - **Using the package in a site or an app**, MIT code and all, asks for the
   notices: keep `NOTICE.md` with the package, and where your project lists its
   credits, credit SCOWL, and JMdict and the EDRDG.
+  **サイトやアプリでパッケージを使う**場合は、表示が必要です。`NOTICE.md` をパッケージと一緒に残し、クレジット欄に SCOWL、JMdict、EDRDG を表示してください。
 - **The Japanese list is share-alike.** If you copy it, change it, or make a
   list of your own from it, and pass that on, it stays under CC BY-SA 4.0 and
   says where it came from. The code stays MIT.
+  **日本語の一覧は継承が必要です。** 複製、変更、そこから作った一覧を配る場合は CC BY-SA 4.0 のままにし、出典を示します。コードは MIT のままです。
 - **If you need only one list**, load only that one: each is a file of its
   own, nothing else in the package carries a word, and a page fetches a list
   only when it deals a game in that language.
+  **一覧が1つだけ必要なら**、それだけを読み込んでください。一覧はそれぞれ別のファイルで、ほかの部分に単語はなく、ページはその言語のゲームを配るときだけ読み込みます。
 
 This is a description, not legal advice; the licences themselves are what
 hold.
+
+これは説明であり、法律の助言ではありません。効力があるのはライセンスの本文です。
 
 A real word the table calls "not a word", or a word it accepts that it should
 not: open a [*word list*](https://github.com/johnmorrisdotca/kumimoji/issues/new?template=word-list.md)
 issue. The lists are not edited by hand.
 
-### Loading them
+正しい単語が「単語ではない」とされる場合や、受け付けるべきでない単語がある場合は、[*word list*](https://github.com/johnmorrisdotca/kumimoji/issues/new?template=word-list.md) の issue を開いてください。一覧は手で編集しません。
 
-In a browser, `loadTileWords(language)` fetches the list as its own module
-the first time it is needed.
-On a server, in a test or in a script there is no browser to fetch it, and the
-`words` entry reads the lists from this package's files instead. Import it
-once, before anything that deals or judges:
+Loading a list on a page or a server is in [Using Kumimoji](docs/USING.md#loading-them--読み込み方).
 
-```ts
-import "@johnmorrisdotca/kumimoji/words";
-import { loadTileWords, tileWords, tileWordsReady } from "@johnmorrisdotca/kumimoji";
+ページやサーバーでの読み込み方は[使い方の詳細](docs/USING.md#loading-them--読み込み方)にあります。
 
-const words = await loadTileWords("english");
-tileWordsReady("english"); // → true
-words.allowed.size; // → 110316
-words.allowed.has("crossword"); // → true
-words.allowed.has("kumimoji"); // → false
-tileWords("english") === words; // → true
-```
+## Guides / ガイド
 
-`tileWords(language)` hands back the list already loaded, and throws where it
-has not been. A `TileWords`
-has `allowed` (every word), `byLength`, the tile `mix`, and the functions that
-turn tiles into words: `glyphOf`, `soundOf`, `wordOf`, `wildFor`, `isWild`,
-`wildSound`, `inventoryKey`, `familyKey`, `formsOf`, `wildOptions` and
-`codeOf`.
+| Guide / ガイド | Covers / 内容 |
+| --- | --- |
+| [Using Kumimoji / 使い方の詳細](docs/USING.md) | API, HTML, Angular, more examples<br>API、HTML、Angular、そのほかの例 |
+| [Playing / 遊び方](docs/PLAY.md) | Rules, moves, players and saved games<br>ルール、手、複数人、保存 |
+| [Reference / リファレンス](docs/REFERENCE.md) | API, element, React, theming, limits<br>API、要素、React、テーマ、上限 |
+| [Access and languages / 対応状況](docs/ACCESS.md) | Accessibility, browsers, languages<br>アクセシビリティ、ブラウザー、言語 |
+| [The project / プロジェクト](docs/PROJECT.md) | Roadmap, architecture, name, development<br>予定、仕組み、名前、開発 |
+| [The API in full](docs/API.md) · [React](docs/react.md) · [Embedding](docs/embeds.md) | Long tables, props and embeds<br>長い表、props、埋め込み |
+| [Getting started](docs/guides/getting-started.md) · [日本語](docs/guides/ja/getting-started.md) | The first guide of the documentation site<br>ドキュメントサイトの最初のガイド |
 
 ## API
 
-The [documentation](https://johnmorrisdotca.github.io/kumimoji/docs/) includes bilingual guides, local search, signatures, parameters, return values and checked examples, built from source by `pnpm docs:site`. The [API index](https://johnmorrisdotca.github.io/kumimoji/api.html) preserves export anchors.
+<!-- moved: docs/REFERENCE.md -->
 
-Every function, type and constant has a doc comment, so an editor shows this
-as you type. The entries:
+The [API index](https://johnmorrisdotca.github.io/kumimoji/api.html) lists every export. Entries, the first calls, the table, the element and React are in [the reference page](docs/REFERENCE.md#api), and the long tables in [docs/API.md](docs/API.md).
 
-| Entry | What it holds |
-| --- | --- |
-| `@johnmorrisdotca/kumimoji` | Dealing, playing, judging, the table of players, the computer player, keeping and export, and the table's words |
-| `@johnmorrisdotca/kumimoji/words` | Reads both word lists from this package's files, for a server, a test or a script: `loadTileWordsFromModule` |
-| `@johnmorrisdotca/kumimoji/ui` | `mountKumimoji`, a whole game alone in plain DOM, and `boardModel` |
-| `@johnmorrisdotca/kumimoji/element` | `KumimojiTable`, the `<kumimoji-table>` element's class, to extend or to define under another name |
-| `@johnmorrisdotca/kumimoji/element/define` | Defines `<kumimoji-table>` on the page by being imported; exports nothing |
-| `@johnmorrisdotca/kumimoji/react` | `KumimojiBoard` and `KumimojiTable` |
+[API 一覧](https://johnmorrisdotca.github.io/kumimoji/api.html)にはすべてのエクスポートがあります。エントリー、最初に覚える関数、テーブル、要素、React は[リファレンス](docs/REFERENCE.md#api)に、長い表は [docs/API.md](docs/API.md) にあります。
 
-### The calls to learn first
+## Theming / テーマ
 
-| Call | What it does |
-| --- | --- |
-| `generateKumimoji(hand, level, seed, options?)` | A game dealt from a seed: the bag, and one grid that finishes it |
-| `deal(bag, handSize)` and `placeFromHand`, `moveOnTable`, `liftToHand`, `draw`, `trade` | The opening hand, and each move, every one returning a new game |
-| `judgeWithWords(tiles, words)` | What is wrong with a grid, or that it is sound |
-| `isFinished(play, verdict)` | Whether the bag is empty, the hand used and every run a word in one piece |
-| `checkKumimoji(size, givens, answer, options?)` | The one check a server runs on a finished grid; a refusal has `reason`, `code`, `values` (`KUMIMOJI_CHECK_REASONS`, `kumimojiRefusal`) |
-| `loadTileWords(language)` | A word list, fetched when first needed |
-| `mountKumimoji(element, options?)` and `<kumimoji-table>` | The table, in one call or one tag |
-| `kumimojiToJSON`, `kumimojiFromJSON` | A game kept, and read back without trusting it |
+<!-- moved: docs/REFERENCE.md -->
 
-### The long tables
+Every colour is a CSS variable: [every variable](docs/REFERENCE.md#theming--テーマ).
 
-The types, and the tables of every export for dealing and judging, tiles and grids, playing and keeping a game, a table of players and looking at the table are in [docs/API.md](docs/API.md), and every export of every entry point, with its signature and doc comment, is in the [API reference](https://johnmorrisdotca.github.io/kumimoji/api.html). The types the package exports are listed there too.
+色はすべて CSS 変数です。[変数の一覧](docs/REFERENCE.md#theming--テーマ)をご覧ください。
 
-### The table
+## Limits / 上限
 
-`mountKumimoji(element, options?)` from `@johnmorrisdotca/kumimoji/ui` deals and plays a whole game alone in the element and returns a handle (`play()`, `saved()`, `newGame(options?)`, `setGame(saved)`, `setLocale(locale, strings?)`, `ready`, `set(options)`, `destroy()`). Its options are `language`, `hand`, `level`, `gameLength`, `diagonals`, `seed`, `onFinish`, `onChange`, `locale`, `strings`, `theme`, `keep`, `controls`, `saved` and `onError`; each, with its default, is in [docs/API.md](docs/API.md#the-table).
+<!-- moved: docs/REFERENCE.md -->
 
-### The element
+Hands, words, grids, players and seeds: [the limits](docs/REFERENCE.md#limits--上限).
 
-`<kumimoji-table>` is `mountKumimoji` as a tag: `@johnmorrisdotca/kumimoji/element/define` defines it. Its attributes are `language`, `hand`, `level`, `length`, `diagonals`, `seed` (a number, or `daily`), `lang` and `keep`; it fires `kumimoji-change` and `kumimoji-finish`, which bubble. Every attribute, event and property is in [docs/API.md](docs/API.md#the-element).
+手札、単語、盤、人数、シードの[上限](docs/REFERENCE.md#limits--上限)をご覧ください。
 
-### The React components
+## Accessibility / アクセシビリティ
 
-```jsx
-import { useEffect, useState } from "react";
-import { deal, generateKumimoji, judgeWithWords, liftToHand, loadTileWords, placeFromHand } from "@johnmorrisdotca/kumimoji";
-import { KumimojiBoard } from "@johnmorrisdotca/kumimoji/react";
+<!-- moved: docs/ACCESS.md -->
 
-export function Board() {
-  const [words, setWords] = useState(null);
-  const [play, setPlay] = useState(null);
-  useEffect(() => {
-    void loadTileWords("english").then((loaded) => {
-      setWords(loaded);
-      setPlay(deal(generateKumimoji(7, "hard", 2026).givens, 7));
-    });
-  }, []);
-  if (words === null || play === null) return <p>Dealing…</p>;
-  // A press on an empty square lays the first tile of the hand there; a press on a tile takes it back.
-  const press = (square) => setPlay(play.tiles.has(square) ? liftToHand(play, square) : play.hand.length > 0 ? placeFromHand(play, 0, square) : play);
-  return <KumimojiBoard tiles={play.tiles} verdict={judgeWithWords(play.tiles, words)} glyphOf={words.glyphOf} onSquare={press} square={44} />;
-}
-```
+A keyboard plays it and changes are spoken: [accessibility](docs/ACCESS.md#accessibility--アクセシビリティ).
 
-The props of `KumimojiBoard` (`tiles`, `verdict`, `glyphOf`, `onSquare`, `held`, `square`, and anything else for its `<div>`) and of `KumimojiTable` are in [docs/react.md](docs/react.md).
+キーボードで遊べ、変化は読み上げられます。[アクセシビリティ](docs/ACCESS.md#accessibility--アクセシビリティ)をご覧ください。
 
-## Theming
+## Browser support / 対応ブラウザー
 
-Every colour is a CSS variable on `.km-root`. Set them in your stylesheet with a selector more specific than the table's own, such as
-`#table .km-root`, or pass them as `theme`, which wins in light and dark alike.
+<!-- moved: docs/ACCESS.md -->
 
-| Variable | What it sets | Light | Dark |
-| --- | --- | --- | --- |
-| `--km-square` | The side of a square and of a tile | `44px` | the same |
-| `--km-felt` | The table | `#2f5d4a` | `#1e3a2f` |
-| `--km-grid-line` | An empty square | `rgba(255,255,255,.12)` | the same |
-| `--km-tile`, `--km-tile-ink` | A tile and its letter | `#f3e6c8`, `#2a2118` | the same |
-| `--km-wild` | A wild tile | `#f6d27a` | the same |
-| `--km-wrong` | The ring round a run that is not a word | `#d9534f` | the same |
-| `--km-held` | The ring round the tile picked up | `#ffcf3f` | the same |
-| `--km-ink` | Text | `#1f2320` | `#ece8dc` |
-| `--km-panel` | The hand, the buttons, and saving and loading | `#f7f3ea` | `#1d201e` |
-| `--km-line` | Button edges | `rgba(20,20,20,.35)` | `rgba(255,255,255,.25)` |
-| `--km-accent`, `--km-accent-ink` | The main button | `#2f5d4a`, `#fff` | `#6fb08f`, `#10150f` |
-| `--km-radius` | The table's corners | `12px` | the same |
-| `--km-font` | The typeface | `system-ui, …` | the same |
+Current Chrome, Edge, Firefox and Safari; the rules run in Node 22 and later: [details](docs/ACCESS.md#browser-support--対応ブラウザー).
 
-A slate table with ivory tiles:
+現行の Chrome、Edge、Firefox、Safari で動き、ルールは Node 22 以降で動きます。[詳細](docs/ACCESS.md#browser-support--対応ブラウザー)をご覧ください。
 
-```js no-run
-import { mountKumimoji } from "@johnmorrisdotca/kumimoji/ui";
+## Languages / 言語
 
-mountKumimoji(document.getElementById("table"), {
-  theme: { "--km-felt": "#23405a", "--km-tile": "#fffdf7", "--km-wild": "#d4a017", "--km-accent": "#b5452c", "--km-square": "40px" },
-});
-```
+<!-- moved: docs/ACCESS.md -->
 
-`KumimojiBoard` has colours of its own; style it through `style` and `className`.
+Tiles in English or kana; words in English, Japanese or French. Japanese is not yet reviewed by a native reader: [languages](docs/ACCESS.md#languages--言語).
 
-## Limits
+タイルは英語かかな、文言は英語、日本語、フランス語です。日本語は母語とする人の確認をまだ受けていません。[言語](docs/ACCESS.md#languages--言語)をご覧ください。
 
-| Limit | Value | Constant |
-| --- | --- | --- |
-| Opening hand | 3, 7 or 11 | `KUMIMOJI_HANDS` |
-| A word | 2 to 15 tiles | |
-| A finished grid, either way | 60 squares | `KUMIMOJI_GRID_MOST` |
-| Players at a table | 2 to 8 | `KUMIMOJI_PARTY` |
-| A player's name | 20 characters | `KUMIMOJI_PARTY` |
-| Words one hand is offered as help | 40 | `HELP_WORDS_MOST` |
-| A seed | a whole number from 0 to 4,294,967,295 | |
-| Two sets at once | English only | |
+## The command line / コマンドライン
 
-## Accessibility
+<!-- moved: docs/ACCESS.md -->
 
-- **A keyboard plays it.** Every square and every tile in the hand is a button
-  with a name. Tab lands on one square and one tile, the arrow keys move
-  between squares (Left, Right, Home and End between the hand's tiles), Enter
-  or Space picks a tile up and lays it, and Escape lets go. The keyboard stays
-  where it was after each move, and the table's description says so.
-- **What is happening is said.** The line above the table, the line saying which
-  runs are not words, and the note after saving or loading are polite live regions.
-- **Targets are big enough.** Every button is at least 44 pixels each way, held by a test.
-- **Not by colour alone.** A run that is not a word is ringed and listed in
-  words; a tile apart from the crossword is faded and said so.
-- **Motion.** The table has no animation.
-- **Not yet.** Letters cannot be typed to lay a tile, and a screen reader hears
-  a grid of squares, not the words they make.
+There is none, on purpose: [why](docs/ACCESS.md#the-command-line--コマンドライン).
 
-## Browser support
+意図して用意していません。[理由](docs/ACCESS.md#the-command-line--コマンドライン)をご覧ください。
 
-Any current browser: Chrome, Edge, Firefox and Safari, on a desk or a phone.
-It needs ES2020 and dynamic `import()`. The table is tested in Chromium and in
-WebKit, Safari's engine, at phone size with touch and on a desktop. The rules
-run in Node 22 and later, Deno, Bun and web workers, and load by `import` and
-by `require()`.
+## Roadmap / 今後の予定
 
-## Languages
+<!-- moved: docs/PROJECT.md -->
 
-Two things here have a language, and they are chosen apart. **The tiles** are
-English letters or Japanese kana: the `language` option. **The table's words**,
-its buttons and status lines, are English, Japanese or French: `locale`, or the
-page's `lang`, changed at any time with `setLocale`. An English page can play kana.
+More tile languages, typing to lay a tile and more: [roadmap](docs/PROJECT.md#roadmap--今後の予定).
 
-The demo takes `?lang=ja` or `?lang=en` in the address. **Japanese:
-included; not yet reviewed by a native reader. Corrections welcome.** Every
-Japanese string is listed beside its English in
-[docs/strings-ja.md](./docs/strings-ja.md), and there is an
-[issue template](https://github.com/johnmorrisdotca/kumimoji/issues/new?template=fix-a-translation.md)
-for fixing one. French: [docs/strings-fr.md](./docs/strings-fr.md), `lang="fr"`. Any other language is a table of your own passed as `strings`:
+タイルの言語の追加、文字入力で並べる機能などの[今後の予定](docs/PROJECT.md#roadmap--今後の予定)をご覧ください。
 
-```ts
-import { KUMIMOJI_STRINGS, kumimojiSay, kumimojiStrings } from "@johnmorrisdotca/kumimoji";
+## Architecture / 仕組み
 
-kumimojiSay(KUMIMOJI_STRINGS.ja.left, { n: 12, time: "1:05" }); // → "袋の残り12枚 · 1:05"
-kumimojiStrings("en", { draw: "Robar" }).draw; // → "Robar"
-```
+<!-- moved: docs/PROJECT.md -->
 
-A new language for the tiles needs a real dictionary of that language, whose licence lets its words be shipped.
+Pure rules, lazy word lists and separate entries: [architecture](docs/PROJECT.md#architecture--仕組み). The file tree is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-## The command line
+純粋なルール、必要時に読み込む単語の一覧、分かれたエントリーという[仕組み](docs/PROJECT.md#architecture--仕組み)をご覧ください。ファイルの構成は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
 
-There is none, on purpose. Checking a word or seeing a deal is a few lines of
-Node, and a command that did only that would be a dictionary tool, which this
-package is not:
+## The name / 名前の由来
 
-```ts
-import "@johnmorrisdotca/kumimoji/words";
-import { generateKumimoji, loadTileWords } from "@johnmorrisdotca/kumimoji";
+<!-- moved: docs/PROJECT.md -->
 
-const words = await loadTileWords("english");
-words.allowed.has("snowy"); // → true
-[...generateKumimoji(3, "hard", 44).givens].join(" "); // → "n w o s y"
-```
+*Kumimoji* (組み文字) means letters put together: [more](docs/PROJECT.md#the-name--名前の由来).
 
-## Roadmap
+*Kumimoji*（組み文字）は、文字を組み合わせるという意味です。[詳しく](docs/PROJECT.md#the-name--名前の由来)をご覧ください。
 
-- More languages for the tiles, each from a real dictionary of that language.
-- Typing a letter to lay that tile, in the plain-DOM table, which is
-  otherwise played from a keyboard.
-- A table of players in plain DOM, beside the game alone.
-- A computer player at three strengths.
-- Word definitions for a finished crossword.
-- A Vue wrapper, beside the React one and the tag.
-
-Left out on purpose: play between devices, which needs a server (a table is
-kept as text made to be sent, and Itsutsu sends it; the sending is yours); a
-command line; CSV; and any name, art or wording of a published game. Kumimoji
-runs from a static page and costs nothing to host.
-
-## Architecture
-
-The rules are plain functions over plain data with no DOM: a game is a value,
-every move returns the next one, and the same seed deals the same bag in every
-browser. Word lists are loaded only when a game opens, and the table is its own
-entry (`/ui` for plain DOM, `/element` for a tag, `/react` for React), so a page that wants only the
-rules carries none of it. A computer player is pure too, so its turn replays
-exactly after a reload.
-
-The file-by-file tree is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the rules (`grid`, `judge`, `play`, `generate`, `check`), the table of players (`party*`), the computer player (`computer*`), the Japanese tiles (`kana`), the word lists (`words*`), and the three faces (`ui`, `element`, `react`). Tests sit beside the code they test (`*.test.ts`). `scripts/` builds the demo
-and checks the package as npm packs it, `demo/` is the page published on
-GitHub Pages, and `table/` taps it in real browsers.
-
-## The name
-
-*Kumimoji* (組み文字) is made of *kumi* (組み, from 組む, to put together or
-assemble) and *moji* (文字, a letter or character): letters put together,
-which is what a player does with the tiles. Say it in four even beats:
-ku-mi-mo-ji. In Japanese printing the same word names something else, several
-characters set together in the space of one; the game borrows only its plain
-sense.
-
-## Where it comes from, and where it is used
+## Where it comes from, and where it is used / 由来と利用例
 
 Kumimoji was built for [Itsutsu](https://itsutsu.com), a site for board games,
 puzzles, card games and dice games played at your own pace. *Itsutsu* (五つ) is
@@ -1042,16 +640,21 @@ Japanese for "five", after five in a row, the game the site began with. It is
 [the Kumimoji played there](https://itsutsu.com/games/kumimoji): alone, in
 races, round one device and across several.
 
-### Used by
+Kumimoji は [Itsutsu](https://itsutsu.com) のために作りました。ボードゲーム、パズル、カードゲーム、さいころのゲームを自分のペースで遊べるサイトです。*Itsutsu*（五つ）は、サイトの始まりだった五目並べにちなみます。[そこで遊べる Kumimoji](https://itsutsu.com/games/kumimoji) は、1人、競争、1台の端末を回して、また複数の端末で遊べます。
+
+### Used by / 利用例
 
 - [Itsutsu](https://itsutsu.com), for its game of Kumimoji: its rules, its
   word lists and its computer player.
+  [Itsutsu](https://itsutsu.com) の組み文字ゲームで、ルール、単語の一覧、コンピューターの相手を使っています。
 
 That is the whole list so far. Using Kumimoji in something? Open an
 [*Add my project*](https://github.com/johnmorrisdotca/kumimoji/issues/new?template=add-my-project.md)
 issue and we will add you.
 
-### The family
+今のところ一覧はこれだけです。Kumimoji を使ったものがあれば、[*Add my project*](https://github.com/johnmorrisdotca/kumimoji/issues/new?template=add-my-project.md) の issue を開いてください。この一覧に追加します。
+
+### The family / 関連パッケージ
 
 <!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
 Kumimoji is one of forty-three packages, each made for the same site, each at
@@ -1134,49 +737,53 @@ Kumimoji is one of forty-three packages, each made for the same site, each at
 **This package is Kumimoji.** The demos of all forty-three share one header and footer, so each links the rest.
 <!-- family:end -->
 
-## Development
+## Development / 開発
 
-```sh
-pnpm install --frozen-lockfile
-pnpm check             # Biome, TypeScript, build, coverage and package checks
-pnpm test:coverage     # Vitest with V8 coverage floors and an HTML report
-pnpm test:table        # Playwright, screenshot comparisons and axe accessibility checks
-pnpm test:package      # pack it as npm does, install it and import every entry
-pnpm test:frameworks   # the six framework examples, built from the packed tarball and played
-pnpm test:readme       # every TypeScript and JavaScript example in this README, type-checked and run
-pnpm site              # build the demo into ./site
-pnpm screenshots:readme  # retake the README's pictures (builds the demo first)
-```
+<!-- moved: docs/PROJECT.md -->
 
-`pnpm lint` runs Biome. The Vitest coverage floors may only rise. CI checks the desktop screenshots using the pinned Linux Playwright image. The README pictures are in `docs/images`, outside the npm tarball.
+Run `pnpm check`. The commands are in [Development](docs/PROJECT.md#development--開発).
 
-`pnpm lint` は Biome を実行します。`pnpm check` は型、ビルド、パッケージに加え、Vitest のカバレッジ下限を確認します。`pnpm test:table` は Playwright で画面の比較と axe によるアクセシビリティ検査を行います。
+`pnpm check` を実行してください。コマンドは[開発](docs/PROJECT.md#development--開発)にあります。
 
-## Contributing
+## Contributing / コントリビューション
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). In short: run `pnpm check` before you push (see [Development](#development)).
+See [CONTRIBUTING.md](./CONTRIBUTING.md). In short: run `pnpm check` before you push (see [Development](#development--開発)).
+
+[CONTRIBUTING.md](./CONTRIBUTING.md) をご覧ください。push する前に `pnpm check` を実行してください（[開発](#development--開発)）。
 
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make a check or a deal run for long, or markup that gets out of the drawing, is for the [security policy](./SECURITY.md), not a public issue.
 
-## Changes
+[行動規範](./CODE_OF_CONDUCT.md)を守ってください。確認や配布を長時間動かす方法や、描画の外に出るマークアップを見つけた場合は、公開の issue ではなく[セキュリティ方針](./SECURITY.md)に従ってください。
+
+## Changes / 変更履歴
 
 See [CHANGELOG.md](./CHANGELOG.md).
 
+[CHANGELOG.md](./CHANGELOG.md) をご覧ください。
+
 The latest release, 1.7.0, puts the table's words in French.
 
-## Licence
+最新のリリース 1.7.0 では、テーブルの文言をフランス語でも表示できるようになりました。
+
+## Licence / ライセンス
 
 The code is [MIT](./LICENSE) © John Morris.
 
+コードは [MIT](./LICENSE) ライセンスで、著作権は上の表記のとおりです。
+
 The word lists are other people's work, under their own terms, set out in
-[The word lists and their licences](#the-word-lists-and-their-licences) and in
+[The word lists and their licences](#the-word-lists-and-their-licences--単語の一覧とそのライセンス) and in
 full in [NOTICE.md](./NOTICE.md):
+
+単語の一覧はほかの人の著作物で、それぞれの条件があります。[単語の一覧とそのライセンス](#the-word-lists-and-their-licences--単語の一覧とそのライセンス)と [NOTICE.md](./NOTICE.md) をご覧ください。
 
 - **English**: from [SCOWL](http://wordlist.aspell.net/), © Kevin Atkinson and
   others, under a permissive licence whose notice travels with the lists.
+  **英語**：[SCOWL](http://wordlist.aspell.net/) の一覧です。緩やかなライセンスで、表示を一覧と一緒に配ります。
 - **Japanese**: readings derived from
   [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html), © the Electronic
   Dictionary Research and Development Group, under
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The
   Japanese list (`src/words.ja.data.ts`, shipped as `dist/words.ja.data.js`)
   is shared under the same licence.
+  **日本語**：[JMdict](https://www.edrdg.org/jmdict/j_jmdict.html) をもとにした読みで、[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) です。日本語の一覧（`src/words.ja.data.ts`、配布時は `dist/words.ja.data.js`）も同じライセンスで公開しています。

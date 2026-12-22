@@ -16,8 +16,11 @@ import { loadTileWordsFromModule } from "./tileWordsModule.ts";
 import { KUMIMOJI_STYLE } from "./ui/style.ts";
 import { KUMIMOJI_VERSION } from "./version.ts";
 
-// The README and the page of the API tables it links: what the package says about itself is held to the code across both.
-const readme = `${readFileSync("README.md", "utf8")}\n${readFileSync("docs/API.md", "utf8")}\n${readFileSync("docs/react.md", "utf8")}`;
+// The README and the pages it links: what the package says about itself is held to the code across all of them.
+// The pages come first, so that a heading is found where its section is and not at the README's short note about it.
+const readme = ["docs/REFERENCE.md", "docs/PLAY.md", "docs/USING.md", "docs/ACCESS.md", "README.md", "docs/API.md", "docs/react.md"]
+  .map((file) => readFileSync(file, "utf8"))
+  .join("\n");
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 
 /** Every fenced block of the README: its language and its text. */
@@ -172,13 +175,13 @@ describe("the README's tables", () => {
   it("every constant and function the tables name is exported", async () => {
     const kumimoji = await import("./index.ts");
     const ui = await import("./ui.ts");
-    for (const heading of ["| Rule | Value | Constant |", "| Limit | Value | Constant |"]) {
+    for (const heading of ["| Rule / ルール | Value / 値 | Constant / 定数 |", "| Limit / 項目 | Value / 値 | Constant / 定数 |"]) {
       const rows = table(heading);
       expect(rows.length).toBeGreaterThan(4);
       for (const row of rows) for (const name of codes(row[2])) expect(kumimoji[name], name).toBeDefined();
     }
     for (const heading of [
-      "| Move | What it does |",
+      "| Move / 手 | What it does / できること |",
       "## Dealing and judging",
       "## Tiles and grids",
       "## Playing, and a game kept",

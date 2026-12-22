@@ -23,7 +23,7 @@ TileWords has allowed words, encoded words by length, physical mix, glyph/readin
 
 ## Preserve the data notices
 
-The English and Japanese data have their own notices, distinct from MIT code. [NOTICE.md](../../NOTICE.md) and [the existing licence table](../../README.md#the-word-lists-and-their-licences) preserve the terms and attribution. Generated dictionaries are changed through their source workflow, not edited by hand.
+The English and Japanese data have their own notices, distinct from MIT code. [NOTICE.md](../../NOTICE.md) and [the existing licence table](../../README.md#the-word-lists-and-their-licences--単語の一覧とそのライセンス) preserve the terms and attribution. Generated dictionaries are changed through their source workflow, not edited by hand.
 
 ## What the Japanese list leaves out
 

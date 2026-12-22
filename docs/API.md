@@ -33,7 +33,7 @@ The long tables of exports from [Kumimoji's README](../README.md#api), moved her
 
 ## Playing, and a game kept
 
-The moves are in [Playing](#playing) above. With them:
+The moves are in [Playing](PLAY.md#playing--手) above. With them:
 
 | Export | What it does |
 | --- | --- |
@@ -154,7 +154,7 @@ tile is laid and every run is a word, with the deal, the play and the time it
 took as `event.detail`; both bubble and cross shadow roots with JSON-safe snapshots. It has `saved` (the game as it would be
 saved), `table` (the handle `mountKumimoji` returns), `newGame(options?)` and
 `setGame(saved)`. To style it, set the table's variables on `kumimoji-table
-.km-root`: see [Theming](#theming).
+.km-root`: see [Theming](REFERENCE.md#theming--テーマ).
 
 
 The element also exports defineTable(tagName?, registry?) for a custom tag (safe on a server), full native options through options, and reflected properties for every attribute. Native saved/table getters and newGame/setGame remain. Kumimoji-load gives the deal seed/day, and kumimoji-error gives a plain message. See [the embed guide](embeds.md) for all host formats and the validated frame route.
