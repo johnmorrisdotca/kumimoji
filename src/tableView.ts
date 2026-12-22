@@ -6,9 +6,9 @@ import { boundsOf, placeOf, type Tiles } from "./grid.ts";
  * where the player put them whatever the view, and a view is a function of
  * the tiles, the screen and the player's own zooming and panning.
  *
- * John, 2026-09-26: no board — "literally there is no board in the real world
- * game." The table shown is the tiles' own extent plus a margin all round, so
- * there is always room to build outward, and it zooms to fit the crossword:
+ * There is no board, as in the tabletop game. The table shown is the tiles' own
+ * extent plus a margin all round, so there is always room to build outward, and
+ * it zooms to fit the crossword:
  * big tiles for a first word, smaller as the grid spreads, never smaller than
  * a thumb can press (`TABLE.tileLeast`). Past that the table pans instead.
  *
@@ -25,8 +25,8 @@ export const TABLE = {
   tileLeast: 32,
   /**
    * The smallest a player may zoom a tile to by hand, to see a big crossword
-   * whole: too small to press, and not meant to be (John, 2026-09-28: "I would
-   * like to zoom out even further"). Fit never goes below `tileLeast`.
+   * whole: too small to press, and not meant to be, since a player may want to
+   * zoom out even further. Fit never goes below `tileLeast`.
    */
   zoomLeast: 12,
   /** The largest a fitted tile is drawn: a first word does not fill a desk. */
