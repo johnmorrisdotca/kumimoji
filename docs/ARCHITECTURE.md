@@ -1,6 +1,6 @@
 # Architecture: the source tree
 
-The file-by-file tree of Kumimoji's source, from [the README's Architecture section](../README.md#architecture). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
+The file-by-file tree of Kumimoji's source, from [the README's Architecture section](../README.md#architecture--仕組み). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
 
 The rules are plain functions over plain data with no DOM: a game is a value,
 every move returns the next one, and the same seed deals the same bag in every

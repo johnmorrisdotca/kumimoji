@@ -1,6 +1,6 @@
 # The React components: props
 
-From [the README's section on the React components](../README.md#the-react-components), with the props of `KumimojiBoard` and `KumimojiTable`.
+From [the README's section on the React components](REFERENCE.md#the-react-components--react-コンポーネント), with the props of `KumimojiBoard` and `KumimojiTable`.
 
 | `KumimojiBoard` prop | What it does |
 | --- | --- |

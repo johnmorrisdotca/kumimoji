@@ -52,7 +52,10 @@ const kumimoji = `file:${tarball}`;
 const page = (script) =>
   `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>kumimoji</title></head><body><div id="app"></div>${script}</body></html>`;
 // The README's examples, by the heading each stands under.
-const readme = readFileSync(join(process.cwd(), "README.md"), "utf8");
+// The pages the README moved examples to come first, so that a heading is found where its example is.
+const readme = ["docs/USING.md", "docs/REFERENCE.md", "README.md"]
+  .map((file) => readFileSync(join(process.cwd(), file), "utf8"))
+  .join("\n");
 function example(heading, lang) {
   const from = readme.indexOf(heading);
   const found = from < 0 ? null : new RegExp(`^\`\`\`${lang}\\n([\\s\\S]*?)^\`\`\`$`, "m").exec(readme.slice(from));
@@ -84,7 +87,7 @@ const projects = {
       "vite.config.js": `import vue from "@vitejs/plugin-vue";\nexport default { base: "./", plugins: [vue()] };\n`,
       "index.html": page(`<script type="module" src="/src/main.js"></script>`),
       "src/main.js": `import { createApp } from "vue";\nimport App from "./App.vue";\ncreateApp(App).mount("#app");\n`,
-      "src/App.vue": example("### 5. Vue", "vue"),
+      "src/App.vue": example("### Vue", "vue"),
     },
   },
   svelte: {
@@ -100,7 +103,7 @@ const projects = {
       "vite.config.js": `import { svelte } from "@sveltejs/vite-plugin-svelte";\nexport default { base: "./", plugins: [svelte()] };\n`,
       "index.html": page(`<script type="module" src="/src/main.js"></script>`),
       "src/main.js": `import { mount } from "svelte";\nimport App from "./App.svelte";\nmount(App, { target: document.getElementById("app") });\n`,
-      "src/App.svelte": example("### 6. Svelte", "svelte"),
+      "src/App.svelte": example("### Svelte", "svelte"),
     },
   },
   angular: {
@@ -162,7 +165,7 @@ const projects = {
         files: ["src/main.ts"],
       },
       "src/index.html": page(`<app-root></app-root>`),
-      "src/main.ts": example("### 7. Angular", "ts no-check"),
+      "src/main.ts": example("### Angular", "ts no-check"),
     },
   },
   // The table as a component, and the grid alone under a board of the page's own.
@@ -179,7 +182,7 @@ const projects = {
       },
       "vite.config.js": `import react from "@vitejs/plugin-react";\nexport default { base: "./", plugins: [react()] };\n`,
       "index.html": page(`<script type="module" src="/src/main.jsx"></script>`),
-      "src/App.jsx": example("### 4. React", "jsx"),
+      "src/App.jsx": example("### React", "jsx"),
       "src/Board.jsx": example("### The React components", "jsx"),
       "src/main.jsx": `import { createRoot } from "react-dom/client";
 import { App } from "./App.jsx";
@@ -208,7 +211,7 @@ createRoot(document.getElementById("app")).render(
     also: ["quick.html", "themed.html", "tag.html"],
     files: {
       "package.json": { name: "check-plain", private: true, dependencies: { "@johnmorrisdotca/kumimoji": kumimoji } },
-      "index.html": page(unbundled(example("### 2. The table, in plain HTML", "html"))),
+      "index.html": page(unbundled(example("### The table, in plain HTML", "html"))),
       // The two other examples that mount a table: the one in "Play in 30 seconds", and the themed one.
       "quick.html": page(
         `<div id="table"></div><script type="module">${unbundled(example("## Play in 30 seconds", "js no-run"))}</script>`,
@@ -217,7 +220,7 @@ createRoot(document.getElementById("app")).render(
         `<div id="table"></div><script type="module">${unbundled(example("## Theming", "js no-run"))}</script>`,
       ),
       // The tag, as the README writes it: two tables on one page, with no script of the page's own.
-      "tag.html": page(unbundled(example("### 3. As a tag", "html"))),
+      "tag.html": page(unbundled(example("### As a tag", "html"))),
     },
   },
 };
