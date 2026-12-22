@@ -8,7 +8,7 @@ Back to the [README](../README.md).
 
 1. Everyone starts with a hand of tiles from the bag: 7 or 11.
 
-   全員が袋から手札を引きます。7枚か11枚です。
+   全員が袋から取った手札で始めます。手札は7枚か11枚です。
 
 2. Lay your tiles on the table as a crossword of your own. Every run of two or
    more tiles, across and down, must be a word, and every tile must join the
@@ -23,7 +23,7 @@ Back to the [README](../README.md).
 
 4. Stuck with a tile? Trade it for three from the bag.
 
-   タイルに困ったら、袋の3枚と交換します。
+   使えないタイルがあれば、袋の3枚と交換できます。
 
 5. A wild tile is any letter or kana you give it, and reads as that in every
    word it is part of.
@@ -34,19 +34,19 @@ Back to the [README](../README.md).
    crossword goes out. Everyone else has one last turn to do the same, and all
    who go out win. Alone, you use every tile in the bag and race the clock.
 
-   袋の残りが少なくなったら、正しいクロスワードに最後のタイルを置いた人が上がります。ほかの全員は最後の手番が1回あり、上がった人は全員勝ちです。1人の場合は袋の全タイルを使い、時間に挑みます。
+   袋の残りが少なくなったら、正しいクロスワードに最後のタイルを置いた人が上がります。ほかの全員にもあと1回ずつ手番があり、その手番で上がった人も含めて、上がった人は全員勝ちです。1人の場合は袋の全タイルを使い、時間に挑みます。
 
 | Rule / ルール | Value / 値 | Constant / 定数 |
 | --- | --- | --- |
 | Tiles in a set<br>1セットのタイル | 144 | `TILE_MIX`, `TILE_MIX_TOTAL`, `JAPANESE_TILE_MIX` |
-| Opening hands<br>最初の手札 | 7 or 11 (and 3, for tests and examples) | `KUMIMOJI_HANDS` |
+| Opening hands<br>最初の手札 | 7 or 11 (and 3, for tests and examples)<br>7枚か11枚（テストと例には3枚もあります） | `KUMIMOJI_HANDS` |
 | Tiles in a short game, for a hand of 3, 7, 11<br>手札3、7、11の短いゲームの枚数 | 5, 40, 50 | `KUMIMOJI_BAG`, `kumimojiTileCount` |
 | Wild tiles in a short game of 40, at easy, medium, hard<br>40枚の短いゲームの、やさしい、ふつう、難しいのワイルド数 | 6, 3, 0 | `KUMIMOJI_WILDS`, `kumimojiWildCount` |
 | A draw<br>引く枚数 | 1 tile | `KUMIMOJI_DRAW` |
-| A trade<br>交換は1枚と3枚 | 1 tile back for 3 | `KUMIMOJI_TRADE` |
-| A diagonal run is read from<br>斜めの並びを読み始める枚数 | 3 tiles | `DIAGONAL_RUN_LEAST` |
+| A trade<br>交換 | 1 tile back for 3<br>1枚を戻して3枚を取ります | `KUMIMOJI_TRADE` |
+| A diagonal run is read from<br>斜めの並びと数える最小の枚数 | 3 tiles | `DIAGONAL_RUN_LEAST` |
 | Players at a table<br>テーブルの人数 | 2 to 8 | `KUMIMOJI_PARTY` |
-| Points for a finished game<br>完成したゲームの点 | 10 a tile, and up to as much again for speed | `KUMIMOJI_SCORE`, `kumimojiPoints` |
+| Points for a finished game<br>完成したゲームの点 | 10 a tile, and up to as much again for speed<br>1枚10点と、最大で同じだけの速さの点 | `KUMIMOJI_SCORE`, `kumimojiPoints` |
 
 ### Dealing a game / ゲームを配る
 
@@ -106,8 +106,8 @@ wordsInHand(play.hand, words); // → ["by"]
 | `assignHandTile(play, handAt, face)`, `assignTableTile(play, square, face)` | Give a wild its letter or kana<br>ワイルドの文字を決めます |
 | `sortHand(play)` | The hand in order, wilds last<br>手札を並べ替えます。ワイルドは最後です |
 | `draw(play)` | The next tile out of the bag; `mayDraw(play, verdict)` says whether it may be pressed<br>袋の次の1枚を引きます。押せるかは `mayDraw` で分かります |
-| `trade(play, handAt)` | One tile back for three; `mayTrade(play)` says whether the bag has them<br>1枚を3枚と交換します。袋に足りるかは `mayTrade` で分かります |
-| `isFinished(play, verdict)` | The bag empty, the hand used, every run a word in one piece<br>袋が空で手札を使い切り、全部が1つの正しい形かを返します |
+| `trade(play, handAt)` | One tile back for three; `mayTrade(play)` says whether the bag has them<br>1枚を3枚と交換します。3枚が袋にあるかは `mayTrade` で分かります |
+| `isFinished(play, verdict)` | The bag empty, the hand used, every run a word in one piece<br>袋も手札も空で、どの並びも単語になり、全体が1つにつながっているかを返します |
 
 Each returns a new `TilePlay` and leaves the one it was given alone.
 
@@ -155,7 +155,7 @@ length) gets the same bag in the same order. It is the same number as Tane's
 `dailySeed`, so a page that uses both agrees; Kumimoji does not need Tane. The
 race against the clock is each player's own.
 
-日付は UTC なので、世界中で同じ瞬間に変わります。同じ設定（言語、手札、難しさ、長さ）で配れば、全員に同じ順番の同じ袋が配られます。Tane の `dailySeed` と同じ値なので、両方を使うページでも一致します。Tane は不要です。時間の競争はプレイヤーごとです。
+日付は UTC なので、世界中で同じ瞬間に変わります。同じ設定（言語、手札、難しさ、長さ）で配れば、全員に同じ順番の同じ袋が配られます。Tane の `dailySeed` と同じ値なので、両方を使うページでも一致します。Kumimoji を使うのに Tane は必要ありません。時間との勝負はプレイヤーごとです。
 
 ### A table of players / 複数人のテーブル
 

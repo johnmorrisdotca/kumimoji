@@ -10,15 +10,15 @@ Back to the [README](../README.md).
   タイルの言語の追加。それぞれ本物の辞書を使います。
 - Typing a letter to lay that tile, in the plain-DOM table, which is
   otherwise played from a keyboard.
-  素の DOM のテーブルで、文字を入力してタイルを置く機能。今はキーボードでの移動で操作します。
+  素の DOM のテーブルで、文字を入力してタイルを置く機能。そのほかの操作は、今もキーボードでできます。
 - A table of players in plain DOM, beside the game alone.
-  1人用と並ぶ、素の DOM の複数人テーブル。
+  1人用に加えて、素の DOM の複数人テーブル。
 - A computer player at three strengths.
   3段階の強さのコンピューターの相手。
 - Word definitions for a finished crossword.
   完成したクロスワードの単語の意味。
 - A Vue wrapper, beside the React one and the tag.
-  React とタグに並ぶ Vue のラッパー。
+  React 版とタグに加えて、Vue のラッパー。
 
 Left out on purpose: play between devices, which needs a server (a table is
 kept as text made to be sent, and Itsutsu sends it; the sending is yours); a
@@ -53,7 +53,7 @@ ku-mi-mo-ji. In Japanese printing the same word names something else, several
 characters set together in the space of one; the game borrows only its plain
 sense.
 
-*Kumimoji*（組み文字）は「組む」の *kumi* と、文字の *moji* からできています。文字を組み合わせる、つまりプレイヤーがタイルでしていることです。ku-mi-mo-ji の4拍で発音します。日本の印刷では、数文字を1文字分にまとめることを指しますが、このゲームは言葉の素直な意味だけを借りています。
+*Kumimoji*（組み文字）は、「組む」からきた *kumi*（組み）と、*moji*（文字）でできています。文字を組み合わせる、つまりプレイヤーがタイルでしていることです。ku-mi-mo-ji の4拍で発音します。日本の印刷用語の「組み文字」は、数文字を1文字分にまとめたものを指しますが、このゲームは言葉の素直な意味だけを借りています。
 
 ## Development / 開発
 
@@ -71,4 +71,4 @@ pnpm screenshots:readme  # retake the README's pictures (builds the demo first)
 
 `pnpm lint` runs Biome. The Vitest coverage floors may only rise. CI checks the desktop screenshots using the pinned Linux Playwright image. The README pictures are in `docs/images`, outside the npm tarball.
 
-`pnpm lint` は Biome を実行します。`pnpm check` は型、ビルド、パッケージに加え、Vitest のカバレッジ下限を確認します。`pnpm test:table` は Playwright で画面の比較と axe によるアクセシビリティ検査を行います。
+`pnpm lint` は Biome を実行します。Vitest のカバレッジ下限は、引き上げる場合だけ変更できます。CI は、バージョンを固定した Linux の Playwright イメージで、パソコン画面のスクリーンショットを比較します。README の画像は `docs/images` にあり、npm のパッケージには含まれません。

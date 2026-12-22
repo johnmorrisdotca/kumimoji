@@ -56,8 +56,8 @@ the clock, or at a table of two to eight sharing one bag.
 - **What it costs a project.** No dependencies. The word lists are large, and
   are fetched only when a game first needs them.
 
-- **違うところ。** 先にクロスワードを組んでからシードで配るので、どの袋も必ず使い切れます。同じシードで競う2人には同じタイルが配られます。英語だけでなく、45種類のかなタイルを使う日本語でも遊べます。完成した盤は、大きさに比例する時間で確かめられます。
-- **プロジェクトの負担。** 依存関係はありません。単語の一覧は大きいので、ゲームで初めて必要になったときに読み込みます。
+- **ほかと違うところ。** シードをもとに、先にクロスワードを組んでから配るので、どの袋も必ず使い切れます。同じシードで競う2人には同じタイルが配られます。英語だけでなく、45種類のかなタイルを使う日本語でも遊べます。完成した盤は、大きさに比例する時間で確かめられます。
+- **導入の負担。** 依存関係はありません。単語の一覧は大きいので、ゲームで初めて必要になったときに読み込みます。
 
 > **The word lists have licences of their own.** The code is MIT. The English
 > list is from SCOWL, under a permissive licence whose notice must travel with it. **The Japanese list is derived from JMdict and is under
@@ -67,7 +67,7 @@ the clock, or at a table of two to eight sharing one bag.
 > [The word lists and their licences](#the-word-lists-and-their-licences--単語の一覧とそのライセンス) has
 > the whole of it, and [NOTICE.md](./NOTICE.md) the notices.
 
-> **単語の一覧には、それぞれのライセンスがあります。** コードは MIT です。英語の一覧は SCOWL をもとにした緩やかなライセンスで、著作権表示などを一緒に配る必要があります。**日本語の一覧は JMdict をもとにしていて、[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)（表示と継承）です。** 日本語の一覧やそこから作った一覧を配るときは、JMdict と EDRDG を表示し、同じライセンスにする必要があります。全文は[単語の一覧とそのライセンス](#the-word-lists-and-their-licences--単語の一覧とそのライセンス)に、表示の文は [NOTICE.md](./NOTICE.md) にあります。
+> **単語の一覧には、それぞれのライセンスがあります。** コードは MIT です。英語の一覧は SCOWL をもとにしています。ライセンスは緩やかですが、ライセンス表示を一緒に配る必要があります。**日本語の一覧は JMdict をもとにしていて、[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)（表示・継承）です。** 日本語の一覧やそこから作った一覧を配るときは、JMdict と EDRDG のクレジットを表示し、同じライセンスにする必要があります。全文は[単語の一覧とそのライセンス](#the-word-lists-and-their-licences--単語の一覧とそのライセンス)に、ライセンス表示は [NOTICE.md](./NOTICE.md) にあります。
 
 ## Play in 30 seconds / 30秒で遊ぶ
 
@@ -129,7 +129,7 @@ Or with nothing to install, [play a game in the demo](https://johnmorrisdotca.gi
 - **English and Japanese.** 144 tiles in each: the English letters, or 45 base
   kana where が plays as か, ゃ as や and を as お. 110,316 English words and
   162,324 Japanese readings, of 2 to 15 tiles.
-  **英語と日本語。** どちらも144枚です。英語はアルファベット、日本語は45種類の基本のかなで、が は か、ゃ は や、を は お として使います。英単語は110,316語、日本語の読みは162,324件で、2枚から15枚のものです。
+  **英語と日本語。** どちらも144枚です。英語はアルファベット、日本語は45種類の基本のかなで、「が」には「か」、「ゃ」には「や」、「を」には「お」のタイルを使います。英単語は110,316語、日本語の読みは162,324件で、2枚から15枚のものです。
 - **Wild tiles** that take any letter or kana, read as that in every word.
   **ワイルドタイル**はどの文字やかなにもなり、関係するすべての単語でその文字として読みます。
 - **Trades.** A tile you cannot use goes back for three.
@@ -144,7 +144,7 @@ Or with nothing to install, [play a game in the demo](https://johnmorrisdotca.gi
   **ルールは普通の関数。** 対局中の状態は値（`TilePlay`）で、`deal`、`placeFromHand`、`moveOnTable`、`liftToHand`、`draw`、`trade` は新しい値を返します。
 - **A table of two to eight** sharing one bag, with a last round, resigning,
   joining and leaving, kept as text, and a computer player for any seat.
-  **2人から8人のテーブル**で1つの袋を使います。最後の手番、投了、途中参加と退出、テキストでの保存があり、どの席もコンピューターにできます。
+  **2人から8人のテーブル**で1つの袋を使います。最後の1巡、投了、途中参加と退出、テキストでの保存があり、どの席もコンピューターにできます。
 - **Help**, if chosen: the words the hand spells.
   **ヒント**を選ぶと、手札で作れる単語を示します。
 - **A table to play on.** `mountKumimoji` plays a whole game alone in plain
@@ -158,7 +158,7 @@ Or with nothing to install, [play a game in the demo](https://johnmorrisdotca.gi
   **キーボードで遊べます。** 矢印キー、Enter、スペースキーを使います。[アクセシビリティ](#accessibility--アクセシビリティ)をご覧ください。
 - **The table's words in English, Japanese and French**, and any other language by a
   table of your own. **Themeable**: every colour is a CSS variable.
-  **テーブルの文言は英語、日本語、フランス語**で、ほかの言語は自分の表を渡せます。**テーマを変えられ**、色はすべて CSS 変数です。
+  **テーブルの文言は英語、日本語、フランス語**で、自分で用意した文言の表を渡せば、ほかの言語も使えます。**テーマも変えられます。** 色はすべて CSS 変数です。
 
 ### What's in it / 収録画面
 
@@ -501,11 +501,11 @@ work, under their own terms**, and [NOTICE.md](./NOTICE.md) sets the notices
 out in full. It is shipped in the package, and each list's own file opens
 with its notice too.
 
-**このパッケージのコードは MIT です。2つの単語の一覧はほかの人の著作物で、それぞれの条件があります。** 表示の全文は [NOTICE.md](./NOTICE.md) にあります。このファイルはパッケージに同梱され、各一覧のファイルの冒頭にも表示があります。
+**このパッケージのコードは MIT です。2つの単語の一覧はほかの人の著作物で、それぞれの条件があります。** ライセンス表示の全文は [NOTICE.md](./NOTICE.md) にあります。このファイルはパッケージに同梱され、各一覧のファイルの冒頭にも表示があります。
 
 | List / 一覧 | What it is / 内容 | Where it comes from / 出典 | Terms / 条件 |
 | --- | --- | --- | --- |
-| English, `dist/words.en.data.js` | 110,316 words of 2 to 15 letters, English and American spellings<br>2文字から15文字の英単語110,316語で、英米の両方の綴りを含みます | [SCOWL](http://wordlist.aspell.net/) 2020.12.07, sizes 10 to 70 | © 2000–2018 Kevin Atkinson and the authors of the lists SCOWL is built from. Permission to use, copy, modify, distribute and sell for any purpose, **provided the copyright notice appears in all copies, and both it and the permission notice in supporting documentation**. No share-alike.<br>著作権は上の表記のとおりです。どの目的でも使用、複製、改変、配布、販売ができます。**すべての複製に著作権表示を入れ、付属の文書に著作権表示と許諾表示の両方を入れることが条件です。** 継承の義務はありません。 |
+| English, `dist/words.en.data.js` | 110,316 words of 2 to 15 letters, English and American spellings<br>2文字から15文字の英単語110,316語で、英米の両方の綴りを含みます | [SCOWL](http://wordlist.aspell.net/) 2020.12.07, sizes 10 to 70 | © 2000–2018 Kevin Atkinson and the authors of the lists SCOWL is built from. Permission to use, copy, modify, distribute and sell for any purpose, **provided the copyright notice appears in all copies, and both it and the permission notice in supporting documentation**. No share-alike.<br>© 2000–2018 Kevin Atkinson と、SCOWL のもとになった一覧の作者に著作権があります。どの目的でも使用、複製、改変、配布、販売ができます。**すべての複製に著作権表示を入れ、付属の文書に著作権表示と許諾表示の両方を入れることが条件です。** 継承の義務はありません。 |
 | Japanese, `dist/words.ja.data.js` | 162,324 hiragana readings of 2 to 15 kana, each spelt in the 45 base kana of the tiles<br>2文字から15文字のひらがなの読み162,324件で、タイルの基本のかな45種類で綴ります | [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html), release 2026-11-04, of the Electronic Dictionary Research and Development Group | **[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)**, with the [EDRDG's conditions](https://www.edrdg.org/edrdg/licence.html). **Attribution is required, and the list, or anything made from it, may be passed on only under the same licence.**<br>**CC BY-SA 4.0** と EDRDG の条件です。**出典の表示が必要で、この一覧やそこから作ったものは同じライセンスでしか配れません。** |
 
 What that means for a project that uses this package:
@@ -598,7 +598,7 @@ Current Chrome, Edge, Firefox and Safari; the rules run in Node 22 and later: [d
 
 Tiles in English or kana; words in English, Japanese or French. Japanese is not yet reviewed by a native reader: [languages](docs/ACCESS.md#languages--言語).
 
-タイルは英語かかな、文言は英語、日本語、フランス語です。日本語は母語とする人の確認をまだ受けていません。[言語](docs/ACCESS.md#languages--言語)をご覧ください。
+タイルは英字かかな、文言は英語、日本語、フランス語です。日本語は母語とする人の確認をまだ受けていません。[言語](docs/ACCESS.md#languages--言語)をご覧ください。
 
 ## The command line / コマンドライン
 
@@ -622,7 +622,7 @@ More tile languages, typing to lay a tile and more: [roadmap](docs/PROJECT.md#ro
 
 Pure rules, lazy word lists and separate entries: [architecture](docs/PROJECT.md#architecture--仕組み). The file tree is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-純粋なルール、必要時に読み込む単語の一覧、分かれたエントリーという[仕組み](docs/PROJECT.md#architecture--仕組み)をご覧ください。ファイルの構成は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
+ルールは純粋で、単語の一覧は必要になったときに読み込み、エントリーは分かれています。[仕組み](docs/PROJECT.md#architecture--仕組み)をご覧ください。ファイルの構成は [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) にあります。
 
 ## The name / 名前の由来
 
@@ -640,13 +640,13 @@ Japanese for "five", after five in a row, the game the site began with. It is
 [the Kumimoji played there](https://itsutsu.com/games/kumimoji): alone, in
 races, round one device and across several.
 
-Kumimoji は [Itsutsu](https://itsutsu.com) のために作りました。ボードゲーム、パズル、カードゲーム、さいころのゲームを自分のペースで遊べるサイトです。*Itsutsu*（五つ）は、サイトの始まりだった五目並べにちなみます。[そこで遊べる Kumimoji](https://itsutsu.com/games/kumimoji) は、1人、競争、1台の端末を回して、また複数の端末で遊べます。
+Kumimoji は [Itsutsu](https://itsutsu.com) のために作りました。ボードゲーム、パズル、カードゲーム、さいころのゲームを自分のペースで遊べるサイトです。*Itsutsu*（五つ）は、サイトの始まりだった五目並べにちなみます。[そこで遊べる Kumimoji](https://itsutsu.com/games/kumimoji) は、1人でも競争でも遊べます。1台の端末を回して遊ぶことも、複数の端末で遊ぶこともできます。
 
 ### Used by / 利用例
 
 - [Itsutsu](https://itsutsu.com), for its game of Kumimoji: its rules, its
   word lists and its computer player.
-  [Itsutsu](https://itsutsu.com) の組み文字ゲームで、ルール、単語の一覧、コンピューターの相手を使っています。
+  [Itsutsu](https://itsutsu.com) の組み文字ゲームは、このパッケージのルール、単語の一覧、コンピューターの相手を使っています。
 
 That is the whole list so far. Using Kumimoji in something? Open an
 [*Add my project*](https://github.com/johnmorrisdotca/kumimoji/issues/new?template=add-my-project.md)
@@ -753,7 +753,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md). In short: run `pnpm check` before you 
 
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make a check or a deal run for long, or markup that gets out of the drawing, is for the [security policy](./SECURITY.md), not a public issue.
 
-[行動規範](./CODE_OF_CONDUCT.md)を守ってください。確認や配布を長時間動かす方法や、描画の外に出るマークアップを見つけた場合は、公開の issue ではなく[セキュリティ方針](./SECURITY.md)に従ってください。
+[行動規範](./CODE_OF_CONDUCT.md)を守ってください。確認や配る処理を長時間動かす方法や、描画の外に出るマークアップを見つけた場合は、公開の issue ではなく[セキュリティ方針](./SECURITY.md)に従ってください。
 
 ## Changes / 変更履歴
 
@@ -761,15 +761,15 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 [CHANGELOG.md](./CHANGELOG.md) をご覧ください。
 
-The latest release, 1.7.0, puts the table's words in French.
+The latest release, 1.7.1, corrects the French wording of the table, which 1.7.0 added.
 
-最新のリリース 1.7.0 では、テーブルの文言をフランス語でも表示できるようになりました。
+最新のリリース 1.7.1 では、1.7.0 で追加したテーブルのフランス語の文言を直しました。
 
 ## Licence / ライセンス
 
 The code is [MIT](./LICENSE) © John Morris.
 
-コードは [MIT](./LICENSE) ライセンスで、著作権は上の表記のとおりです。
+コードのライセンスは [MIT](./LICENSE) です（© John Morris）。
 
 The word lists are other people's work, under their own terms, set out in
 [The word lists and their licences](#the-word-lists-and-their-licences--単語の一覧とそのライセンス) and in
@@ -779,7 +779,7 @@ full in [NOTICE.md](./NOTICE.md):
 
 - **English**: from [SCOWL](http://wordlist.aspell.net/), © Kevin Atkinson and
   others, under a permissive licence whose notice travels with the lists.
-  **英語**：[SCOWL](http://wordlist.aspell.net/) の一覧です。緩やかなライセンスで、表示を一覧と一緒に配ります。
+  **英語**：[SCOWL](http://wordlist.aspell.net/) の一覧です。緩やかなライセンスで、ライセンス表示を一覧と一緒に配る必要があります。
 - **Japanese**: readings derived from
   [JMdict](https://www.edrdg.org/jmdict/j_jmdict.html), © the Electronic
   Dictionary Research and Development Group, under

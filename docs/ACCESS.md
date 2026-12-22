@@ -11,12 +11,12 @@ Back to the [README](../README.md).
   between squares (Left, Right, Home and End between the hand's tiles), Enter
   or Space picks a tile up and lays it, and Escape lets go. The keyboard stays
   where it was after each move, and the table's description says so.
-  **キーボードで遊べます。** すべてのマスと手札のタイルは名前のあるボタンです。Tab で1つのマスと1つのタイルに移り、矢印キーでマスを移動し（手札は左右、Home、End）、Enter かスペースキーでタイルを持ち上げて置き、Escape で離します。操作のあともキーボードの位置は変わらず、テーブルの説明にもそう書いています。
+  **キーボードで遊べます。** すべてのマスと手札のタイルは名前のあるボタンです。Tab キーで止まるのはマス1つと手札のタイル1つです。矢印キーでマスを移動し（手札の中は左右の矢印、Home、End）、Enter かスペースキーでタイルを持ち上げて置き、Escape で離します。操作のあともキーボードの位置は変わらず、テーブルの説明にもそう書いています。
 - **What is happening is said.** The line above the table, the line saying which
   runs are not words, and the note after saving or loading are polite live regions.
   **起きていることを伝えます。** テーブルの上の行、単語でない並びを示す行、保存や読み込みのあとの知らせは、割り込まないライブリージョンです。
 - **Targets are big enough.** Every button is at least 44 pixels each way, held by a test.
-  **的は十分な大きさです。** すべてのボタンは縦横44ピクセル以上で、テストで守っています。
+  **タッチする部分は十分な大きさです。** すべてのボタンは縦横44ピクセル以上で、テストで守っています。
 - **Not by colour alone.** A run that is not a word is ringed and listed in
   words; a tile apart from the crossword is faded and said so.
   **色だけに頼りません。** 単語でない並びは丸で囲み、言葉でも示します。離れたタイルは薄くし、そのことを伝えます。
@@ -24,7 +24,7 @@ Back to the [README](../README.md).
   **動き。** テーブルにアニメーションはありません。
 - **Not yet.** Letters cannot be typed to lay a tile, and a screen reader hears
   a grid of squares, not the words they make.
-  **まだのこと。** 文字を入力して並べることはできません。スクリーンリーダーにはマスの並びが読まれ、できた単語は読まれません。
+  **まだできていないこと。** 文字を入力して並べることはできません。スクリーンリーダーにはマスの並びが読まれ、できた単語は読まれません。
 
 ## Browser support / 対応ブラウザー
 
@@ -52,7 +52,7 @@ Japanese string is listed beside its English in
 [issue template](https://github.com/johnmorrisdotca/kumimoji/issues/new?template=fix-a-translation.md)
 for fixing one. French: [docs/strings-fr.md](strings-fr.md), `lang="fr"`. Any other language is a table of your own passed as `strings`:
 
-デモはアドレスの `?lang=ja` と `?lang=en` を受け付けます。**日本語は入っていますが、母語とする人の確認はまだ受けていません。修正を歓迎します。** すべての日本語は英語と並べて [docs/strings-ja.md](strings-ja.md) にあり、直すための [issue テンプレート](https://github.com/johnmorrisdotca/kumimoji/issues/new?template=fix-a-translation.md)があります。フランス語は [docs/strings-fr.md](strings-fr.md)、`lang="fr"` です。ほかの言語は自分の表を `strings` に渡します。
+デモは、アドレスに `?lang=ja` か `?lang=en` を付けて言語を指定できます。**日本語に対応していますが、母語とする人の確認はまだ受けていません。修正を歓迎します。** すべての日本語は英語と並べて [docs/strings-ja.md](strings-ja.md) にあり、直すための [issue テンプレート](https://github.com/johnmorrisdotca/kumimoji/issues/new?template=fix-a-translation.md)があります。フランス語は [docs/strings-fr.md](strings-fr.md)、`lang="fr"` です。ほかの言語は、自分で用意した表を `strings` に渡して使います。
 
 ```ts
 import { KUMIMOJI_STRINGS, kumimojiSay, kumimojiStrings } from "@johnmorrisdotca/kumimoji";
@@ -71,7 +71,7 @@ There is none, on purpose. Checking a word or seeing a deal is a few lines of
 Node, and a command that did only that would be a dictionary tool, which this
 package is not:
 
-意図して用意していません。単語の確認や配られる内容は Node の数行で分かり、それだけのコマンドは辞書ツールになりますが、このパッケージは辞書ツールではありません。
+意図して用意していません。単語の確認や配られる内容は、Node で数行書けば分かります。それだけのコマンドは辞書ツールになってしまいますが、このパッケージは辞書ツールではありません。
 
 ```ts
 import "@johnmorrisdotca/kumimoji/words";
