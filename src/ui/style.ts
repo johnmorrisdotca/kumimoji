@@ -52,4 +52,5 @@ export const KUMIMOJI_STYLE = `
 .km-keep[open] { padding-bottom: 10px; }
 .km-keep-title { min-height: 44px; display: flex; align-items: center; font-weight: 600; cursor: pointer; }
 .km-note { margin: 8px 0 0; min-height: 1.4em; font-size: 13px; }
+.km-root :where(button, select, summary, label, input[type=range], input[type=checkbox], input[type=radio], [role=button], [role=tab]) { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 `;
