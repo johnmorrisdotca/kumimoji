@@ -44,7 +44,7 @@ test("a game saves as JSON and as text", async ({ page }) => {
     /^Kumimoji: English, a hand of 3, seed 44\nN O W\nHand: empty\nIn the bag: 2\nTime: 0:\d\d\n$/,
   );
   // In Japanese the text is Japanese.
-  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator("header kazoku-language-picker .opener").click();
   await page.locator('kazoku-language-picker button[data-v="ja"]').click();
   await page.keyboard.press("Escape");
   expect((await saved(page, '#table [data-testid="km-save-text"]')).text).toMatch(

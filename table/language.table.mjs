@@ -11,7 +11,7 @@ test("the chooser turns the page and the table's words to Japanese, and the tile
   let s = await state(page);
   expect(s.lang).toBe("en");
   expect(s.unreviewed).toBe(false);
-  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator("header kazoku-language-picker .opener").click();
   await page.locator('kazoku-language-picker button[data-v="ja"]').click();
   await page.keyboard.press("Escape");
   s = await sound(page, errors);
@@ -23,7 +23,7 @@ test("the chooser turns the page and the table's words to Japanese, and the tile
   expect(s.keep).toEqual(["JSONで保存", "テキストで保存", "ゲームを読み込む"]);
   expect(s.hand).toEqual(["n", "w", "o"]);
   expect(s.japanese).toBe(false);
-  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator("header kazoku-language-picker .opener").click();
   await page.locator('kazoku-language-picker button[data-v="en"]').click();
   await page.keyboard.press("Escape");
   s = await sound(page, errors);
@@ -41,14 +41,14 @@ test("the address asks for a language, and a device remembers the one chosen", a
   const bare = SMALL.replace("&lang=en", "");
   await page.goto(`/${bare}`);
   await expect(page.locator(PLAYING)).toBeVisible();
-  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator("header kazoku-language-picker .opener").click();
   await page.locator('kazoku-language-picker button[data-v="ja"]').click();
   await page.keyboard.press("Escape");
   await page.goto(`/${bare}`);
   await expect(page.locator('#table [data-testid="km-sort"]')).toHaveText("並べ替え");
   s = await sound(page, errors);
   expect(s.lang).toBe("ja");
-  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator("header kazoku-language-picker .opener").click();
   await page.locator('kazoku-language-picker button[data-v="en"]').click();
   await page.keyboard.press("Escape");
   await page.goto(`/${bare}`);
