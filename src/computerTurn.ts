@@ -16,10 +16,9 @@ import { liftAll, mayTrade, trade } from "./play.ts";
 import type { TileWords } from "./tileWords.ts";
 
 /**
- * A COMPUTER'S TURN in a pass-and-play game (John, 2026-09-28: "Also you can
- * add computer bots"), planned whole before any of it is shown: a list of
- * steps, each the game after one thing it did, the last one the game it
- * passes on. The page shows them one at a time with a short pause and keeps
+ * A COMPUTER'S TURN in a pass-and-play game is planned in full before it is
+ * shown. Each step records the game after one move, and the last step records
+ * the game it passes on. The page shows them one at a time with a short pause and keeps
  * only the last (`KumimojiPartyComputer`), so a reload in the middle plays
  * the same turn again from its start — the plan is pure and has no
  * randomness, so it is the same turn — and a reload after it finds it done.

@@ -65,8 +65,7 @@ export type KumimojiOptions = {
   doubleSet?: boolean;
   language?: KumimojiLanguage;
   /**
-   * Diagonals (John, 2026-09-28: "we could allow people to play diagonally…
-   * An option at startup is the right choice"): every diagonal run of three
+   * Diagonals can be turned on before play. In that mode every diagonal run of three
    * or more tiles, read top to bottom, must be a word too, and joins its
    * tiles as a word across or down does (`judgeGrid`). Off by default.
    */
