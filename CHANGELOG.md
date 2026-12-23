@@ -6,14 +6,17 @@ All notable changes to this project are written down here. The format follows
 
 ## [Unreleased]
 
+## [1.7.2] - 2026-12-23
+
 ### Changed
 
 - The README is in Japanese and English, and the long detail is in guides. README を日本語と英語にして、詳しい説明はガイドに移しました。
 
 ### Fixed
 
-- A finished game loaded with `setGame` keeps exactly the time it took; it could gain a millisecond while its words were checked. `setGame` で読み込んだ終わったゲームは、かかった時間をそのまま保ちます。言葉を確かめる間に1ミリ秒増えることがありました。
+- A finished game loaded with `setGame` keeps exactly the time it took; it could gain a millisecond while its words were checked. `setGame` で終わったゲームを読み込んでも、かかった時間は変わりません。言葉を確かめる間に1ミリ秒増えることがありました。
 - Improved text contrast for the table's empty-hand message and muted text on the light demo, builder and documentation pages. 手札が空のときのメッセージと、明るい配色のデモ、埋め込みビルダー、ドキュメントの補足テキストを読みやすくしました。
+- Buttons, tabs and other controls are no longer selected as text when they are pressed or dragged. ボタンやタブなどを押したりドラッグしたりしても、文字が選択されなくなりました。
 
 ## [1.7.1] - 2026-12-06
 
@@ -242,7 +245,8 @@ The first release.
   `@johnmorrisdotca/kumimoji/react`.
 - A static demo for GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/kumimoji/compare/v1.7.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/kumimoji/compare/v1.7.2...HEAD
+[1.7.2]: https://github.com/johnmorrisdotca/kumimoji/compare/v1.7.1...v1.7.2
 [1.7.0]: https://github.com/johnmorrisdotca/kumimoji/compare/v1.6.0...v1.7.0
 [1.5.0]: https://github.com/johnmorrisdotca/kumimoji/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/johnmorrisdotca/kumimoji/compare/v1.3.1...v1.4.0

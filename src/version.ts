@@ -6,4 +6,4 @@
  * console.log(KUMIMOJI_VERSION);
  * ```
  */
-export const KUMIMOJI_VERSION = "1.7.1";
+export const KUMIMOJI_VERSION = "1.7.2";

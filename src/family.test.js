@@ -32,7 +32,7 @@ describe("the family template", () => {
 
   it("lists every package of the family, in order, each with its Japanese name and a line on it", () => {
     for (const one of FAMILY) {
-      expect(one.name, one.id).toBe(({ "address-plus": "address-plus", "rest-in-pieces": "REST in Pieces" })[one.id] ?? one.id.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" "));
+      expect(one.name, one.id).toBe(({ "address-plus": "Address Plus", "michroma-jp": "Microma JP", "rest-in-pieces": "REST in Pieces" })[one.id] ?? one.id.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" "));
       expect(one.kana, one.id).toMatch(/\S/);
       expect(FAMILY_PITCH[one.id], one.id).toMatch(/^(?:Japanese |[^A-Z.]).*[^.]$/);
     }
@@ -47,7 +47,7 @@ describe("the family template", () => {
     for (const group of FAMILY_GROUPS) {
       expect(group.members).toEqual([...group.members].sort());
       expect(footer).toContain(`data-say="family_${group.id}"`);
-      expect(familyReadmeBlock(id)).toContain(`**${group.en}**`);
+      expect(familyReadmeBlock(id)).toContain(`**${group.en === group.ja ? group.en : `${group.en} / ${group.ja}`}**`);
       expect(group.ja).toMatch(/\S/);
     }
     expect(footer).toContain('href="https://spxis.github.io/rest-in-pieces/"');

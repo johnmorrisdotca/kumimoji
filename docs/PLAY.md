@@ -230,7 +230,7 @@ The JSON, as `kumimojiToJSON` writes it:
 {
   "format": 1,
   "game": "kumimoji",
-  "generator": "kumimoji 1.7.1",
+  "generator": "kumimoji 1.7.2",
   "size": 3,
   "level": "hard",
   "seed": 44,
