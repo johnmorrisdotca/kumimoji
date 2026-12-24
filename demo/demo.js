@@ -8,9 +8,8 @@ import { mountKumimoji } from "./dist/ui.js";
 const WORDS = {
   en: {
     pageDocs: "Docs",
-    pageApi: "API reference",
-    pitch:
-      "Build one crossword from every tile in the bag. Tap a tile in your hand, then a square. When your hand is empty and every run is a word, draw the next tile.",
+    pageApi: "API",
+    pitch: "Build a crossword from every letter tile in the bag.",
     name: "Kumimoji (組み文字) is Japanese for letters put together.",
     nameLink: "About the name",
     words: "Tiles",
@@ -32,22 +31,18 @@ const WORDS = {
       "The same table in one element, with no framework: the smallest game there is, from a hand of three, dealt from a seed.",
     moreTitle: "Other games",
     moreText:
-      "Each of these deals a new game another way, and says what the table was given to do it. To move a tile on the table, tap it and then a square; tap it twice to take it back. A tile you cannot use can be traded for three.",
+      "Tap a tile in your hand, then a square. When your hand is empty and every run is a word, draw the next tile. Each of these deals a new game another way, and says what the table was given to do it. To move a tile on the table, tap it and then a square; tap it twice to take it back. A tile you cannot use can be traded for three.",
     trySmall: "The smallest game there is: NOW, then SNOW, then SNOWY",
     tryKana: "In Japanese, on 45 kana tiles: が plays as か, ゃ as や",
     trySeed: "The same bag every time: a game from a seed",
     tryFull: "All 144 tiles, from a hand of eleven",
     tryDiagonals: "Every diagonal run of three or more must be a word too",
-    credits:
-      "The English words are from SCOWL. The Japanese words are derived from JMdict, the property of the Electronic Dictionary Research and Development Group, and are used under CC BY-SA 4.0.",
-    creditsLink: "The word lists' notices",
     foot: "Every bag is dealt from a seed, by laying a crossword first, so every game can be finished. Your game stays on this device.",
   },
   ja: {
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
-    pitch:
-      "袋のタイルをすべて使って、1つのクロスワードを作ります。手札のタイルをタップしてから、マスをタップして置きます。手札がなくなり、どの並びも単語になったら、次の1枚を引きます。",
+    pageApi: "API",
+    pitch: "袋のタイルをすべて使って、クロスワードを作ります。",
     name: "「組み文字」は、文字を組み合わせるという意味です。",
     nameLink: "名前について",
     words: "タイル",
@@ -68,15 +63,12 @@ const WORDS = {
     tagText: "同じテーブルを、フレームワークなしの一つの要素で。手札3枚のいちばん小さなゲームを、シードから配ります。",
     moreTitle: "ほかのゲーム",
     moreText:
-      "下のボタンは、それぞれ別の設定で新しいゲームを配ります。ボタンには、そのときテーブルに渡す設定が書いてあります。テーブルのタイルを動かすには、タイルをタップしてからマスをタップします。同じタイルを2回タップすると手札に戻ります。使えないタイルは、3枚と交換できます。",
+      "手札のタイルをタップしてから、マスをタップして置きます。手札がなくなり、どの並びも単語になったら、次の1枚を引きます。下のボタンは、それぞれ別の設定で新しいゲームを配ります。ボタンには、そのときテーブルに渡す設定が書いてあります。テーブルのタイルを動かすには、タイルをタップしてからマスをタップします。同じタイルを2回タップすると手札に戻ります。使えないタイルは、3枚と交換できます。",
     trySmall: "いちばん小さなゲーム: NOW、SNOW、SNOWY の順に作ります",
     tryKana: "日本語で、45種類のかなタイル: 「が」は「か」、「ゃ」は「や」のタイルで置きます",
     trySeed: "毎回同じ袋: シードを指定したゲーム",
     tryFull: "144枚すべて、手札11枚から",
     tryDiagonals: "斜めに3枚以上並んだタイルも単語でなければなりません",
-    credits:
-      "英語の単語は SCOWL によるものです。日本語の単語は、Electronic Dictionary Research and Development Group の JMdict をもとにしており、CC BY-SA 4.0 のもとで利用しています。",
-    creditsLink: "単語リストの表示（英語）",
     foot: "袋は、先にクロスワードを作ってからシードをもとに配るので、どのゲームも必ず完成できます。ゲームはこの端末にだけ保存されます。",
   },
 };
@@ -111,6 +103,7 @@ const setUp = {
 };
 
 function show() {
+  document.documentElement.dataset.chosen = `${setUp.language}:${setUp.hand}:${setUp.level}`;
   for (const button of document.querySelectorAll("[data-set]")) {
     const [name, value] = button.dataset.set.split("=");
     button.setAttribute("aria-pressed", String(String(setUp[name]) === value));
