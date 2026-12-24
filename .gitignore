@@ -9,3 +9,4 @@ playwright-report/
 .docs-examples/
 .env*
 !.env.example
+.usage/
