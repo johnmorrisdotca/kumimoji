@@ -6,6 +6,11 @@ All notable changes to this project are written down here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The demo has a shorter description, and "Put it in your page", which writes the code for either set of tiles. デモの説明を短くしました。「自分のページに入れる」を追加しました。英語とかなのどちらのタイルでも、コードを作れます。
+- Guides for a plain page, Vite and webpack, iframes, frameworks, and TypeScript and Node, each tested against the packed package. 素の HTML、Vite と webpack、iframe、各フレームワーク、TypeScript と Node のガイドを追加しました。どのガイドも、npm に公開する形にまとめたパッケージで動作を確認しています。
+
 ## [1.7.2] - 2026-12-23
 
 ### Changed
