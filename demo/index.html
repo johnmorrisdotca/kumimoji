@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!--family:head-->
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="kumimoji.css" />
+  </head>
+  <body>
+    <main>
+      <!-- family:header -->
+      <!--frame:header-->
+      <div class="setup fam-row">
+        <!--setup-->
+        <button type="button" class="fam-button" data-set="diagonals=true" data-say="diagonals" data-tip-en="Also read words that run on a diagonal, not only across and down. A switch: it takes effect when you press New game." data-tip-ja="縦と横に加えて、斜めに並んだ言葉も読みます。オンとオフの切り替えで、「新しいゲーム」を押すと反映されます。"></button>
+        <button type="button" class="fam-button" data-accent="true" id="new" data-say="newGame"></button>
+        <button type="button" class="fam-button" id="daily" data-say="daily" data-help-after data-help-en="Deal a game from today's seed, the same bag for everybody in the world today, with the tiles, hand, wilds and diagonals chosen above." data-help-ja="今日のシードでゲームを配ります。今日は世界中の誰でも同じ袋です。タイル、手札、ワイルド、斜めは上で選んだものになります。"></button>
+        <button type="button" class="fam-button" id="share" data-say="share" data-help-after data-help-en="Copy a link that deals this game's bag, with its tiles, hand, wilds and diagonals, to whoever opens it." data-help-ja="このゲームの袋（タイル、手札、ワイルド、斜め）を配るリンクをコピーします。開いた人にも同じ袋が配られます。"></button>
+      </div>
+      <div id="table"></div>
+      <!-- family:unreviewed -->
+      <section class="more" aria-labelledby="more-title">
+        <h2 id="more-title" data-say="moreTitle"></h2>
+        <p data-say="moreText"></p>
+        <ul>
+          <!--tries-->
+        </ul>
+      </section>
+      <section class="more tag" aria-labelledby="tag-title">
+        <h2 id="tag-title" data-say="tagTitle"></h2>
+        <p data-say="tagText"></p>
+        <kumimoji-table id="tag" data-testid="tag" language="english" hand="3" level="hard" seed="44" keep="off"></kumimoji-table>
+      </section>
+      <section class="fam-panel card" aria-labelledby="put-title">
+        <h2 id="put-title">Put it in your page</h2>
+        <p id="put-text">Choose the tiles, then take the code for your page.</p>
+        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size sizes="320 480 640" size="480" open-href="embed/" docs-href="docs/">
+          <div slot="options" class="embed-options">
+            <div class="fam-row">
+              <span class="fam-label" id="embed-hand-label">Hand</span>
+              <fieldset class="fam-seg" id="embed-hand" aria-labelledby="embed-hand-label" data-testid="embed-hand">
+                <button type="button" data-value="3">3</button>
+                <button type="button" data-value="7">7</button>
+                <button type="button" data-value="11">11</button>
+              </fieldset>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" id="embed-level-label">Wilds</span>
+              <fieldset class="fam-seg" id="embed-level" aria-labelledby="embed-level-label" data-testid="embed-level">
+                <button type="button" data-value="easy">Most</button>
+                <button type="button" data-value="medium">Some</button>
+                <button type="button" data-value="hard">None</button>
+              </fieldset>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" id="embed-size-label">Size</span>
+              <fieldset class="fam-seg" id="embed-size" aria-labelledby="embed-size-label" data-testid="embed-size">
+                <button type="button" data-value="320">320</button>
+                <button type="button" data-value="480">480</button>
+                <button type="button" data-value="640">640</button>
+              </fieldset>
+            </div>
+          </div>
+        </kazoku-embed-panel>
+      </section>
+      <!--frame:credits-->
+      <!-- family:footer -->
+    </main>
+    <!-- family:script -->
+    <script type="module" src="page-frame.js"></script>
+    <script type="module" src="dist/element-define.js"></script>
+    <script type="module" src="demo.js"></script>
+    <script type="module" src="embed-panel.js"></script>
+  </body>
+</html>

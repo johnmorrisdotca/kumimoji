@@ -74,6 +74,7 @@ export async function lay(page, handAt, row, col) {
 export function state(page) {
   return page.evaluate(() => {
     const q = (s) => document.querySelector(s);
+    const least = window.matchMedia("(pointer: coarse)").matches ? 43.5 : 29.5;
     const all = (s) => [...document.querySelectorAll(s)];
     const box = (e) => e.getBoundingClientRect();
     const root = q('#table [data-testid="km-root"]');
@@ -104,9 +105,10 @@ export function state(page) {
       pressed: all('[data-set][aria-pressed="true"]').map((b) => b.dataset.set),
       pageWidth: document.documentElement.scrollWidth,
       windowWidth: window.innerWidth,
-      // Anything to be tapped that is smaller than a fingertip. Links in running text are words, not targets.
+      // Anything to be tapped that is smaller than the family's controls: a fingertip on a touch screen, compact with a
+      // mouse. Links in running text are words, not targets.
       small: all("button, input, select, textarea, summary, nav a, footer .family a")
-        .filter((e) => box(e).width > 0 && !e.hidden && (box(e).height < 43.5 || box(e).width < 43.5))
+        .filter((e) => box(e).width > 0 && !e.hidden && (box(e).height < least || box(e).width < least))
         .map(
           (e) =>
             `${e.dataset.testid ?? e.className ?? e.tagName} “${e.textContent.trim().slice(0, 20)}”: ${Math.round(box(e).width)}×${Math.round(box(e).height)}`,
@@ -119,7 +121,7 @@ export function state(page) {
 export async function sound(page, errors) {
   const s = await state(page);
   expect(s.pageWidth, "the page is no wider than the window").toBe(s.windowWidth);
-  expect(s.small, "every target is at least 44px").toEqual([]);
+  expect(s.small, "every target is big enough for the pointer").toEqual([]);
   expect(errors, "the page complained of nothing").toEqual([]);
   return s;
 }

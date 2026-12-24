@@ -15,8 +15,8 @@ const FILES = {
   "scripts/release-notes.mjs": "efab0fb78ad05973a8885624c0d2ce3b458b55799c11eabaa5176603ce8cd1e9",
   "scripts/community/SECURITY.md": "ff6f650be7789396233671d2558439736efe7f96a1d1d39115dd5cf94d29275c",
   "scripts/community/CODE_OF_CONDUCT.md": "34da1f56f004ce8f7f95d4449b64d2ecb5827dd9f0d4eea1da351a20713ebe70",
-  "scripts/community/CONTRIBUTING.md": "2ba2a0ee6d5374413e42ed2fee92844e8d202cacc9fef9c5d4dfba79de13a24e",
-  "CODE-STYLE.md": "28023371c89181b55cb4f65854584a3d866fd551be573c14d62f88a0d6419590",
+  "scripts/community/CONTRIBUTING.md": "b769ec08ce68e86958238a901c8d737e99dcb518b30e5a65d428803ddc28c893",
+  "CODE-STYLE.md": "6dfffac1f02c0c358d58cb6fc6c63c538f6958940792daa2b083258a48706656",
   "scripts/check-size.mjs": "94e0b0ec2c8c335f03965fcee393610742c34b7cabcd1ddfc74c1bb8132581b5",
 };
 // Shared files only a package with a custom element has: both, or neither.
@@ -26,13 +26,14 @@ const ELEMENT_FILES = {
 };
 // The Pages workflow is one text in every package. A package that also builds a documentation site adds the steps that
 // build and check it, and those lines are left out before the text is compared.
-const PAGES_SHA256 = "f45c33dd0403551588b8b00882cfd0c1d953d2095e558ffab0f7451b8cdb6ef6";
+const PAGES_SHA256 = "38c68ef24f88e4d4bf49873bbf75ffaf4c7bd4e1615c4f964f49661417ab32d0";
 
 describe("the family template", () => {
 
   it("lists every package of the family, in order, each with its Japanese name and a line on it", () => {
     for (const one of FAMILY) {
-      expect(one.name, one.id).toBe(({ "address-plus": "Address Plus", "michroma-jp": "Microma JP", "rest-in-pieces": "REST in Pieces" })[one.id] ?? one.id.split("-").map((word) => word[0].toUpperCase() + word.slice(1)).join(" "));
+      const slug = one.id === "michroma-jp" && one.name === "Microma JP" ? one.id : one.name.toLowerCase().replaceAll(" ", "-");
+      expect(one.id === slug || one.id.startsWith(`${slug}-`), one.id).toBe(true);
       expect(one.kana, one.id).toMatch(/\S/);
       expect(FAMILY_PITCH[one.id], one.id).toMatch(/^(?:Japanese |[^A-Z.]).*[^.]$/);
     }

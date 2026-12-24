@@ -8,8 +8,8 @@ const words = {
   en: {
     ...FAMILY_EMBED_BUILDER_WORDS.en,
     pageDocs: "Docs",
-    pageApi: "API reference",
-    pitch: "Choose tiles and a seed, preview a crossword table and copy the embed code.",
+    pageApi: "API",
+    pitch: "Choose tiles and a seed, then copy the embed code.",
     name: "Kumimoji means arranged letters in Japanese.",
     nameLink: "About the name",
     foot: "The setup is in the link. The embed saves no play automatically.",
@@ -23,13 +23,12 @@ const words = {
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pageDocs: "ドキュメント",
-    pageApi: "API（英語）",
-    pitch:
-      "タイルとシードを選び、クロスワードのテーブルをプレビューで確認して、ページに埋め込むコードをコピーできます。",
+    pageApi: "API",
+    pitch: "タイルとシードを選び、埋め込みコードをコピーできます。",
     name: "「組み文字」は、文字を組み合わせることを表す言葉です。",
     nameLink: "名前について",
     foot: "設定はリンクに入ります。埋め込みがプレイを自動で保存することはありません。",
-    toGallery: "クロスワードのテーブル",
+    toGallery: "テーブルへ",
     makerTable: "クロスワードのテーブル",
     makerTableSays: "英字や日本語のかなでクロスワードを作ります。",
     copyLink: "このテーブルへのリンクをコピー",
