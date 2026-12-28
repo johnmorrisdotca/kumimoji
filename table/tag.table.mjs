@@ -2,12 +2,12 @@
 import { expect, test } from "@playwright/test";
 
 import { kumimojiDailySeed } from "../dist/index.js";
-import { open, ROOT, sound, tap } from "./table.mjs";
+import { open, ROOT, SMALL, sound, tap } from "./table.mjs";
 
 const TAG = '[data-testid="tag"] [data-testid="km-root"]';
 
 test("the table in a tag is on the page, dealt from its seed, and speaks the page's language", async ({ page }) => {
-  const errors = await open(page);
+  const errors = await open(page, `${SMALL}#tag-title`);
   const tag = page.locator(TAG);
   await expect(tag).toHaveAttribute("data-state", "playing");
   await expect(tag).toHaveAttribute("data-seed", "44");
@@ -26,7 +26,7 @@ test("the table in a tag is on the page, dealt from its seed, and speaks the pag
 });
 
 test("a page opened in Japanese has its tag in Japanese from the start", async ({ page }) => {
-  const errors = await open(page, "?seed=44&hand=3&level=hard&words=english&lang=ja");
+  const errors = await open(page, "?seed=44&hand=3&level=hard&words=english&lang=ja#tag-title");
   await expect(page.locator(`${TAG} [data-testid="km-status"]`)).toContainText("袋の残り");
   await sound(page, errors);
 });
@@ -79,7 +79,7 @@ test("Copy link says so when the browser will not let it", async ({ page }) => {
 });
 
 test("the tag's attributes are read again when they change, and its moves are events", async ({ page }) => {
-  const errors = await open(page);
+  const errors = await open(page, `${SMALL}#tag-title`);
   const tag = page.locator('[data-testid="tag"]');
   await page.evaluate(() => {
     window.__changes = 0;

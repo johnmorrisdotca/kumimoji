@@ -1,7 +1,7 @@
 // Builds the static demo for GitHub Pages into ./site: the page, written here from the family's
 // shared header and footer, with the family's stylesheet, Kumimoji's own, the page's script and the
 // compiled library beside it, word lists, notices and all.
-import { appendFileSync, cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import process from "node:process";
 import { copyFamilyCss } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
@@ -12,10 +12,10 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
-import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "kumimoji";
@@ -48,17 +48,8 @@ const headerOf = (what, whatJa, description, descriptionJa) =>
     en: { name: names.name, what, description },
     ja: { name: names.nameJa, what: whatJa, description: descriptionJa },
   });
-const credits = pageCreditsHtml(
-  {
-    en: [
-      "The English words are from SCOWL. The Japanese words are derived from JMdict, the property of the Electronic Dictionary Research and Development Group, and are used under CC BY-SA 4.0.",
-    ],
-    ja: [
-      "英語の単語は SCOWL によるものです。日本語の単語は、Electronic Dictionary Research and Development Group の JMdict をもとにしており、CC BY-SA 4.0 のもとで利用しています。",
-    ],
-  },
-  { href: "https://github.com/johnmorrisdotca/kumimoji/blob/main/NOTICE.md" },
-);
+const { credits } = JSON.parse(readFileSync("docs/site.json", "utf8"));
+const footer = familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href });
 const scripts = `<script>${FAMILY_SCRIPT}</script>\n    <script type="module" src="kazoku-parts.js"></script>`;
 const parts = {
   header: familyHeader({
@@ -69,7 +60,7 @@ const parts = {
     ],
   }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: scripts,
 };
 const head = `${familyHead({
@@ -120,14 +111,6 @@ const setup = [
 ].join("\n        ");
 const page = readFileSync("demo/index.html", "utf8")
   .replace("<!--family:head-->", () => head)
-  .replace("<!--frame:header-->", () =>
-    headerOf(
-      "Crossword game",
-      "クロスワードゲーム",
-      "Lay letter tiles in a crossword, in your browser.",
-      "文字のタイルを並べて、ブラウザーでクロスワードを作ります。",
-    ),
-  )
   .replace("<!--setup-->", () => setup)
   .replace("<!--tries-->", () =>
     tries
@@ -137,63 +120,19 @@ const page = readFileSync("demo/index.html", "utf8")
       )
       .join("\n          "),
   )
-  .replace("<!--frame:credits-->", () => credits)
   .replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => parts[key]);
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
 cpSync("demo", "site", { recursive: true });
 cpSync("dist", "site/dist", { recursive: true });
-// The docs builder copies this stylesheet too. The light paper needs darker muted text for WCAG AA.
-appendFileSync(copyFamilyCss("site"), `
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) { --muted: #62675f; }
-}
-:root[data-theme="light"] { --muted: #62675f; }
-kazoku-page-header { margin-bottom: 12px; }
-header .intro { flex: 1 1 0; min-height: 5.25rem; }
-@media (max-width: 1279px) { header .intro { min-height: 6.5rem; } }
-@media (max-width: 999px) { header .intro { flex-basis: 100%; min-height: 5.75rem; } }
-@media (max-width: 699px) { header .intro { min-height: 6.5rem; } }
-@media (max-width: 599px) { header .intro { min-height: 8rem; } }
-@media (max-width: 480px) { header nav a { padding: 0 2px; } header kazoku-menu.fam-menu::part(opener) { padding: 0 8px; } }
-@media (max-width: 359px) {
-  header .intro { min-height: 9.5rem; }
-  header nav { gap: 2px; }
-  header nav a { font-size: 0.8rem; }
-  header kazoku-menu.fam-menu::part(opener) { padding: 0 6px; }
-}
-header .name a { white-space: nowrap; }
-.card { margin-top: 24px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
-.card h2 { font-size: 1.05rem; }
-.card p { color: var(--muted); font-size: 0.9rem; }
-.card ~ kazoku-page-credits { display: block; margin-top: 24px; }
-.embed-options { display: grid; gap: 8px; }
-.embed-options fieldset, .setup fieldset { min-inline-size: 0; margin: 0; }
-`);
+copyFamilyCss("site");
 // The lists' notices go where the lists go.
 cpSync("NOTICE.md", "site/NOTICE.md");
 cpSync("LICENSE", "site/LICENSE");
-writeFileSync("site/index.html", page);
+writeFileSync("site/index.html", withFamilyTabs(page, { id, api: "api.html" }));
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
-// The API reference, made from the source: every export of every entry point.
-writeFileSync("site/api.css", API_CSS);
-writeFileSync(
-  "site/api.html",
-  apiPage({
-    id,
-    name: "Kumimoji",
-    icon: ICON,
-    header: headerOf(
-      "API reference",
-      "API リファレンス（英語）",
-      "Every export of the Kumimoji package, with its signature and its documentation.",
-      "Kumimoji パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。",
-    ),
-    credits,
-  }),
-);
 console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
 writeFileSync(
@@ -209,13 +148,12 @@ const builderParts = {
   builderHeader: familyHeader({
     id,
     links: [
-      { href: "./", say: "toGallery" },
       { href: "docs/index.html", say: "pageDocs" },
       { href: "api.html", say: "pageApi" },
     ],
   }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer,
   script: scripts,
 };
 writeFileSync(
@@ -229,7 +167,7 @@ writeFileSync(
         "タイルとシードを選び、埋め込みコードをコピーできます。",
       ),
     )
-    .replace("<!--frame:credits-->", () => credits)
+    .replace("<!--frame:credits-->", () => pageCreditsHtml({ en: [credits.en], ja: [credits.ja] }, { href: credits.href }))
     .replace("<!--family:head-->", () => builderParts.head)
     .replace(/<!-- family:([A-Za-z]+) -->/g, (_match, key) => builderParts[key]),
 );
