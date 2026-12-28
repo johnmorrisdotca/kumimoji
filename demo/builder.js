@@ -13,7 +13,6 @@ const words = {
     name: "Kumimoji means arranged letters in Japanese.",
     nameLink: "About the name",
     foot: "The setup is in the link. The embed saves no play automatically.",
-    toGallery: "The crossword tables",
     makerTable: "A crossword table",
     makerTableSays: "Build a crossword from English letters or Japanese kana.",
     copyLink: "Copy a link to this table",
@@ -28,7 +27,6 @@ const words = {
     name: "「組み文字」は、文字を組み合わせることを表す言葉です。",
     nameLink: "名前について",
     foot: "設定はリンクに入ります。埋め込みがプレイを自動で保存することはありません。",
-    toGallery: "テーブルへ",
     makerTable: "クロスワードのテーブル",
     makerTableSays: "英字や日本語のかなでクロスワードを作ります。",
     copyLink: "このテーブルへのリンクをコピー",
@@ -268,8 +266,7 @@ mounted = builder.mount({
 });
 
 function docsLink() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
 }
 docsLink();

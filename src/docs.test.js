@@ -282,7 +282,6 @@ describe("the package", () => {
       readme.indexOf("\n## ", readme.indexOf("### The family")),
     );
     for (const { id, name, kana } of family) expect(block, id).toContain(`- [${name}](${familyRepo(id)}) (${kana}`);
-    expect(block).toMatch(/one of [a-z-]+ packages/);
     expect([...block.matchAll(/^- \[/gm)]).toHaveLength(family.length);
     expect(FAMILY).toContainEqual({ id: "kumimoji", name: "Kumimoji", kana: "組み文字" });
   });

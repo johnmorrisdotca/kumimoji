@@ -6,10 +6,13 @@ All notable changes to this project are written down here. The format follows
 
 ## [Unreleased]
 
+## [1.7.3] - 2026-12-28
+
 ### Changed
 
 - The demo has a shorter description, and "Put it in your page", which writes the code for either set of tiles. デモの説明を短くしました。「自分のページに入れる」を追加しました。英語とかなのどちらのタイルでも、コードを作れます。
 - Guides for a plain page, Vite and webpack, iframes, frameworks, and TypeScript and Node, each tested against the packed package. 素の HTML、Vite と webpack、iframe、各フレームワーク、TypeScript と Node のガイドを追加しました。どのガイドも、npm に公開する形にまとめたパッケージで動作を確認しています。
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
 
 ## [1.7.2] - 2026-12-23
 
@@ -250,7 +253,8 @@ The first release.
   `@johnmorrisdotca/kumimoji/react`.
 - A static demo for GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/kumimoji/compare/v1.7.2...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/kumimoji/compare/v1.7.3...HEAD
+[1.7.3]: https://github.com/johnmorrisdotca/kumimoji/compare/v1.7.2...v1.7.3
 [1.7.2]: https://github.com/johnmorrisdotca/kumimoji/compare/v1.7.1...v1.7.2
 [1.7.0]: https://github.com/johnmorrisdotca/kumimoji/compare/v1.6.0...v1.7.0
 [1.5.0]: https://github.com/johnmorrisdotca/kumimoji/compare/v1.4.0...v1.5.0

@@ -9,6 +9,7 @@ const WORDS = {
   en: {
     pageDocs: "Docs",
     pageApi: "API",
+    pageBuilder: "Build an embed",
     pitch: "Build a crossword from every letter tile in the bag.",
     name: "Kumimoji (組み文字) is Japanese for letters put together.",
     nameLink: "About the name",
@@ -29,9 +30,23 @@ const WORDS = {
     tagTitle: "As a tag",
     tagText:
       "The same table in one element, with no framework: the smallest game there is, from a hand of three, dealt from a seed.",
+    howGoal: "The goal",
+    howGoalText: "Use every tile in the bag to build one crossword of your own, and race the clock.",
+    howWords: "Making words",
+    howWordsText: "Tap a tile in your hand, then a square. Every run of two or more tiles, across and down, must be a word, and every tile must join the one crossword.",
+    howDraw: "Drawing",
+    howDrawText: "When your hand is empty and every run is a word, draw the next tile.",
+    howMove: "Moving tiles",
+    howMoveText: "Tap a tile on the table, then a square. Tap it twice to take it back to your hand. You can do this as often as you like.",
+    howTrade: "Trading",
+    howTradeText: "A tile you cannot use can be traded for three from the bag.",
+    howWild: "Wild tiles",
+    howWildText: "A wild tile is any letter or kana you give it.",
+    howScore: "The score",
+    howScoreText: "A finished game is worth 10 points a tile, and up to as much again for speed.",
     moreTitle: "Other games",
     moreText:
-      "Tap a tile in your hand, then a square. When your hand is empty and every run is a word, draw the next tile. Each of these deals a new game another way, and says what the table was given to do it. To move a tile on the table, tap it and then a square; tap it twice to take it back. A tile you cannot use can be traded for three.",
+      "Each of these deals a new game another way, and says what the table was given to do it.",
     trySmall: "The smallest game there is: NOW, then SNOW, then SNOWY",
     tryKana: "In Japanese, on 45 kana tiles: が plays as か, ゃ as や",
     trySeed: "The same bag every time: a game from a seed",
@@ -42,6 +57,7 @@ const WORDS = {
   ja: {
     pageDocs: "ドキュメント",
     pageApi: "API",
+    pageBuilder: "埋め込みを作る",
     pitch: "袋のタイルをすべて使って、クロスワードを作ります。",
     name: "「組み文字」は、文字を組み合わせるという意味です。",
     nameLink: "名前について",
@@ -61,9 +77,23 @@ const WORDS = {
     copyFailed: "コピーできませんでした",
     tagTitle: "タグとして",
     tagText: "同じテーブルを、フレームワークなしの一つの要素で。手札3枚のいちばん小さなゲームを、シードから配ります。",
+    howGoal: "目標",
+    howGoalText: "袋のタイルをすべて使い、自分のクロスワードを1つ作ります。できるだけ早く完成させましょう。",
+    howWords: "言葉を作る",
+    howWordsText: "手札のタイルをタップしてから、マスをタップして置きます。縦や横に2枚以上並んだタイルは必ず言葉になるようにし、すべてのタイルを1つのクロスワードにつなげます。",
+    howDraw: "引く",
+    howDrawText: "手札がなくなり、どの並びも言葉になったら、次の1枚を引きます。",
+    howMove: "タイルを動かす",
+    howMoveText: "テーブルのタイルをタップしてから、マスをタップします。同じタイルを2回タップすると手札に戻ります。何度でもできます。",
+    howTrade: "交換する",
+    howTradeText: "使えないタイルは、袋の3枚と交換できます。",
+    howWild: "ワイルド",
+    howWildText: "ワイルドは、好きな文字やかなとして使えるタイルです。",
+    howScore: "点数",
+    howScoreText: "完成すると、タイル1枚につき10点です。早く終えると、最大で同じだけの点が加わります。",
     moreTitle: "ほかのゲーム",
     moreText:
-      "手札のタイルをタップしてから、マスをタップして置きます。手札がなくなり、どの並びも単語になったら、次の1枚を引きます。下のボタンは、それぞれ別の設定で新しいゲームを配ります。ボタンには、そのときテーブルに渡す設定が書いてあります。テーブルのタイルを動かすには、タイルをタップしてからマスをタップします。同じタイルを2回タップすると手札に戻ります。使えないタイルは、3枚と交換できます。",
+      "下のボタンは、それぞれ別の設定で新しいゲームを配ります。ボタンには、そのときテーブルに渡す設定が書いてあります。",
     trySmall: "いちばん小さなゲーム: NOW、SNOW、SNOWY の順に作ります",
     tryKana: "日本語で、45種類のかなタイル: 「が」は「か」、「ゃ」は「や」のタイルで置きます",
     trySeed: "毎回同じ袋: シードを指定したゲーム",
@@ -226,8 +256,7 @@ for (const button of document.querySelectorAll("[data-try]"))
   button.addEventListener("click", () => start(TRIES[button.dataset.try]));
 
 function docsLink(lang) {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
 }
 docsLink(language.lang);
